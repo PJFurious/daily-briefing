@@ -10,6 +10,7 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.view.View;
 import android.view.ViewGroup;
+import android.webkit.JavascriptInterface;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
@@ -27,6 +28,44 @@ public class MainActivity extends Activity {
     private WebView web;
     private ProgressBar bar;
     private boolean showingError = false;
+    private boolean pageReady = false;
+    private String pendingOpen = null;
+
+    /** Lets the web app tell the home-screen widget about unread counts, tokens and region. */
+    public class WidgetBridge {
+        @JavascriptInterface
+        public void setState(String json) {
+            try {
+                org.json.JSONObject o = new org.json.JSONObject(json);
+                BriefingWidget.prefs(MainActivity.this).edit()
+                    .putString("state", json)
+                    .putString("region", "coastal".equals(o.optString("region")) ? "coastal" : "inland")
+                    .apply();
+                BriefingWidget.redraw(MainActivity.this);
+            } catch (Exception ignored) { }
+        }
+    }
+
+    private void handleOpen(Intent intent) {
+        if (intent == null) return;
+        String what = intent.getStringExtra("open");
+        if (what == null || what.equals("app")) return;
+        pendingOpen = what.replaceAll("[^a-z-]", "");
+        if (pageReady) runPendingOpen();
+    }
+
+    private void runPendingOpen() {
+        if (pendingOpen == null || web == null) return;
+        web.evaluateJavascript("window.briefingOpen && window.briefingOpen('" + pendingOpen + "')", null);
+        pendingOpen = null;
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        handleOpen(intent);
+    }
 
     private static final String OFFLINE_PAGE =
         "<html><head><meta name='viewport' content='width=device-width,initial-scale=1'>"
@@ -66,6 +105,9 @@ public class MainActivity extends Activity {
         // Offline: use whatever the WebView cached instead of failing.
         s.setCacheMode(isOnline() ? WebSettings.LOAD_DEFAULT : WebSettings.LOAD_CACHE_ELSE_NETWORK);
 
+        web.addJavascriptInterface(new WidgetBridge(), "BriefingWidgetBridge");
+        handleOpen(getIntent());
+
         web.setWebChromeClient(new WebChromeClient() {
             @Override
             public void onProgressChanged(WebView view, int p) {
@@ -90,11 +132,15 @@ public class MainActivity extends Activity {
             @Override
             public void onPageStarted(WebView view, String url, Bitmap favicon) {
                 if (url != null && url.startsWith("https://" + APP_HOST)) showingError = false;
+                pageReady = false;
             }
 
             @Override
             public void onPageFinished(WebView view, String url) {
-                if (showingError) view.clearHistory();
+                if (showingError) { view.clearHistory(); return; }
+                pageReady = true;
+                // give the page a moment to load its data before opening a story
+                view.postDelayed(new Runnable() { public void run() { runPendingOpen(); } }, 700);
             }
 
             @Override

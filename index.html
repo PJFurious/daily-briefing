@@ -216,7 +216,7 @@ dialog .fine{margin:0 0 14px}
 
 <script>
 /* All news and figures live in data.json, which the daily update rewrites. */
-const APP_VERSION="2026-12-15e"; /* bump on every page change so open apps pick it up */
+const APP_VERSION="2026-12-15f"; /* bump on every page change so open apps pick it up */
 const TOKENS=["PAXG","XAUT","XRP","POL","SOL","BTC","ETH","NEAR"];
 const TOKEN_NAMES={PAXG:"PAX Gold",XAUT:"Tether Gold",XRP:"XRP",POL:"Polygon",SOL:"Solana",BTC:"Bitcoin",ETH:"Ethereum",NEAR:"NEAR Protocol"};
 const TITLES={ai:"AI breakthroughs",crypto:"Crypto news",rates:"Fuel & rates"};
@@ -233,7 +233,10 @@ const isRead=i=>readSet.has(idOf(i));
 function markRead(i){if(isRead(i))return;readSet.add(idOf(i));saveRead();renderNews();}
 function renderNews(){const y=window.scrollY;renderAI();renderCrypto();updateBadges();window.scrollTo(0,y)}
 function visibleCrypto(){return D.crypto.filter(i=>i.tags.includes("ALL")||i.tags.some(t=>selected.includes(t)))}
-function updateBadges(){if(!D)return;
+/* keep the Android home-screen widget in step (only exists inside the Briefing app) */
+function syncWidget(){try{if(!window.BriefingWidgetBridge||!D)return;
+ BriefingWidgetBridge.setState(JSON.stringify({ai:D.ai.filter(i=>!isRead(i)).length,crypto:visibleCrypto().filter(i=>!isRead(i)).length,tokens:selected,region}))}catch(e){}}
+function updateBadges(){if(!D)return;syncWidget();
  [["ai",D.ai],["crypto",visibleCrypto()]].forEach(([tab,list])=>{const b=document.getElementById("tab-"+tab);let n=b.querySelector(".badge-n");
   const c=list.filter(i=>!isRead(i)).length;
   if(!c){if(n)n.remove();b.setAttribute("aria-label",b.textContent.trim());return}
@@ -372,7 +375,7 @@ function renderRates(){const r=document.getElementById("rates");r.innerHTML="";r
  /* today's prices */
  r.appendChild(el("div","sec","Fuel prices"+(F.effective?" · from "+F.effective:"")));
  const seg=el("div","seg");seg.setAttribute("role","group");seg.setAttribute("aria-label","Region");
- ["inland","coastal"].forEach(k=>{const b=el("button","",k==="inland"?"Inland (Gauteng)":"Coastal");b.setAttribute("aria-pressed",region===k);b.onclick=()=>{region=k;store("briefing-region",k);renderRates()};seg.appendChild(b)});r.appendChild(seg);
+ ["inland","coastal"].forEach(k=>{const b=el("button","",k==="inland"?"Inland (Gauteng)":"Coastal");b.setAttribute("aria-pressed",region===k);b.onclick=()=>{region=k;store("briefing-region",k);renderRates();syncWidget()};seg.appendChild(b)});r.appendChild(seg);
  const g=el("div","grid");
  F[region].forEach(f=>{const t=el("div","tile");t.appendChild(el("div","k",f.k+(f.wholesale?" *":"")));const v=el("div","v","R"+f.v);v.appendChild(el("small",""," /L"));t.appendChild(v);if(f.d)t.appendChild(el("div","d "+f.dir,f.d+(F.vs?" vs "+F.vs:"")));g.appendChild(t)});
  r.appendChild(g);
@@ -444,6 +447,13 @@ window.addEventListener("popstate",()=>{if(det.open)det.close()});
   det.style.transition="transform .2s, opacity .2s";
   if(close){det.style.transform="translateY(100%)";det.style.opacity=0;setTimeout(()=>{document.getElementById("dClose").click();det.style.transform="";det.style.opacity="";det.style.transition=""},180)}
   else{det.style.transform="";det.style.opacity=""}dy=0});})();
+
+/* called by the home-screen widget: open a tab or that tab's top story */
+window.briefingOpen=function(what){if(!D)return;if(det.open)det.close();
+ if(what==="rates"){show("rates");return}
+ if(what==="ai-top"){show("ai");const t=D.ai.find(i=>i.top)||D.ai[0];if(t)openDetail(t,t.tag);return}
+ if(what==="crypto-top"){show("crypto");focus=null;renderCrypto();const v=visibleCrypto();const t=v.find(i=>i.top)||v[0];
+  if(t)openDetail(t,t.tags.includes("ALL")?"All crypto":(t.tags.filter(x=>selected.includes(x)).map(x=>TOKEN_NAMES[x]).join(", ")||"Crypto"))}};
 
 /* called by the Android app's back button; returns true if it closed something */
 window.briefingBack=function(){if(det.open){document.getElementById("dClose").click();return true}if(dlg.open){dlg.close();return true}return false};
