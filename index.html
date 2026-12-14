@@ -216,7 +216,7 @@ dialog .fine{margin:0 0 14px}
 
 <script>
 /* All news and figures live in data.json, which the daily update rewrites. */
-const APP_VERSION="2026-12-15f"; /* bump on every page change so open apps pick it up */
+const APP_VERSION="2026-12-15g"; /* bump on every page change so open apps pick it up */
 const TOKENS=["PAXG","XAUT","XRP","POL","SOL","BTC","ETH","NEAR"];
 const TOKEN_NAMES={PAXG:"PAX Gold",XAUT:"Tether Gold",XRP:"XRP",POL:"Polygon",SOL:"Solana",BTC:"Bitcoin",ETH:"Ethereum",NEAR:"NEAR Protocol"};
 const TITLES={ai:"AI breakthroughs",crypto:"Crypto news",rates:"Fuel & rates"};
@@ -404,7 +404,8 @@ async function load(manual){
   const res=await fetch("data.json?t="+Date.now(),{cache:"no-store"});
   if(!res.ok)throw new Error("HTTP "+res.status);
   const wasOffline=offline;offline=res.headers.get("X-From-Cache")==="1";
-  const fresh=normalize(await res.json());
+  const text=await res.text();const fresh=normalize(JSON.parse(text));
+  try{if(window.BriefingWidgetBridge&&BriefingWidgetBridge.setData&&res.headers.get("X-From-Cache")!=="1")BriefingWidgetBridge.setData(text)}catch(e){}
   if(manual&&await newAppVersion()){location.reload();return}
   if(tryRender(fresh)){store("briefing-data",fresh);
    if(manual)toast(offline?"Offline · showing your last update":fresh.updated===before?"Already up to date":"Updated to "+fresh.updated);
