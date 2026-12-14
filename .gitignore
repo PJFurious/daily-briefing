@@ -1,0 +1,5 @@
+*.keystore
+*.jks
+android/build/
+android/*.apk
+android/icon_preview.png
