@@ -44,6 +44,14 @@ public class MainActivity extends Activity {
                 BriefingWidget.redraw(MainActivity.this);
             } catch (Exception ignored) { }
         }
+
+        /** The app hands the widget the same data it just loaded, so the widget never has to wait. */
+        @JavascriptInterface
+        public void setData(String json) {
+            if (json != null && json.length() < 2000000 && BriefingWidget.saveData(MainActivity.this, json)) {
+                BriefingWidget.redraw(MainActivity.this);
+            }
+        }
     }
 
     private void handleOpen(Intent intent) {

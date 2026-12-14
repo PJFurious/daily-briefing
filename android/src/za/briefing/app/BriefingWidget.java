@@ -68,6 +68,18 @@ public class BriefingWidget extends AppWidgetProvider {
         ctx.sendBroadcast(i);
     }
 
+    /** Store a fresh copy of data.json (from the widget's own download or from the app). */
+    static boolean saveData(Context ctx, String body) {
+        try {
+            new JSONObject(body); // only cache valid JSON
+            prefs(ctx).edit().putString("data", body).remove("err")
+                .putLong("fetchedAt", System.currentTimeMillis()).apply();
+            return true;
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
     static SharedPreferences prefs(Context ctx) {
         return ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
     }
@@ -82,7 +94,10 @@ public class BriefingWidget extends AppWidgetProvider {
                     c.setConnectTimeout(10000);
                     c.setReadTimeout(15000);
                     c.setUseCaches(false);
-                    if (c.getResponseCode() == 200) {
+                    c.setRequestProperty("User-Agent", "BriefingWidget/5 (Android)");
+                    int code = c.getResponseCode();
+                    if (code != 200) prefs(ctx).edit().putString("err", "Server said " + code).apply();
+                    if (code == 200) {
                         InputStream in = c.getInputStream();
                         ByteArrayOutputStream out = new ByteArrayOutputStream();
                         byte[] buf = new byte[8192];
@@ -90,13 +105,13 @@ public class BriefingWidget extends AppWidgetProvider {
                         while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
                         in.close();
                         String body = out.toString("UTF-8");
-                        new JSONObject(body); // only cache valid JSON
-                        prefs(ctx).edit().putString("data", body)
-                            .putLong("fetchedAt", System.currentTimeMillis()).apply();
+                        saveData(ctx, body);
                     }
                     c.disconnect();
-                } catch (Exception ignored) {
-                    // offline or bad response: keep the last good copy
+                } catch (Exception e) {
+                    // offline or bad response: keep the last good copy, remember why
+                    String m = e.getMessage();
+                    prefs(ctx).edit().putString("err", e.getClass().getSimpleName() + (m == null ? "" : ": " + m)).apply();
                 } finally {
                     prefs(ctx).edit().putBoolean("loading", false).apply();
                     drawAll(ctx);
@@ -153,7 +168,9 @@ public class BriefingWidget extends AppWidgetProvider {
         String raw = p.getString("data", null);
         boolean loading = p.getBoolean("loading", false);
         if (raw == null) {
-            v.setTextViewText(R.id.w_updated, loading ? "Updating…" : "Tap ↻ to load");
+            String err = p.getString("err", null);
+            v.setTextViewText(R.id.w_updated, loading ? "Updating…"
+                : err != null ? "Couldn't load (" + err + "). Open the app once." : "Open the app once to load");
             mgr.updateAppWidget(id, v);
             return;
         }
@@ -166,6 +183,7 @@ public class BriefingWidget extends AppWidgetProvider {
             String upd = "Updated " + shortDate(d.optString("updated", ""));
             if (loading) upd = "Updating…";
             else if (isStale(d.optString("updatedIso", ""))) upd += " · old";
+            else if (p.getString("err", null) != null) upd += " · offline";
             v.setTextViewText(R.id.w_updated, upd);
 
             // fuel + repo
