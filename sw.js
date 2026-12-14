@@ -1,6 +1,6 @@
 /* Offline support: the app shell is cached; data.json is always fetched fresh
    when online and falls back to the last copy when offline. */
-const CACHE = "briefing-v3";
+const CACHE = "briefing-v4";
 const SHELL = ["./", "index.html", "manifest.json", "icon-192.png", "icon-512.png"];
 
 self.addEventListener("install", e => {
@@ -25,7 +25,12 @@ self.addEventListener("fetch", e => {
       fetch(req, { cache: "no-cache" }).then(res => {
         if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(key, copy)); }
         return res;
-      }).catch(() => caches.match(key).then(r => r || caches.match("index.html")))
+      }).catch(() => caches.match(key).then(r => {
+        if (!r) return caches.match("index.html");
+        // mark cached answers so the app can say it is offline
+        const h = new Headers(r.headers); h.set("X-From-Cache", "1");
+        return r.blob().then(b => new Response(b, { status: 200, headers: h }));
+      }))
     );
     return;
   }

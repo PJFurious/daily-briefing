@@ -9,6 +9,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* --solid-* are dark enough for white text in both themes (contrast >= 4.5:1) */
@@ -39,7 +40,7 @@ body[data-tab=crypto] .iconbtn{display:inline-flex}
 
 /* pull to refresh */
 #ptr{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:6;width:40px;height:40px;margin-left:-20px;border-radius:999px;background:var(--card);color:var(--accent);box-shadow:0 4px 14px rgba(0,0,0,.18);display:grid;place-items:center;transform:translateY(-60px);opacity:0;pointer-events:none}
-#ptr.armed svg{transform:rotate(180deg)}
+#ptr.armed{color:#fff;background:var(--solid)}
 #ptr svg{transition:transform .2s}
 
 main{max-width:720px;margin:0 auto;padding:6px calc(16px + env(safe-area-inset-right,0px)) calc(96px + env(safe-area-inset-bottom,0px)) calc(16px + env(safe-area-inset-left,0px))}
@@ -65,8 +66,15 @@ main{max-width:720px;margin:0 auto;padding:6px calc(16px + env(safe-area-inset-r
 .lead p{color:#fff;opacity:.95}
 .lead h3{font-size:20px}
 .lead .src{color:#fff}
+.topflag{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:#fff;color:var(--solid)}
+.why{margin:-4px 0 12px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.14);font-size:14px;line-height:1.5}
+.why b{font-weight:700}
+.titlebtn{all:unset;cursor:pointer}
+.titlebtn:focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:4px}
+.banner{display:flex;gap:10px;align-items:flex-start;margin:0 0 12px;padding:11px 14px;border-radius:14px;background:var(--cr-bg);color:var(--ink);font-size:13.5px;line-height:1.45;border:1px solid var(--line)}
+.banner b{font-weight:700}
 .empty{text-align:center;color:var(--muted);padding:36px 12px}
-.chiprow{display:flex;gap:8px;overflow-x:auto;padding:0 2px 4px;margin-bottom:12px;scrollbar-width:none}
+.chiprow{display:flex;gap:8px;overflow-x:auto;padding:0 2px 4px;margin-bottom:14px;scrollbar-width:none}
 .chip{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:38px;font:600 13.5px Inter,system-ui,sans-serif;padding:7px 14px;border-radius:999px;background:var(--card);color:var(--ink);border:1px solid var(--line);cursor:pointer}
 .chip .n{font-size:11.5px;font-weight:700;min-width:20px;padding:1px 6px;border-radius:999px;background:var(--soft);color:var(--muted);text-align:center}
 .chip.quiet{color:var(--muted)}
@@ -97,6 +105,9 @@ main{max-width:720px;margin:0 auto;padding:6px calc(16px + env(safe-area-inset-r
 .tile .d{font-size:12.5px;font-weight:600;color:var(--muted)}
 .tile .d.down{color:var(--good)}.tile .d.up{color:var(--bad)}
 .fine{font-size:12px;color:var(--muted);margin:8px 4px 0;line-height:1.5}
+#crypto > .fine{margin:0 4px 14px}
+.tile .fine{margin:4px 0 0}
+.hero .note{font-size:12.5px;line-height:1.5;opacity:.9;margin:8px 0 2px}
 .rate .v{color:var(--fu)}
 .srcs{display:flex;flex-direction:column;gap:4px;margin-top:6px}
 .srcs a{font-size:13.5px;color:var(--fu);font-weight:600;text-decoration:none;padding:6px 0}
@@ -142,7 +153,7 @@ dialog .fine{margin:0 0 14px}
 </head>
 <body data-tab="ai">
 
-<div id="ptr" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></div>
+<div id="ptr" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 11-2.3-5.6M20 4v5h-5"/></svg></div>
 
 <header>
   <div class="hrow">
@@ -191,7 +202,7 @@ dialog .fine{margin:0 0 14px}
 
 <script>
 /* All news and figures live in data.json, which the daily update rewrites. */
-const APP_VERSION="2026-12-15c"; /* bump on every page change so open apps pick it up */
+const APP_VERSION="2026-12-15d"; /* bump on every page change so open apps pick it up */
 const TOKENS=["PAXG","XAUT","XRP","POL","SOL","BTC","ETH","NEAR"];
 const TOKEN_NAMES={PAXG:"PAX Gold",XAUT:"Tether Gold",XRP:"XRP",POL:"Polygon",SOL:"Solana",BTC:"Bitcoin",ETH:"Ethereum",NEAR:"NEAR Protocol"};
 const TITLES={ai:"AI breakthroughs",crypto:"Crypto news",rates:"Fuel & rates"};
@@ -207,19 +218,25 @@ const arr=v=>Array.isArray(v)?v:[];
 function safeUrl(u){try{const x=new URL(str(u));return x.protocol==="https:"?x.href:null}catch(e){return null}}
 function cleanNews(list,isCrypto){return arr(list).filter(i=>i&&typeof i==="object"&&str(i.title)).map(i=>({
  date:str(i.date),tag:str(i.tag)||"News",title:str(i.title),text:str(i.text),details:str(i.details),
- source:str(i.source)||"Source",url:safeUrl(i.url),tags:isCrypto?arr(i.tags).map(str).filter(Boolean):[]}))}
+ source:str(i.source)||"Source",url:safeUrl(i.url),top:i.top===true,why:str(i.why),tags:isCrypto?arr(i.tags).map(str).filter(Boolean):[]}))}
+function oneTop(list){let seen=false;list.forEach(i=>{if(i.top&&!seen)seen=true;else i.top=false});
+ /* the top story is shown first; the rest stay newest-first */
+ return list.filter(i=>i.top).concat(list.filter(i=>!i.top))}
 function normalize(raw){
  if(!raw||typeof raw!=="object")throw new Error("not an object");
- const ai=cleanNews(raw.ai,false),crypto=cleanNews(raw.crypto,true);
+ const ai=oneTop(cleanNews(raw.ai,false)),crypto=oneTop(cleanNews(raw.crypto,true));
  if(!ai.length&&!crypto.length)throw new Error("no news");
  const f=raw.fuel&&typeof raw.fuel==="object"?raw.fuel:{};
  const fuelRows=r=>arr(r).filter(x=>x&&x.k).map(x=>({k:str(x.k),v:str(x.v),d:str(x.d),dir:["up","down"].includes(x.dir)?x.dir:"",wholesale:!!x.wholesale}));
  const r=raw.rates&&typeof raw.rates==="object"?raw.rates:{};
  const nx=r.next&&typeof r.next==="object"?r.next:{};
  const exp=r.expected&&typeof r.expected==="object"&&str(r.expected.chg)?{sub:str(r.expected.sub),chg:str(r.expected.chg)}:null;
- return {updated:str(raw.updated)||"recently",ai,crypto,
+ const um=raw.upcomingMeta&&typeof raw.upcomingMeta==="object"?raw.upcomingMeta:{};
+ const upPast=um.iso&&!isNaN(new Date(um.iso))&&new Date(um.iso)<new Date();
+ return {updated:str(raw.updated)||"recently",updatedIso:str(raw.updatedIso),ai,crypto,
+  upcomingMeta:{asOf:str(um.asOf),note:str(um.note)},
   fuel:{effective:str(f.effective),vs:str(f.vs),inland:fuelRows(f.inland),coastal:fuelRows(f.coastal)},
-  upcoming:arr(raw.upcoming).filter(u=>u&&u.what).map(u=>({what:str(u.what),sub:str(u.sub),chg:str(u.chg)})),
+  upcoming:upPast?[]:arr(raw.upcoming).filter(u=>u&&u.what).map(u=>({what:str(u.what),sub:str(u.sub),chg:str(u.chg)})),
   rates:{repo:str(r.repo),prime:str(r.prime),lastSet:str(r.lastSet),next:{label:str(nx.label),iso:str(nx.iso)},
    expected:exp,ifRepo:str(r.ifRepo),ifPrime:str(r.ifPrime),forecastNote:str(r.forecastNote),otherDates:str(r.otherDates)},
   sources:arr(raw.sources).filter(s=>s&&safeUrl(s.u)).map(s=>({t:str(s.t),u:safeUrl(s.u)}))}}
@@ -227,21 +244,30 @@ function normalize(raw){
 /* ---------- small helpers ---------- */
 function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n}
 function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("show"),2200)}
+let offline=false;
+function staleBanner(r){
+ const t=new Date(D.updatedIso);const old=!isNaN(t)&&(Date.now()-t)>36*36e5;
+ if(!offline&&!old)return;
+ const b=el("div","banner");b.setAttribute("role","status");
+ const msg=offline?"You're offline. Showing the briefing from "+D.updated+".":"This briefing is from "+D.updated+". Today's update hasn't arrived yet.";
+ b.appendChild(el("span","","⚠"));const s=el("span","",msg);b.appendChild(s);r.appendChild(b)}
 function asof(){return el("p","asof","Updated "+D.updated+" · refreshes daily at about 6am")}
 function link(url,text,cls){const a=el("a",cls||"",text);if(url){a.href=url;a.target="_blank";a.rel="noopener"}return a}
 
 /* ---------- news ---------- */
 function newsCard(i,pill,lead){
  const c=el("article","card news"+(lead?" lead":""));
- c.tabIndex=0;c.setAttribute("role","button");c.setAttribute("aria-label",i.title+". Open full summary");
- const t=el("div","top");t.appendChild(el("span","pill",pill));t.appendChild(el("span","date",i.date));c.appendChild(t);
- c.appendChild(el("h3","",i.title));if(i.text)c.appendChild(el("p","",i.text));
+ const t=el("div","top");
+ if(lead)t.appendChild(el("span","topflag","★ Top story"));
+ t.appendChild(el("span","pill",pill));t.appendChild(el("span","date",i.date));c.appendChild(t);
+ const h=el("h3");const tb=el("button","titlebtn",i.title);tb.setAttribute("aria-label",(lead?"Top story: ":"")+i.title+". Open full summary");h.appendChild(tb);c.appendChild(h);
+ if(i.text)c.appendChild(el("p","",i.text));
+ if(lead&&i.why){const w=el("div","why");w.appendChild(el("b","","Why it matters: "));w.appendChild(document.createTextNode(i.why));c.appendChild(w)}
  const f=el("div","foot");
  if(i.url){const a=link(i.url,i.source+" ↗","src");a.addEventListener("click",e=>e.stopPropagation());f.appendChild(a)}else f.appendChild(el("span","src",i.source));
- f.appendChild(el("span","more","Details ›"));c.appendChild(f);
+ const more=el("span","more","Details ›");more.setAttribute("aria-hidden","true");f.appendChild(more);c.appendChild(f);
  const open=()=>openDetail(i,pill);
  c.addEventListener("click",open);
- c.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open()}});
  return c}
 
 function openDetail(i,pill){
@@ -251,16 +277,16 @@ function openDetail(i,pill){
  (i.details||i.text).split("\n").filter(Boolean).forEach(t=>b.appendChild(el("p","",t)));
  document.getElementById("dSrc").textContent="Source: "+i.source;
  const l=document.getElementById("dLink");
- if(i.url){l.href=i.url;l.textContent="Read on "+i.source+" ↗";l.style.display=""}else l.style.display="none";
+ if(i.url){l.href=i.url;l.textContent="Read article ↗";l.style.display=""}else l.style.display="none";
  const d=document.getElementById("detail");d.showModal();d.querySelector(".dscroll").scrollTop=0;
  history.pushState({detail:1},"")}
 
-function renderAI(){const r=document.getElementById("ai");r.innerHTML="";r.appendChild(asof());
+function renderAI(){const r=document.getElementById("ai");r.innerHTML="";r.appendChild(asof());staleBanner(r);
  if(!D.ai.length){r.appendChild(el("div","empty","No AI news in this update."));return}
- D.ai.forEach((i,n)=>r.appendChild(newsCard(i,i.tag,n===0)))}
+ D.ai.forEach(i=>r.appendChild(newsCard(i,i.tag,i.top)))}
 
 let focus=null; /* one token picked from the chip row, or null for all selected tokens */
-function renderCrypto(){const r=document.getElementById("crypto");r.innerHTML="";r.appendChild(asof());
+function renderCrypto(){const r=document.getElementById("crypto");r.innerHTML="";r.appendChild(asof());staleBanner(r);
  if(focus&&!selected.includes(focus))focus=null;
  if(!selected.length){r.appendChild(el("div","empty","No tokens selected. Tap Tokens to choose some."));return}
  const row=el("div","chiprow");row.setAttribute("role","group");row.setAttribute("aria-label","Filter by token");
@@ -268,7 +294,7 @@ function renderCrypto(){const r=document.getElementById("crypto");r.innerHTML=""
   if(count!==undefined)b.appendChild(el("span","n",String(count)));
   b.onclick=()=>{focus=(focus===val||val===null)?null:val;renderCrypto();window.scrollTo(0,0)};row.appendChild(b)};
  chip("All",null);
- selected.forEach(t=>chip(TOKEN_NAMES[t],t,D.crypto.filter(i=>i.tags.includes(t)).length));
+ selected.map(t=>[t,D.crypto.filter(i=>i.tags.includes(t)).length]).sort((a,b)=>(b[1]>0)-(a[1]>0)).forEach(([t,n])=>chip(TOKEN_NAMES[t],t,n));
  r.appendChild(row);
  const on=row.querySelector('[aria-pressed="true"]');if(on&&focus)row.scrollLeft=Math.max(0,on.offsetLeft-row.clientWidth/2+on.offsetWidth/2);
  const want=focus?[focus]:selected;
@@ -277,7 +303,7 @@ function renderCrypto(){const r=document.getElementById("crypto");r.innerHTML=""
  if(!items.length){r.appendChild(el("div","empty","No news for your tokens yet. Tap Tokens to choose more."));return}
  if(!focus){const quiet=selected.filter(t=>!D.crypto.some(i=>i.tags.includes(t)));
   if(quiet.length)r.appendChild(el("p","fine","No news found this week for: "+quiet.map(t=>TOKEN_NAMES[t]).join(", ")+"."))}
- items.forEach((i,n)=>{const pill=i.tags.includes("ALL")?"All crypto":(i.tags.filter(t=>selected.includes(t)).map(t=>TOKEN_NAMES[t]).join(", ")||"Crypto");r.appendChild(newsCard(i,pill,n===0))})}
+ items.forEach(i=>{const pill=i.tags.includes("ALL")?"All crypto":(i.tags.filter(t=>selected.includes(t)).map(t=>TOKEN_NAMES[t]).join(", ")||"Crypto");r.appendChild(newsCard(i,pill,i.top&&!focus))})}
 
 /* ---------- fuel & rates ---------- */
 function heroRow(parent,what,sub,chg){const row=el("div","row");const L=el("div");L.appendChild(el("div","what",what));if(sub)L.appendChild(el("div","sub",sub));row.appendChild(L);row.appendChild(el("div","chg",chg));parent.appendChild(row);return row}
@@ -288,28 +314,10 @@ function countdown(iso){
  if(days===0)return "Today";
  return days===1?"Tomorrow":days+" days"}
 
-function renderRates(){const r=document.getElementById("rates");r.innerHTML="";r.appendChild(asof());
- const R=D.rates;
+function renderRates(){const r=document.getElementById("rates");r.innerHTML="";r.appendChild(asof());staleBanner(r);
+ const R=D.rates,F=D.fuel;
 
- /* one combined "Coming up" card: fuel projections + next rate decision */
- const h=el("div","card hero");h.appendChild(el("div","label","Coming up"));
- if(D.upcoming.length){
-  h.appendChild(el("div","group","Fuel · projected"));
-  D.upcoming.forEach(x=>heroRow(h,x.what,x.sub,x.chg));}
- if(R.next.label){
-  h.appendChild(el("div","group","Interest rates · next SARB decision"));
-  const cd=countdown(R.next.iso);
-  const past=cd==="Decided";
-  heroRow(h,R.next.label,past?"Decision made — waiting for today's update":"Monetary Policy Committee announcement",past?"":cd);
-  if(R.expected&&!past){
-   heroRow(h,"Expected move",R.expected.sub,R.expected.chg);
-   if(R.ifRepo)heroRow(h,"Repo rate if it happens","Now "+R.repo,R.ifRepo);
-   if(R.ifPrime)heroRow(h,"Prime rate if it happens","Now "+R.prime,R.ifPrime);
-  }else if(!past)heroRow(h,"Expected move","No clear forecast yet","—");}
- const rows=h.querySelectorAll(".row");if(rows.length)rows[rows.length-1].classList.add("last");
- if(rows.length){h.appendChild(el("span","badge","Projections and forecasts, not official decisions"));r.appendChild(h)}
-
- const F=D.fuel;
+ /* today's prices first */
  r.appendChild(el("div","sec","Fuel prices"+(F.effective?" · from "+F.effective:"")));
  const seg=el("div","seg");seg.setAttribute("role","group");seg.setAttribute("aria-label","Region");
  ["inland","coastal"].forEach(k=>{const b=el("button","",k==="inland"?"Inland (Gauteng)":"Coastal");b.setAttribute("aria-pressed",region===k);b.onclick=()=>{region=k;store("briefing-region",k);renderRates()};seg.appendChild(b)});r.appendChild(seg);
@@ -321,6 +329,23 @@ function renderRates(){const r=document.getElementById("rates");r.innerHTML="";r
 
  r.appendChild(el("div","sec","Interest rates"));
  const g2=el("div","grid");[["Repo rate",R.repo],["Prime lending",R.prime]].forEach(x=>{const t=el("div","tile rate");t.appendChild(el("div","k",x[0]));t.appendChild(el("div","v",x[1]||"—"));if(R.lastSet)t.appendChild(el("div","fine",R.lastSet));g2.appendChild(t)});r.appendChild(g2);
+
+ /* one combined "Coming up" card */
+ const h=el("div","card hero");h.style.marginTop="22px";h.appendChild(el("div","label","Coming up"));
+ if(D.upcoming.length){
+  h.appendChild(el("div","group","Fuel · projected"+(D.upcomingMeta.asOf?" from "+D.upcomingMeta.asOf:"")));
+  D.upcoming.forEach(x=>heroRow(h,x.what,x.sub,x.chg));
+  if(D.upcomingMeta.note)h.appendChild(el("p","note",D.upcomingMeta.note));}
+ if(R.next.label){
+  h.appendChild(el("div","group","Next SARB rate decision"));
+  const cd=countdown(R.next.iso),past=cd==="Decided";
+  heroRow(h,R.next.label,past?"Decision made — waiting for today's update":"",past?"":cd);
+  if(R.expected&&!past){
+   const sub=[R.ifRepo?"Repo "+R.repo+" → "+R.ifRepo:"",R.ifPrime?"Prime "+R.prime+" → "+R.ifPrime:""].filter(Boolean).join(" · ");
+   heroRow(h,R.expected.sub||"Expected move",sub,R.expected.chg);
+  }else if(!past)heroRow(h,"Expected move","No clear forecast yet","—");}
+ const rows=h.querySelectorAll(".row");if(rows.length)rows[rows.length-1].classList.add("last");
+ if(rows.length){h.appendChild(el("span","badge","Projections and forecasts, not official decisions"));r.appendChild(h)}
  if(R.otherDates)r.appendChild(el("p","fine","Later decision dates: "+R.otherDates+"."));
 
  if(D.sources.length){r.appendChild(el("div","sec","Sources"));const s=el("div","card srcs");D.sources.forEach(x=>s.appendChild(link(x.u,x.t+" ↗")));r.appendChild(s)}}
@@ -340,11 +365,15 @@ async function load(manual){
  try{
   const res=await fetch("data.json?t="+Date.now(),{cache:"no-store"});
   if(!res.ok)throw new Error("HTTP "+res.status);
+  const wasOffline=offline;offline=res.headers.get("X-From-Cache")==="1";
   const fresh=normalize(await res.json());
   if(manual&&await newAppVersion()){location.reload();return}
-  if(tryRender(fresh)){store("briefing-data",fresh);if(manual)toast(fresh.updated===before?"Already up to date":"Updated to "+fresh.updated)}
+  if(tryRender(fresh)){store("briefing-data",fresh);
+   if(manual)toast(offline?"Offline · showing your last update":fresh.updated===before?"Already up to date":"Updated to "+fresh.updated);
+   else if(wasOffline&&!offline)toast("Back online")}
   else if(manual)toast("Today's update had a problem · showing the last good one");
  }catch(e){
+  offline=true;if(D)try{renderAll()}catch(_){}
   if(!D)document.getElementById("ai").innerHTML='<div class="empty">Couldn\'t load your briefing. Check your connection and pull down to try again.</div>';
   else if(manual)toast(navigator.onLine===false?"Offline · showing your last update":"Couldn't refresh · showing your last update");
  }finally{loading=false;setTimeout(()=>btn.classList.remove("spin"),300)}}
@@ -354,6 +383,8 @@ function show(tab){document.body.dataset.tab=tab;document.getElementById("pageTi
  document.querySelectorAll("nav.tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===tab));
  document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id===tab));window.scrollTo(0,0);store("briefing-tab",tab)}
 document.querySelectorAll("nav.tabs button").forEach(b=>b.addEventListener("click",()=>show(b.dataset.tab)));
+document.querySelector("nav.tabs .inner").addEventListener("keydown",e=>{const order=["ai","crypto","rates"];const i=order.indexOf(document.body.dataset.tab);
+ const n=e.key==="ArrowRight"?(i+1)%3:e.key==="ArrowLeft"?(i+2)%3:-1;if(n<0)return;e.preventDefault();show(order[n]);document.getElementById("tab-"+order[n]).focus()});
 
 /* ---------- token settings ---------- */
 const dlg=document.getElementById("settings"),chips=document.getElementById("tokenChips");

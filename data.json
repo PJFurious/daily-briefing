@@ -8,7 +8,9 @@
    "text": "OpenAI's GPT-6.3 Astra scored 64 on the Artificial Analysis Intelligence Index, one point behind Claude Fable 5.2, at about a quarter of the cost per task.",
    "source": "Artificial Analysis",
    "url": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence",
-   "details": "Artificial Analysis runs an Intelligence Index that combines many separate tests into one score per AI model.\nOpenAI released GPT-6.3 Astra on 11 December. At its highest effort setting it scored 64, two points up on GPT-6.2 Astra and one point behind Anthropic's Claude Fable 5.2 (65), with Google's Gemini 4 Neon on 62.\nThe bigger gap is cost: running the index cost about $6 per task with GPT-6.3 Astra against about $27 for Claude Fable 5.2."
+   "details": "Artificial Analysis runs an Intelligence Index that combines many separate tests into one score per AI model.\nOpenAI released GPT-6.3 Astra on 11 December. At its highest effort setting it scored 64, two points up on GPT-6.2 Astra and one point behind Anthropic's Claude Fable 5.2 (65), with Google's Gemini 4 Neon on 62.\nThe bigger gap is cost: running the index cost about $6 per task with GPT-6.3 Astra against about $27 for Claude Fable 5.2.",
+   "top": true,
+   "why": "The race at the top of AI is now about price as much as smarts: near-best performance for about a quarter of the cost."
   },
   {
    "date": "8 Dec",
@@ -99,7 +101,9 @@
    "text": "Bitcoin is down 47% year to date as worries about AI and quantum encryption weigh on investors.",
    "source": "Crypto Briefing",
    "url": "https://cryptobriefing.com/bitcoin-down-47-percent-quantum-ai-fears/",
-   "details": "By 12 December, Bitcoin had lost 47% of its value since the start of 2026, and Wall Street has been cooling on it.\nThe main worry is that advances in AI and quantum computing could one day break the encryption that secures Bitcoin wallets. That goes to the heart of Bitcoin's selling point as a secure alternative to traditional finance, even though no practical attack on Bitcoin has been shown."
+   "details": "By 12 December, Bitcoin had lost 47% of its value since the start of 2026, and Wall Street has been cooling on it.\nThe main worry is that advances in AI and quantum computing could one day break the encryption that secures Bitcoin wallets. That goes to the heart of Bitcoin's selling point as a secure alternative to traditional finance, even though no practical attack on Bitcoin has been shown.",
+   "top": true,
+   "why": "Fears that AI could weaken crypto's encryption are now moving prices across the whole market, not just Bitcoin."
   },
   {
    "tags": [
@@ -127,12 +131,12 @@
    "tags": [
     "XRP"
    ],
-   "date": "Mid Dec",
+   "date": "12 Dec",
    "title": "XRP Ledger security fix stalls",
-   "text": "A ledger security fix has only 8 validator votes; about 20 more are needed by around 17 December for it to take effect in 2026.",
+   "text": "Only 8 of 35 validators back the xrpld 3.5.0 security fix; about 20 more were needed by around 17 December for it to activate this year.",
    "source": "CryptoTicker",
    "url": "https://cryptoticker.io/en/xrp-price-prediction-xrpld-3-5-0-eight-validators/",
-   "details": "A security fix for the XRP Ledger only switches on once enough validators vote for it.\nSupport dropped from 30 votes to 10 after Ripple's own validators pulled out, and then sat at 8. For it to take effect in 2026, about 20 more validators would need to back it by around 17 December, and the majority would have to hold for two weeks."
+   "details": "A security fix for the XRP Ledger only switches on once enough validators (the computers that run the network) vote for it: 28 of 35 are needed, and the majority must hold for two weeks.\nOn 12 December only 8 of 35 supported the xrpld 3.5.0 security package. For it to activate in 2026, about 20 more would have had to sign on by around 17 December, so January 2027 now looks more likely."
   },
   {
    "tags": [
@@ -180,6 +184,17 @@
   },
   {
    "tags": [
+    "ETH"
+   ],
+   "date": "6 Dec",
+   "title": "Ethereum's worst month of 2026",
+   "text": "Ethereum ended November down 26.2%, its worst monthly result this year, with $1.5 billion in total ETF outflows.",
+   "source": "Incrypted",
+   "url": "https://incrypted.com/en/weekly-quantum-threat-another-bitcoin-crash-wlfi-issues-and-new-challenges-for-nvidia/",
+   "details": "Ethereum fell 26.2% in November, its worst month this year.\nInvestors pulled $1.5 billion out of spot Ethereum ETFs during November, and more than $155 million left on 3 December alone. Around the start of December it was trading near $1,408."
+  },
+  {
+   "tags": [
     "XRP"
    ],
    "date": "4 Dec",
@@ -210,17 +225,6 @@
    "source": "edgeX News",
    "url": "https://pro.edgex.exchange/en-US/news/article/polygon-post-quantum-signatures-base-open-money-stack",
    "details": "On 3 December, Polygon announced that Base, Coinbase's blockchain, is now connected to Polygon's Open Money Stack.\nPayment providers and online marketplaces can accept and settle payments from customers holding USDC on Base, with bank (fiat) access, wallets and payment routing handled through a single integration."
-  },
-  {
-   "tags": [
-    "ETH"
-   ],
-   "date": "Early Dec",
-   "title": "Ethereum's worst month of 2026",
-   "text": "Ethereum ended November down 26.2%, its worst monthly result this year, with $1.5 billion in total ETF outflows.",
-   "source": "Incrypted",
-   "url": "https://incrypted.com/en/weekly-quantum-threat-another-bitcoin-crash-wlfi-issues-and-new-challenges-for-nvidia/",
-   "details": "Ethereum fell 26.2% in November, its worst month this year.\nInvestors pulled $1.5 billion out of spot Ethereum ETFs during November, and more than $155 million left on 3 December alone. Around the start of December it was trading near $1,408."
   }
  ],
  "fuel": {
@@ -286,13 +290,18 @@
  "upcoming": [
   {
    "what": "Petrol 95",
-   "sub": "Projected for early January 2027",
+   "sub": "From 6 Jan 2027",
    "chg": "≈ −R1.79"
   },
   {
    "what": "Petrol 93",
-   "sub": "Projected for early January 2027",
+   "sub": "From 6 Jan 2027",
    "chg": "≈ −R1.68"
+  },
+  {
+   "what": "Diesel (wholesale)",
+   "sub": "From 6 Jan 2027",
+   "chg": "≈ −R1.23 to −R1.61"
   }
  ],
  "rates": {
@@ -329,5 +338,11 @@
    "t": "January fuel outlook · EWN",
    "u": "https://www.ewn.co.za/petrol-and-diesel-prices-could-drop-again-in-january/"
   }
- ]
+ ],
+ "updatedIso": "2026-12-15T01:30:00+02:00",
+ "upcomingMeta": {
+  "asOf": "8 Dec CEF data",
+  "iso": "2027-01-06T00:00:00+02:00",
+  "note": "The temporary fuel-levy relief ends on 5 Jan, adding R1/L back to petrol and R1.50/L to diesel, so the cut is smaller than it would otherwise be (up to R2.79 for petrol)."
+ }
 }

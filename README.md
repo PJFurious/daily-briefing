@@ -16,11 +16,11 @@ Run `python3 validate.py` before every push. Do not push if it fails.
 
 ## data.json shape
 
-- `updated`: display date, e.g. `"16 December 2026"`
-- `ai[]`: `{date, tag, title, text, details, source, url}` — newest first; `details` is 2–3 short paragraphs separated by `\n`
-- `crypto[]`: `{tags:[token codes or "ALL"], date, title, text, details, source, url}` — tokens: PAXG, XAUT, XRP, POL, SOL, BTC, ETH, NEAR
+- `updated`: display date, e.g. `"16 December 2026"`; `updatedIso`: when the update ran, e.g. `"2026-12-16T05:45:00+02:00"` (the app warns if it is over 36 hours old)
+- `ai[]`: `{date, tag, title, text, details, source, url, top?, why?}` — newest first; `date` is `"D Mon"` (when it happened or was announced, max 14 days old); `details` is 2–3 short paragraphs separated by `\n`; exactly ONE item has `"top": true` (the day's most significant story) plus `why` (one sentence: why it matters)
+- `crypto[]`: `{tags:[token codes or "ALL"], date, title, text, details, source, url, top?, why?}` — same rules, exactly one `top` — tokens: PAXG, XAUT, XRP, POL, SOL, BTC, ETH, NEAR
 - `fuel`: `{effective, vs, inland[], coastal[]}`, each entry `{k, v, d, dir:"up"|"down", wholesale?}`
-- `upcoming[]`: `{what, sub, chg}` — projected FUEL changes only (the rate decision comes from `rates`); remove entries once their date has passed
+- `upcoming[]`: `{what, sub, chg}` with `upcomingMeta: {asOf, iso, note?}` (`iso` = when the projected prices take effect; the app hides them after that); — projected FUEL changes only (the rate decision comes from `rates`); remove entries once their date has passed
 - `rates`: `{repo, prime, lastSet, next:{label, iso}, expected:{sub, chg}|null, ifRepo, ifPrime, forecastNote, otherDates}`
 - `sources[]`: `{t, u}`
 

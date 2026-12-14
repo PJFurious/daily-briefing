@@ -5,9 +5,12 @@ Usage: python3 validate.py [path/to/data.json]
 The daily update must run this and must not push if it fails.
 """
 import json
+import re
 import sys
 from datetime import datetime, timezone
 
+MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]
+MAX_AGE_DAYS = 14
 TOKENS = {"PAXG", "XAUT", "XRP", "POL", "SOL", "BTC", "ETH", "NEAR", "ALL"}
 errors = []
 
@@ -35,6 +38,9 @@ def check_news(items, where, kind):
         err(where, "must be a non-empty list")
         return
     titles = set()
+    tops = 0
+    prev = None
+    now = datetime.now(timezone.utc)
     for n, i in enumerate(items):
         w = f"{where}[{n}]"
         if not isinstance(i, dict):
@@ -57,9 +63,31 @@ def check_news(items, where, kind):
                 bad = [x for x in tags if x not in TOKENS]
                 if bad:
                     err(w, f"unknown tags {bad}; allowed {sorted(TOKENS)}")
+        dt = i.get("date", "")
+        m = re.fullmatch(r"(\d{1,2}) (" + "|".join(MONTHS) + r")", dt or "")
+        if not m:
+            err(w, f"date must look like '16 Dec' (got {dt!r})")
+        else:
+            month = MONTHS.index(m.group(2)) + 1
+            year = now.year if month <= now.month + 1 else now.year - 1
+            try:
+                when = datetime(year, month, int(m.group(1)), tzinfo=timezone.utc)
+                age = (now - when).days
+                if age > MAX_AGE_DAYS:
+                    err(w, f"{dt} is {age} days old (max {MAX_AGE_DAYS}); drop it")
+                if prev and when > prev:
+                    err(w, "items must be newest first")
+                prev = when
+            except ValueError:
+                err(w, f"impossible date {dt!r}")
+        if i.get("top") is True:
+            tops += 1
+            need_str(i, "why", w)
         u = i.get("url", "")
         if "/category/" in u or "/tag/" in u or u.rstrip("/").endswith(("/news", "/finance")):
             err(w, f"url looks like a category page, not an article: {u}")
+    if tops != 1:
+        err(where, f"exactly one item must have \"top\": true (found {tops})")
 
 
 def main(path):
@@ -73,6 +101,12 @@ def main(path):
         return 1
 
     need_str(d, "updated", "updated")
+    try:
+        up = datetime.fromisoformat(d.get("updatedIso", ""))
+        if up.tzinfo is None:
+            err("updatedIso", "must include a timezone, e.g. +02:00")
+    except ValueError:
+        err("updatedIso", "must be an ISO time like 2026-12-16T05:45:00+02:00")
     check_news(d.get("ai"), "ai", "ai")
     check_news(d.get("crypto"), "crypto", "crypto")
 
@@ -107,6 +141,18 @@ def main(path):
         for n, u in enumerate(up):
             for k in ("what", "sub", "chg"):
                 need_str(u, k, f"upcoming[{n}]")
+
+    meta = d.get("upcomingMeta")
+    if up_list := d.get("upcoming"):
+        if not isinstance(meta, dict):
+            err("upcomingMeta", "required when upcoming has items: {asOf, iso, note?}")
+        else:
+            need_str(meta, "asOf", "upcomingMeta")
+            try:
+                if datetime.fromisoformat(meta.get("iso", "")) < datetime.now(timezone.utc):
+                    err("upcomingMeta.iso", "projection date has passed; clear upcoming")
+            except ValueError:
+                err("upcomingMeta.iso", "must be an ISO date with timezone")
 
     r = d.get("rates")
     if not isinstance(r, dict):
