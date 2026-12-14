@@ -122,20 +122,22 @@ dialog .fine{margin:0 0 14px}
 .acts .no{background:var(--soft);color:var(--ink)}
 .acts .yes{background:var(--solid-cr);color:#fff}
 
-/* full-screen story view */
-#detail{width:100%;max-width:100%;height:100%;max-height:100%;margin:0;padding:0;border-radius:0;box-shadow:none;background:var(--bg);display:none;flex-direction:column}
-#detail[open]{display:flex;animation:slide .25s ease}
-@keyframes slide{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
-.dbar{display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 10px;border-bottom:1px solid var(--line);background:var(--bg)}
-.back{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 12px 0 6px;border:0;border-radius:999px;background:var(--accent-bg);color:var(--accent);font:700 15px Inter,system-ui,sans-serif;cursor:pointer}
-.dscroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
-.dinner{max-width:680px;margin:0 auto;padding:22px 22px 28px}
+/* story sheet: slides up over the tab, swipe down (or Close) to dismiss */
+#detail{width:100%;max-width:640px;max-height:90vh;max-height:90dvh;margin:auto auto 0;padding:0;border-radius:24px 24px 0 0;background:var(--card);display:none;flex-direction:column;overflow:hidden;touch-action:pan-y}
+#detail[open]{display:flex;animation:up .28s ease}
+@keyframes up{from{transform:translateY(60px);opacity:0}to{transform:none;opacity:1}}
+.grabzone{padding:12px 0 6px;flex:none;cursor:grab}
+.grab{width:44px;height:5px;border-radius:9px;background:var(--line);margin:0 auto}
+.dscroll{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.dinner{padding:8px 22px 8px}
 .dinner .top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-#dTitle{font-size:27px;line-height:1.2;margin:14px 0 18px;letter-spacing:-.02em;font-weight:800}
-#dBody p{font-size:17.5px;line-height:1.7;margin:0 0 18px}
-.dsrc{font-size:13px;color:var(--muted);margin-top:8px}
-.dfoot{padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:var(--bg)}
-.dfoot a{display:block;max-width:680px;margin:0 auto;text-align:center;padding:15px;border-radius:14px;background:var(--solid);color:#fff;font:700 16px Inter,system-ui,sans-serif;text-decoration:none}
+#dTitle{font-size:24px;line-height:1.25;margin:12px 0 14px;letter-spacing:-.01em;font-weight:800}
+#dBody p{font-size:17px;line-height:1.65;margin:0 0 16px}
+.dsrc{font-size:13px;color:var(--muted);margin:0 0 6px}
+.dbtns{display:flex;gap:10px;flex:none;padding:10px 22px calc(16px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:var(--card)}
+.dbtns a,.dbtns button{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;min-height:52px;padding:10px 12px;border-radius:14px;font:700 15px Inter,system-ui,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.dbtns a{background:var(--solid);color:#fff}
+.dbtns button{background:var(--soft);color:var(--ink)}
 </style>
 </head>
 <body data-tab="ai">
@@ -170,14 +172,14 @@ dialog .fine{margin:0 0 14px}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <dialog id="detail" aria-labelledby="dTitle">
-  <div class="dbar"><button class="back" id="dClose"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Back</button></div>
+  <div class="grabzone" aria-hidden="true"><div class="grab"></div></div>
   <div class="dscroll"><article class="dinner">
     <div class="top" id="dTop"></div>
     <h2 id="dTitle"></h2>
     <div id="dBody"></div>
     <p class="dsrc" id="dSrc"></p>
   </article></div>
-  <div class="dfoot"><a id="dLink" target="_blank" rel="noopener">Read the full article ↗</a></div>
+  <div class="dbtns"><button id="dClose">Close</button><a id="dLink" target="_blank" rel="noopener">Read full article ↗</a></div>
 </dialog>
 
 <dialog id="settings" aria-labelledby="setTitle">
@@ -189,6 +191,7 @@ dialog .fine{margin:0 0 14px}
 
 <script>
 /* All news and figures live in data.json, which the daily update rewrites. */
+const APP_VERSION="2026-12-15c"; /* bump on every page change so open apps pick it up */
 const TOKENS=["PAXG","XAUT","XRP","POL","SOL","BTC","ETH","NEAR"];
 const TOKEN_NAMES={PAXG:"PAX Gold",XAUT:"Tether Gold",XRP:"XRP",POL:"Polygon",SOL:"Solana",BTC:"Bitcoin",ETH:"Ethereum",NEAR:"NEAR Protocol"};
 const TITLES={ai:"AI breakthroughs",crypto:"Crypto news",rates:"Fuel & rates"};
@@ -328,6 +331,8 @@ function renderAll(){renderAI();renderCrypto();renderRates()}
 function tryRender(data){const prev=D;D=data;try{renderAll();return true}catch(e){console.error(e);D=prev;if(prev)try{renderAll()}catch(_){}return false}}
 
 let loading=false;
+/* if the app itself was updated, reload so the new version shows straight away */
+async function newAppVersion(){try{const t=await (await fetch("./?v="+Date.now(),{cache:"no-store"})).text();const m=t.match(/APP_VERSION="([^"]+)"/);return !!(m&&m[1]!==APP_VERSION)}catch(e){return false}}
 async function load(manual){
  if(loading)return;loading=true;
  const btn=document.getElementById("refreshBtn");btn.classList.add("spin");
@@ -336,6 +341,7 @@ async function load(manual){
   const res=await fetch("data.json?t="+Date.now(),{cache:"no-store"});
   if(!res.ok)throw new Error("HTTP "+res.status);
   const fresh=normalize(await res.json());
+  if(manual&&await newAppVersion()){location.reload();return}
   if(tryRender(fresh)){store("briefing-data",fresh);if(manual)toast(fresh.updated===before?"Already up to date":"Updated to "+fresh.updated)}
   else if(manual)toast("Today's update had a problem · showing the last good one");
  }catch(e){
@@ -358,8 +364,19 @@ document.getElementById("saveSettings").onclick=()=>{selected=[...chips.querySel
 /* ---------- full-screen story: Back button / system back closes it ---------- */
 const det=document.getElementById("detail");
 document.getElementById("dClose").onclick=()=>{if(history.state&&history.state.detail)history.back();else det.close()};
+det.addEventListener("click",e=>{if(e.target===det)document.getElementById("dClose").click()});
 det.addEventListener("cancel",e=>{e.preventDefault();document.getElementById("dClose").click()});
 window.addEventListener("popstate",()=>{if(det.open)det.close()});
+/* swipe down on a story (from its top) to close it */
+(function(){const sc=det.querySelector(".dscroll");let y0=null,dy=0;
+ det.addEventListener("touchstart",e=>{if(sc.scrollTop<=0&&e.touches.length===1){y0=e.touches[0].clientY;dy=0;det.style.transition="none"}else y0=null},{passive:true});
+ det.addEventListener("touchmove",e=>{if(y0===null)return;dy=e.touches[0].clientY-y0;
+  if(dy>0&&sc.scrollTop<=0){det.style.transform="translateY("+dy*.8+"px)";det.style.opacity=Math.max(.4,1-dy/600)}else if(dy<0)y0=null},{passive:true});
+ det.addEventListener("touchend",()=>{if(y0===null&&!dy)return;const close=dy>110;y0=null;
+  det.style.transition="transform .2s, opacity .2s";
+  if(close){det.style.transform="translateY(100%)";det.style.opacity=0;setTimeout(()=>{document.getElementById("dClose").click();det.style.transform="";det.style.opacity="";det.style.transition=""},180)}
+  else{det.style.transform="";det.style.opacity=""}dy=0});})();
+
 /* called by the Android app's back button; returns true if it closed something */
 window.briefingBack=function(){if(det.open){document.getElementById("dClose").click();return true}if(dlg.open){dlg.close();return true}return false};
 
