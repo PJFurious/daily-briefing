@@ -73,6 +73,19 @@ main{max-width:720px;margin:0 auto;padding:6px calc(16px + env(safe-area-inset-r
 .titlebtn:focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:4px}
 .banner{display:flex;gap:10px;align-items:flex-start;margin:0 0 12px;padding:11px 14px;border-radius:14px;background:var(--cr-bg);color:var(--ink);font-size:13.5px;line-height:1.45;border:1px solid var(--line)}
 .banner b{font-weight:700}
+.news.read{opacity:.62}
+.news.read:not(.lead){background:var(--soft);box-shadow:none}
+.news.read.lead{opacity:.8}
+.readmark{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:var(--good)}
+.lead .readmark{color:#fff}
+.unreaddot{width:9px;height:9px;border-radius:9px;background:var(--accent);flex:none}
+.lead .unreaddot{background:#fff}
+.asofrow{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:2px 4px 14px}
+.asofrow .asof{margin:0}
+.markall{flex:none;border:0;background:none;color:var(--accent);font:600 12.5px Inter,system-ui,sans-serif;padding:6px 0;cursor:pointer}
+nav.tabs button{position:relative}
+.badge-n{position:absolute;top:0;left:calc(50% + 10px);min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--bad);color:#fff;font:700 11px/18px Inter,system-ui,sans-serif;text-align:center}
+.dread{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);margin:0 0 6px}
 .empty{text-align:center;color:var(--muted);padding:36px 12px}
 .chiprow{display:flex;gap:8px;overflow-x:auto;padding:0 2px 4px;margin-bottom:14px;scrollbar-width:none}
 .chip{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:38px;font:600 13.5px Inter,system-ui,sans-serif;padding:7px 14px;border-radius:999px;background:var(--card);color:var(--ink);border:1px solid var(--line);cursor:pointer}
@@ -189,6 +202,7 @@ dialog .fine{margin:0 0 14px}
     <h2 id="dTitle"></h2>
     <div id="dBody"></div>
     <p class="dsrc" id="dSrc"></p>
+    <button class="markall" id="dUnread" hidden>Mark as unread</button>
   </article></div>
   <div class="dbtns"><button id="dClose">Close</button><a id="dLink" target="_blank" rel="noopener">Read full article ↗</a></div>
 </dialog>
@@ -202,7 +216,7 @@ dialog .fine{margin:0 0 14px}
 
 <script>
 /* All news and figures live in data.json, which the daily update rewrites. */
-const APP_VERSION="2026-12-15d"; /* bump on every page change so open apps pick it up */
+const APP_VERSION="2026-12-15e"; /* bump on every page change so open apps pick it up */
 const TOKENS=["PAXG","XAUT","XRP","POL","SOL","BTC","ETH","NEAR"];
 const TOKEN_NAMES={PAXG:"PAX Gold",XAUT:"Tether Gold",XRP:"XRP",POL:"Polygon",SOL:"Solana",BTC:"Bitcoin",ETH:"Ethereum",NEAR:"NEAR Protocol"};
 const TITLES={ai:"AI breakthroughs",crypto:"Crypto news",rates:"Fuel & rates"};
@@ -211,6 +225,19 @@ function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(
 let selected=(store("briefing-tokens")||TOKENS.slice()).filter(t=>TOKENS.includes(t));
 let region=store("briefing-region")==="coastal"?"coastal":"inland";
 let D=null;
+/* ---------- read tracking (per device) ---------- */
+const idOf=i=>(i.url||"")+"|"+i.title;
+let readSet=new Set((()=>{const v=store("briefing-read");return Array.isArray(v)?v:[]})());
+function saveRead(){if(D){const live=new Set(D.ai.concat(D.crypto).map(idOf));readSet=new Set([...readSet].filter(x=>live.has(x)))}store("briefing-read",[...readSet])}
+const isRead=i=>readSet.has(idOf(i));
+function markRead(i){if(isRead(i))return;readSet.add(idOf(i));saveRead();renderNews();}
+function renderNews(){const y=window.scrollY;renderAI();renderCrypto();updateBadges();window.scrollTo(0,y)}
+function visibleCrypto(){return D.crypto.filter(i=>i.tags.includes("ALL")||i.tags.some(t=>selected.includes(t)))}
+function updateBadges(){if(!D)return;
+ [["ai",D.ai],["crypto",visibleCrypto()]].forEach(([tab,list])=>{const b=document.getElementById("tab-"+tab);let n=b.querySelector(".badge-n");
+  const c=list.filter(i=>!isRead(i)).length;
+  if(!c){if(n)n.remove();b.setAttribute("aria-label",b.textContent.trim());return}
+  if(!n){n=el("span","badge-n");b.appendChild(n)}n.textContent=c>9?"9+":String(c);b.setAttribute("aria-label",b.dataset.tab.toUpperCase()+", "+c+" unread")})}
 
 /* ---------- data checks: never let a bad update break the app ---------- */
 const str=v=>typeof v==="string"?v:(v==null?"":String(v));
@@ -251,42 +278,50 @@ function staleBanner(r){
  const b=el("div","banner");b.setAttribute("role","status");
  const msg=offline?"You're offline. Showing the briefing from "+D.updated+".":"This briefing is from "+D.updated+". Today's update hasn't arrived yet.";
  b.appendChild(el("span","","⚠"));const s=el("span","",msg);b.appendChild(s);r.appendChild(b)}
-function asof(){return el("p","asof","Updated "+D.updated+" · refreshes daily at about 6am")}
+function asof(list){const row=el("div","asofrow");row.appendChild(el("p","asof","Updated "+D.updated+" · daily at about 6am"));
+ if(list&&list.some(i=>!isRead(i))){const b=el("button","markall","Mark all read");b.onclick=()=>{list.forEach(i=>readSet.add(idOf(i)));saveRead();renderNews();toast("All marked as read")};row.appendChild(b)}
+ return row}
 function link(url,text,cls){const a=el("a",cls||"",text);if(url){a.href=url;a.target="_blank";a.rel="noopener"}return a}
 
 /* ---------- news ---------- */
 function newsCard(i,pill,lead){
- const c=el("article","card news"+(lead?" lead":""));
+ const rd=isRead(i);
+ const c=el("article","card news"+(lead?" lead":"")+(rd?" read":""));
  const t=el("div","top");
+ if(!rd){const d=el("span","unreaddot");d.title="Unread";t.appendChild(d)}
  if(lead)t.appendChild(el("span","topflag","★ Top story"));
- t.appendChild(el("span","pill",pill));t.appendChild(el("span","date",i.date));c.appendChild(t);
- const h=el("h3");const tb=el("button","titlebtn",i.title);tb.setAttribute("aria-label",(lead?"Top story: ":"")+i.title+". Open full summary");h.appendChild(tb);c.appendChild(h);
+ t.appendChild(el("span","pill",pill));t.appendChild(el("span","date",i.date));
+ if(rd)t.appendChild(el("span","readmark","✓ Read"));c.appendChild(t);
+ const h=el("h3");const tb=el("button","titlebtn",i.title);tb.setAttribute("aria-label",(lead?"Top story: ":"")+i.title+(rd?". Read":". Unread")+". Open full summary");h.appendChild(tb);c.appendChild(h);
  if(i.text)c.appendChild(el("p","",i.text));
  if(lead&&i.why){const w=el("div","why");w.appendChild(el("b","","Why it matters: "));w.appendChild(document.createTextNode(i.why));c.appendChild(w)}
  const f=el("div","foot");
- if(i.url){const a=link(i.url,i.source+" ↗","src");a.addEventListener("click",e=>e.stopPropagation());f.appendChild(a)}else f.appendChild(el("span","src",i.source));
+ if(i.url){const a=link(i.url,i.source+" ↗","src");a.addEventListener("click",e=>{e.stopPropagation();setTimeout(()=>markRead(i),300)});f.appendChild(a)}else f.appendChild(el("span","src",i.source));
  const more=el("span","more","Details ›");more.setAttribute("aria-hidden","true");f.appendChild(more);c.appendChild(f);
  const open=()=>openDetail(i,pill);
  c.addEventListener("click",open);
  return c}
 
-function openDetail(i,pill){
+let current=null;
+function openDetail(i,pill){current=i;
  const top=document.getElementById("dTop");top.innerHTML="";top.appendChild(el("span","pill",pill));top.appendChild(el("span","date",i.date));
  document.getElementById("dTitle").textContent=i.title;
  const b=document.getElementById("dBody");b.innerHTML="";
  (i.details||i.text).split("\n").filter(Boolean).forEach(t=>b.appendChild(el("p","",t)));
  document.getElementById("dSrc").textContent="Source: "+i.source;
+ if(!isRead(i)){readSet.add(idOf(i));saveRead()}
+ const u=document.getElementById("dUnread");u.textContent="Mark as unread";u.hidden=false;
  const l=document.getElementById("dLink");
  if(i.url){l.href=i.url;l.textContent="Read article ↗";l.style.display=""}else l.style.display="none";
  const d=document.getElementById("detail");d.showModal();d.querySelector(".dscroll").scrollTop=0;
  history.pushState({detail:1},"")}
 
-function renderAI(){const r=document.getElementById("ai");r.innerHTML="";r.appendChild(asof());staleBanner(r);
+function renderAI(){const r=document.getElementById("ai");r.innerHTML="";r.appendChild(asof(D.ai));staleBanner(r);
  if(!D.ai.length){r.appendChild(el("div","empty","No AI news in this update."));return}
  D.ai.forEach(i=>r.appendChild(newsCard(i,i.tag,i.top)))}
 
 let focus=null; /* one token picked from the chip row, or null for all selected tokens */
-function renderCrypto(){const r=document.getElementById("crypto");r.innerHTML="";r.appendChild(asof());staleBanner(r);
+function renderCrypto(){const r=document.getElementById("crypto");r.innerHTML="";r.appendChild(asof(visibleCrypto()));staleBanner(r);
  if(focus&&!selected.includes(focus))focus=null;
  if(!selected.length){r.appendChild(el("div","empty","No tokens selected. Tap Tokens to choose some."));return}
  const row=el("div","chiprow");row.setAttribute("role","group");row.setAttribute("aria-label","Filter by token");
@@ -317,21 +352,8 @@ function countdown(iso){
 function renderRates(){const r=document.getElementById("rates");r.innerHTML="";r.appendChild(asof());staleBanner(r);
  const R=D.rates,F=D.fuel;
 
- /* today's prices first */
- r.appendChild(el("div","sec","Fuel prices"+(F.effective?" · from "+F.effective:"")));
- const seg=el("div","seg");seg.setAttribute("role","group");seg.setAttribute("aria-label","Region");
- ["inland","coastal"].forEach(k=>{const b=el("button","",k==="inland"?"Inland (Gauteng)":"Coastal");b.setAttribute("aria-pressed",region===k);b.onclick=()=>{region=k;store("briefing-region",k);renderRates()};seg.appendChild(b)});r.appendChild(seg);
- const g=el("div","grid");
- F[region].forEach(f=>{const t=el("div","tile");t.appendChild(el("div","k",f.k+(f.wholesale?" *":"")));const v=el("div","v","R"+f.v);v.appendChild(el("small",""," /L"));t.appendChild(v);if(f.d)t.appendChild(el("div","d "+f.dir,f.d+(F.vs?" vs "+F.vs:"")));g.appendChild(t)});
- r.appendChild(g);
- if(!F[region].length)r.appendChild(el("p","fine","Fuel prices are missing from this update."));
- else r.appendChild(el("p","fine","* Diesel is the wholesale price; what you pay at the pump will differ."));
-
- r.appendChild(el("div","sec","Interest rates"));
- const g2=el("div","grid");[["Repo rate",R.repo],["Prime lending",R.prime]].forEach(x=>{const t=el("div","tile rate");t.appendChild(el("div","k",x[0]));t.appendChild(el("div","v",x[1]||"—"));if(R.lastSet)t.appendChild(el("div","fine",R.lastSet));g2.appendChild(t)});r.appendChild(g2);
-
  /* one combined "Coming up" card */
- const h=el("div","card hero");h.style.marginTop="22px";h.appendChild(el("div","label","Coming up"));
+ const h=el("div","card hero");h.appendChild(el("div","label","Coming up"));
  if(D.upcoming.length){
   h.appendChild(el("div","group","Fuel · projected"+(D.upcomingMeta.asOf?" from "+D.upcomingMeta.asOf:"")));
   D.upcoming.forEach(x=>heroRow(h,x.what,x.sub,x.chg));
@@ -345,12 +367,25 @@ function renderRates(){const r=document.getElementById("rates");r.innerHTML="";r
    heroRow(h,R.expected.sub||"Expected move",sub,R.expected.chg);
   }else if(!past)heroRow(h,"Expected move","No clear forecast yet","—");}
  const rows=h.querySelectorAll(".row");if(rows.length)rows[rows.length-1].classList.add("last");
+ if(R.next.label&&R.otherDates)h.appendChild(el("p","note","Later decisions: "+R.otherDates+"."));
  if(rows.length){h.appendChild(el("span","badge","Projections and forecasts, not official decisions"));r.appendChild(h)}
- if(R.otherDates)r.appendChild(el("p","fine","Later decision dates: "+R.otherDates+"."));
+ /* today's prices */
+ r.appendChild(el("div","sec","Fuel prices"+(F.effective?" · from "+F.effective:"")));
+ const seg=el("div","seg");seg.setAttribute("role","group");seg.setAttribute("aria-label","Region");
+ ["inland","coastal"].forEach(k=>{const b=el("button","",k==="inland"?"Inland (Gauteng)":"Coastal");b.setAttribute("aria-pressed",region===k);b.onclick=()=>{region=k;store("briefing-region",k);renderRates()};seg.appendChild(b)});r.appendChild(seg);
+ const g=el("div","grid");
+ F[region].forEach(f=>{const t=el("div","tile");t.appendChild(el("div","k",f.k+(f.wholesale?" *":"")));const v=el("div","v","R"+f.v);v.appendChild(el("small",""," /L"));t.appendChild(v);if(f.d)t.appendChild(el("div","d "+f.dir,f.d+(F.vs?" vs "+F.vs:"")));g.appendChild(t)});
+ r.appendChild(g);
+ if(!F[region].length)r.appendChild(el("p","fine","Fuel prices are missing from this update."));
+ else r.appendChild(el("p","fine","* Diesel is the wholesale price; what you pay at the pump will differ."));
+
+ r.appendChild(el("div","sec","Interest rates"));
+ const g2=el("div","grid");[["Repo rate",R.repo],["Prime lending",R.prime]].forEach(x=>{const t=el("div","tile rate");t.appendChild(el("div","k",x[0]));t.appendChild(el("div","v",x[1]||"—"));if(R.lastSet)t.appendChild(el("div","fine",R.lastSet));g2.appendChild(t)});r.appendChild(g2);
+
 
  if(D.sources.length){r.appendChild(el("div","sec","Sources"));const s=el("div","card srcs");D.sources.forEach(x=>s.appendChild(link(x.u,x.t+" ↗")));r.appendChild(s)}}
 
-function renderAll(){renderAI();renderCrypto();renderRates()}
+function renderAll(){renderAI();renderCrypto();renderRates();updateBadges()}
 
 /* ---------- loading with last-good fallback ---------- */
 function tryRender(data){const prev=D;D=data;try{renderAll();return true}catch(e){console.error(e);D=prev;if(prev)try{renderAll()}catch(_){}return false}}
@@ -390,11 +425,13 @@ document.querySelector("nav.tabs .inner").addEventListener("keydown",e=>{const o
 const dlg=document.getElementById("settings"),chips=document.getElementById("tokenChips");
 document.getElementById("openSettings").onclick=()=>{chips.innerHTML="";TOKENS.forEach(t=>{const l=el("label",selected.includes(t)?"on":"");const cb=el("input");cb.type="checkbox";cb.value=t;cb.checked=selected.includes(t);cb.onchange=()=>l.classList.toggle("on",cb.checked);l.appendChild(cb);const s=el("span","",TOKEN_NAMES[t]);s.appendChild(el("small","",t));l.appendChild(s);chips.appendChild(l)});dlg.showModal()};
 document.getElementById("cancelSettings").onclick=()=>dlg.close();
-document.getElementById("saveSettings").onclick=()=>{selected=[...chips.querySelectorAll("input:checked")].map(c=>c.value);store("briefing-tokens",selected);if(D)renderCrypto();dlg.close()};
+document.getElementById("saveSettings").onclick=()=>{selected=[...chips.querySelectorAll("input:checked")].map(c=>c.value);store("briefing-tokens",selected);if(D){renderCrypto();updateBadges()}dlg.close()};
 
 /* ---------- full-screen story: Back button / system back closes it ---------- */
 const det=document.getElementById("detail");
 document.getElementById("dClose").onclick=()=>{if(history.state&&history.state.detail)history.back();else det.close()};
+document.getElementById("dUnread").onclick=()=>{if(!current)return;readSet.delete(idOf(current));saveRead();document.getElementById("dUnread").textContent="Will show as unread";document.getElementById("dUnread").disabled=true};
+det.addEventListener("close",()=>{document.getElementById("dUnread").disabled=false;if(D)renderNews()});
 det.addEventListener("click",e=>{if(e.target===det)document.getElementById("dClose").click()});
 det.addEventListener("cancel",e=>{e.preventDefault();document.getElementById("dClose").click()});
 window.addEventListener("popstate",()=>{if(det.open)det.close()});
