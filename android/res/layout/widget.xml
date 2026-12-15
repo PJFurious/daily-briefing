@@ -53,95 +53,79 @@
         android:layout_marginTop="10dp"
         android:orientation="vertical"
         android:background="@drawable/section_bg"
-        android:padding="12dp">
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:gravity="bottom">
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:orientation="vertical">
-                <TextView
-                    android:id="@+id/w_fuel_label"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Petrol 95"
-                    android:textColor="@color/w_muted"
-                    android:textSize="11sp" />
-                <TextView
-                    android:id="@+id/w_fuel_price"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="R—"
-                    android:textColor="@color/w_ink"
-                    android:textSize="22sp"
-                    android:textStyle="bold" />
-                <TextView
-                    android:id="@+id/w_fuel_change"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:textColor="@color/w_good"
-                    android:textSize="11sp"
-                    android:textStyle="bold" />
+        android:paddingLeft="14dp" android:paddingRight="14dp" android:paddingTop="10dp" android:paddingBottom="12dp">
+        <TextView android:id="@+id/w_fuel_head" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="FUEL &amp; RATES" android:textColor="@color/w_fu" android:textSize="10.5sp" android:textStyle="bold"
+            android:letterSpacing="0.06" android:layout_marginBottom="2dp" />
+        <LinearLayout android:id="@+id/w_rowA" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:visibility="visible">
+            <LinearLayout android:id="@+id/t95" android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:orientation="vertical" android:paddingTop="6dp" android:paddingBottom="6dp">
+                <TextView android:id="@+id/t95_l" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Petrol 95" android:textColor="@color/w_muted" android:textSize="11.5sp" android:maxLines="1" />
+                <TextView android:id="@+id/t95_v" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="—" android:textColor="@color/w_ink" android:textSize="20sp" android:textStyle="bold" android:maxLines="1" />
+                <TextView android:id="@+id/t95_c" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:textColor="@color/w_good" android:textSize="11.5sp" android:textStyle="bold" android:maxLines="1" />
             </LinearLayout>
-            <LinearLayout
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:gravity="end">
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Repo"
-                    android:textColor="@color/w_muted"
-                    android:textSize="11sp" />
-                <TextView
-                    android:id="@+id/w_repo"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="—"
-                    android:textColor="@color/w_fu"
-                    android:textSize="22sp"
-                    android:textStyle="bold" />
+            <LinearLayout android:id="@+id/trepo" android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:orientation="vertical" android:paddingTop="6dp" android:paddingBottom="6dp">
+                <TextView android:id="@+id/trepo_l" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Repo rate" android:textColor="@color/w_muted" android:textSize="11.5sp" android:maxLines="1" />
+                <TextView android:id="@+id/trepo_v" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="—" android:textColor="@color/w_fu" android:textSize="20sp" android:textStyle="bold" android:maxLines="1" />
+                <TextView android:id="@+id/trepo_c" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:textColor="@color/w_good" android:textSize="11.5sp" android:textStyle="bold" android:maxLines="1" />
             </LinearLayout>
         </LinearLayout>
-        <LinearLayout
-            android:id="@+id/w_fuel_more"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:orientation="horizontal"
-            android:visibility="gone">
-            <TextView
-                android:id="@+id/w_fm_labels"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:textColor="@color/w_muted"
-                android:textSize="12.5sp"
-                android:lineSpacingExtra="4dp" />
-            <TextView
-                android:id="@+id/w_fm_values"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:gravity="end"
-                android:textColor="@color/w_ink"
-                android:textSize="12.5sp"
-                android:textStyle="bold"
-                android:lineSpacingExtra="4dp" />
+        <LinearLayout android:id="@+id/w_rowB" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:visibility="gone">
+            <LinearLayout android:id="@+id/t93" android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:orientation="vertical" android:paddingTop="6dp" android:paddingBottom="6dp">
+                <TextView android:id="@+id/t93_l" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Petrol 93" android:textColor="@color/w_muted" android:textSize="11.5sp" android:maxLines="1" />
+                <TextView android:id="@+id/t93_v" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="—" android:textColor="@color/w_ink" android:textSize="20sp" android:textStyle="bold" android:maxLines="1" />
+                <TextView android:id="@+id/t93_c" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:textColor="@color/w_good" android:textSize="11.5sp" android:textStyle="bold" android:maxLines="1" />
+            </LinearLayout>
+            <LinearLayout android:id="@+id/tprime" android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:orientation="vertical" android:paddingTop="6dp" android:paddingBottom="6dp">
+                <TextView android:id="@+id/tprime_l" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Prime" android:textColor="@color/w_muted" android:textSize="11.5sp" android:maxLines="1" />
+                <TextView android:id="@+id/tprime_v" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="—" android:textColor="@color/w_fu" android:textSize="20sp" android:textStyle="bold" android:maxLines="1" />
+                <TextView android:id="@+id/tprime_c" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:textColor="@color/w_good" android:textSize="11.5sp" android:textStyle="bold" android:maxLines="1" />
+            </LinearLayout>
         </LinearLayout>
-        <TextView
-            android:id="@+id/w_next"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
-            android:textColor="@color/w_ink"
-            android:textSize="12sp"
-            android:maxLines="2"
-            android:ellipsize="end" />
+        <LinearLayout android:id="@+id/w_rowC" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:visibility="gone">
+            <LinearLayout android:id="@+id/td500" android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:orientation="vertical" android:paddingTop="6dp" android:paddingBottom="6dp">
+                <TextView android:id="@+id/td500_l" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Diesel 500ppm*" android:textColor="@color/w_muted" android:textSize="11.5sp" android:maxLines="1" />
+                <TextView android:id="@+id/td500_v" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="—" android:textColor="@color/w_ink" android:textSize="20sp" android:textStyle="bold" android:maxLines="1" />
+                <TextView android:id="@+id/td500_c" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:textColor="@color/w_good" android:textSize="11.5sp" android:textStyle="bold" android:maxLines="1" />
+            </LinearLayout>
+            <LinearLayout android:id="@+id/td50" android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:orientation="vertical" android:paddingTop="6dp" android:paddingBottom="6dp">
+                <TextView android:id="@+id/td50_l" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Diesel 50ppm*" android:textColor="@color/w_muted" android:textSize="11.5sp" android:maxLines="1" />
+                <TextView android:id="@+id/td50_v" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="—" android:textColor="@color/w_ink" android:textSize="20sp" android:textStyle="bold" android:maxLines="1" />
+                <TextView android:id="@+id/td50_c" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:textColor="@color/w_good" android:textSize="11.5sp" android:textStyle="bold" android:maxLines="1" />
+            </LinearLayout>
+        </LinearLayout>
+        <View android:id="@+id/w_div" android:layout_width="match_parent" android:layout_height="1dp"
+            android:layout_marginTop="6dp" android:layout_marginBottom="8dp" android:background="@color/w_line" />
+        <TextView android:id="@+id/w_next" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textColor="@color/w_ink" android:textSize="13sp" android:maxLines="2" android:ellipsize="end" />
+        <TextView android:id="@+id/w_next2" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="4dp" android:textColor="@color/w_ink" android:textSize="13sp" android:maxLines="2" android:ellipsize="end" />
     </LinearLayout>
 
     <!-- top stories -->
@@ -173,7 +157,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:textColor="@color/w_ink"
-                android:textSize="13.5sp"
+                android:textSize="15sp"
                 android:textStyle="bold"
                 android:maxLines="2"
                 android:ellipsize="end" />
@@ -182,9 +166,10 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
-                android:textColor="@color/w_muted"
-                android:textSize="12.5sp"
-                android:lineSpacingExtra="3dp"
+                android:textColor="@color/w_ink"
+                android:alpha="0.85"
+                android:textSize="13.5sp"
+                android:lineSpacingExtra="7dp"
                 android:maxLines="12"
                 android:ellipsize="end"
                 android:visibility="gone" />
@@ -211,7 +196,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:textColor="@color/w_ink"
-                android:textSize="13.5sp"
+                android:textSize="15sp"
                 android:textStyle="bold"
                 android:maxLines="2"
                 android:ellipsize="end" />
@@ -220,9 +205,10 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
-                android:textColor="@color/w_muted"
-                android:textSize="12.5sp"
-                android:lineSpacingExtra="3dp"
+                android:textColor="@color/w_ink"
+                android:alpha="0.85"
+                android:textSize="13.5sp"
+                android:lineSpacingExtra="7dp"
                 android:maxLines="12"
                 android:ellipsize="end"
                 android:visibility="gone" />

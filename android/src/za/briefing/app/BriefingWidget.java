@@ -151,13 +151,14 @@ public class BriefingWidget extends AppWidgetProvider {
         // how many extra headlines fit under each top story, based on the widget's height
         boolean fuelMore = showFuel && h >= 420;              // tall: all fuels, prime and every projection
         if (!showStories && h >= 300) fuelMore = true;        // narrow & tall: fuel only, so show it all
-        int storyArea = showFuel ? h - 235 - (fuelMore ? 125 : 0) : h - 70;
+        int storyArea = showFuel ? h - 250 - (fuelMore ? 130 : 0) : h - 70;
         int perBox = showStories ? storyArea / 2 : 0;
-        int extra = Math.max(0, Math.min(8, (perBox - 65) / 19));
+        int extra = Math.max(0, Math.min(8, (perBox - 70) / 22));
         boolean showMore = extra > 0;
         v.setViewVisibility(R.id.w_fuel, showFuel ? View.VISIBLE : View.GONE);
         v.setViewVisibility(R.id.w_stories, showStories ? View.VISIBLE : View.GONE);
-        v.setViewVisibility(R.id.w_fuel_more, fuelMore ? View.VISIBLE : View.GONE);
+        v.setViewVisibility(R.id.w_rowB, fuelMore ? View.VISIBLE : View.GONE);
+        v.setViewVisibility(R.id.w_rowC, fuelMore ? View.VISIBLE : View.GONE);
         v.setViewVisibility(R.id.w_ai_more, showMore ? View.VISIBLE : View.GONE);
         v.setViewVisibility(R.id.w_cr_more, showMore ? View.VISIBLE : View.GONE);
 
@@ -194,40 +195,30 @@ public class BriefingWidget extends AppWidgetProvider {
                 && System.currentTimeMillis() - p.getLong("fetchedAt", 0) > 2L * 3600 * 1000) upd += " · offline";
             v.setTextViewText(R.id.w_updated, upd);
 
-            // fuel + repo
+            // fuel + rates tiles
             JSONObject fuel = d.optJSONObject("fuel");
             JSONArray rows = fuel == null ? null : fuel.optJSONArray(region);
-            JSONObject p95 = find(rows, "Petrol 95");
-            v.setTextViewText(R.id.w_fuel_label, "Petrol 95 · " + ("coastal".equals(region) ? "Coastal" : "Inland"));
-            if (p95 != null) {
-                v.setTextViewText(R.id.w_fuel_price, "R" + p95.optString("v"));
-                String dd = p95.optString("d", "");
-                v.setTextViewText(R.id.w_fuel_change, dd.isEmpty() ? "" : dd + " vs " + fuel.optString("vs", "last month"));
-                v.setTextColor(R.id.w_fuel_change, ctx.getResources().getColor(
-                    "up".equals(p95.optString("dir")) ? R.color.w_bad : R.color.w_good, null));
-            }
+            String vs = fuel == null ? "" : fuel.optString("vs", "");
+            v.setTextViewText(R.id.w_fuel_head, "FUEL & RATES · " + ("coastal".equals(region) ? "COASTAL" : "INLAND")
+                + (fuel != null && !fuel.optString("effective").isEmpty() ? " · FROM " + fuel.optString("effective").toUpperCase(Locale.US) : ""));
+            fuelTile(ctx, v, find(rows, "Petrol 95"), R.id.t95_v, R.id.t95_c, vs);
+            fuelTile(ctx, v, find(rows, "Petrol 93"), R.id.t93_v, R.id.t93_c, vs);
+            fuelTile(ctx, v, find(rows, "Diesel 500ppm"), R.id.td500_v, R.id.td500_c, vs);
+            fuelTile(ctx, v, find(rows, "Diesel 50ppm"), R.id.td50_v, R.id.td50_c, vs);
             JSONObject rates = d.optJSONObject("rates");
-            if (rates != null) v.setTextViewText(R.id.w_repo, rates.optString("repo", "—"));
-            v.setTextViewText(R.id.w_next, nextLine(d));
-            if (fuelMore) {
-                StringBuilder L = new StringBuilder(), V = new StringBuilder();
-                String[] keys = {"Petrol 93", "Diesel 500ppm", "Diesel 50ppm"};
-                for (String k : keys) {
-                    JSONObject fr = find(rows, k);
-                    if (fr == null) continue;
-                    line(L, V, k + (fr.optBoolean("wholesale") ? "*" : ""), "R" + fr.optString("v") + "  " + fr.optString("d"));
-                }
-                if (rates != null) line(L, V, "Prime lending", rates.optString("prime", "—"));
-                JSONArray up = d.optJSONArray("upcoming");
-                if (up != null && up.length() > 1 && upcomingStillValid(d)) {
-                    for (int i = 1; i < up.length(); i++) {
-                        JSONObject u = up.optJSONObject(i);
-                        if (u != null) line(L, V, u.optString("what") + " next", u.optString("chg"));
-                    }
-                }
-                v.setTextViewText(R.id.w_fm_labels, L.toString());
-                v.setTextViewText(R.id.w_fm_values, V.toString());
+            if (rates != null) {
+                v.setTextViewText(R.id.trepo_v, rates.optString("repo", "—"));
+                v.setTextViewText(R.id.trepo_c, rates.optString("lastSet", ""));
+                v.setTextColor(R.id.trepo_c, ctx.getResources().getColor(R.color.w_muted, null));
+                v.setTextViewText(R.id.tprime_v, rates.optString("prime", "—"));
+                v.setTextViewText(R.id.tprime_c, "");
             }
+            String fn = fuelNext(d, fuelMore), sn = sarbNext(d);
+            v.setTextViewText(R.id.w_next, fn);
+            v.setTextViewText(R.id.w_next2, sn);
+            v.setViewVisibility(R.id.w_next, fn.length() == 0 ? View.GONE : View.VISIBLE);
+            v.setViewVisibility(R.id.w_next2, sn.length() == 0 ? View.GONE : View.VISIBLE);
+            v.setViewVisibility(R.id.w_div, fn.length() + sn.length() == 0 ? View.GONE : View.VISIBLE);
 
             // stories
             JSONArray tokens = state.optJSONArray("tokens");
@@ -318,32 +309,48 @@ public class BriefingWidget extends AppWidgetProvider {
         return when == null || when.after(new Date());
     }
 
-    private static String nextLine(JSONObject d) {
-        StringBuilder sb = new StringBuilder();
+    private static void fuelTile(Context ctx, RemoteViews v, JSONObject r, int valueId, int changeId, String vs) {
+        if (r == null) { v.setTextViewText(valueId, "—"); v.setTextViewText(changeId, ""); return; }
+        v.setTextViewText(valueId, "R" + r.optString("v"));
+        String dd = r.optString("d", "");
+        v.setTextViewText(changeId, dd.isEmpty() ? "" : dd + (vs.isEmpty() ? "" : " vs " + vs));
+        v.setTextColor(changeId, ctx.getResources().getColor(
+            "up".equals(r.optString("dir")) ? R.color.w_bad : R.color.w_good, null));
+    }
+
+    /** "Next: Petrol 95 ≈ −R1.79 · Diesel ≈ −R1.23 to −R1.61 (6 Jan)" */
+    private static String fuelNext(JSONObject d, boolean all) {
         JSONArray up = d.optJSONArray("upcoming");
-        JSONObject meta = d.optJSONObject("upcomingMeta");
-        boolean upValid = up != null && up.length() > 0;
-        if (upValid && meta != null) {
-            Date when = parseIso(meta.optString("iso", ""));
-            if (when != null && when.before(new Date())) upValid = false;
+        if (up == null || up.length() == 0 || !upcomingStillValid(d)) return "";
+        StringBuilder sb = new StringBuilder("⛽ Next: ");
+        String when = "";
+        int n = 0;
+        for (int i = 0; i < up.length(); i++) {
+            JSONObject u = up.optJSONObject(i);
+            if (u == null) continue;
+            String what = u.optString("what");
+            if (!all && what.contains("93")) continue;          // keep the compact line short
+            if (n++ > 0) sb.append(" · ");
+            sb.append(what.replace(" (wholesale)", "")).append(' ').append(u.optString("chg"));
+            if (when.isEmpty()) when = u.optString("sub").replace("From ", "");
         }
-        if (upValid) {
-            JSONObject first = up.optJSONObject(0);
-            sb.append(first.optString("what")).append(' ').append(first.optString("chg"))
-              .append(' ').append(first.optString("sub").replace("From ", "from "));
-        }
+        if (!when.isEmpty()) sb.append(" (").append(when.replaceAll(" 20\\d\\d$", "")).append(")");
+        return sb.toString();
+    }
+
+    /** "🏦 SARB 28 Jan · 45 days · +0.25% expected" */
+    private static String sarbNext(JSONObject d) {
         JSONObject rates = d.optJSONObject("rates");
         JSONObject next = rates == null ? null : rates.optJSONObject("next");
         Date when = next == null ? null : parseIso(next.optString("iso", ""));
-        if (when != null) {
-            long days = (long) Math.ceil((when.getTime() - System.currentTimeMillis()) / 86400000.0);
-            if (days >= 0) {
-                if (sb.length() > 0) sb.append("  ·  ");
-                sb.append("SARB ").append(days == 0 ? "today" : days == 1 ? "tomorrow" : "in " + days + " days");
-                JSONObject exp = rates.optJSONObject("expected");
-                if (exp != null && !exp.optString("chg").isEmpty()) sb.append(" (").append(exp.optString("chg")).append("?)");
-            }
-        }
+        if (when == null) return "";
+        long days = (long) Math.ceil((when.getTime() - System.currentTimeMillis()) / 86400000.0);
+        if (days < 0) return "";
+        StringBuilder sb = new StringBuilder("🏦 SARB ");
+        sb.append(new SimpleDateFormat("d MMM", Locale.US).format(when)).append(" · ")
+          .append(days == 0 ? "today" : days == 1 ? "tomorrow" : days + " days");
+        JSONObject exp = rates.optJSONObject("expected");
+        if (exp != null && !exp.optString("chg").isEmpty()) sb.append(" · ").append(exp.optString("chg")).append(" expected");
         return sb.toString();
     }
 
