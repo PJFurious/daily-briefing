@@ -149,12 +149,15 @@ public class BriefingWidget extends AppWidgetProvider {
         boolean showFuel = !( !narrow && shortH );   // wide & short -> stories only
         boolean showStories = !( narrow && shortH ); // small square -> fuel only
         // how many extra headlines fit under each top story, based on the widget's height
-        int storyArea = showFuel ? h - 235 : h - 70;          // dp left for the two story boxes
+        boolean fuelMore = showFuel && h >= 420;              // tall: all fuels, prime and every projection
+        if (!showStories && h >= 300) fuelMore = true;        // narrow & tall: fuel only, so show it all
+        int storyArea = showFuel ? h - 235 - (fuelMore ? 125 : 0) : h - 70;
         int perBox = showStories ? storyArea / 2 : 0;
         int extra = Math.max(0, Math.min(8, (perBox - 65) / 19));
         boolean showMore = extra > 0;
         v.setViewVisibility(R.id.w_fuel, showFuel ? View.VISIBLE : View.GONE);
         v.setViewVisibility(R.id.w_stories, showStories ? View.VISIBLE : View.GONE);
+        v.setViewVisibility(R.id.w_fuel_more, fuelMore ? View.VISIBLE : View.GONE);
         v.setViewVisibility(R.id.w_ai_more, showMore ? View.VISIBLE : View.GONE);
         v.setViewVisibility(R.id.w_cr_more, showMore ? View.VISIBLE : View.GONE);
 
@@ -206,6 +209,25 @@ public class BriefingWidget extends AppWidgetProvider {
             JSONObject rates = d.optJSONObject("rates");
             if (rates != null) v.setTextViewText(R.id.w_repo, rates.optString("repo", "—"));
             v.setTextViewText(R.id.w_next, nextLine(d));
+            if (fuelMore) {
+                StringBuilder L = new StringBuilder(), V = new StringBuilder();
+                String[] keys = {"Petrol 93", "Diesel 500ppm", "Diesel 50ppm"};
+                for (String k : keys) {
+                    JSONObject fr = find(rows, k);
+                    if (fr == null) continue;
+                    line(L, V, k + (fr.optBoolean("wholesale") ? "*" : ""), "R" + fr.optString("v") + "  " + fr.optString("d"));
+                }
+                if (rates != null) line(L, V, "Prime lending", rates.optString("prime", "—"));
+                JSONArray up = d.optJSONArray("upcoming");
+                if (up != null && up.length() > 1 && upcomingStillValid(d)) {
+                    for (int i = 1; i < up.length(); i++) {
+                        JSONObject u = up.optJSONObject(i);
+                        if (u != null) line(L, V, u.optString("what") + " next", u.optString("chg"));
+                    }
+                }
+                v.setTextViewText(R.id.w_fm_labels, L.toString());
+                v.setTextViewText(R.id.w_fm_values, V.toString());
+            }
 
             // stories
             JSONArray tokens = state.optJSONArray("tokens");
@@ -281,6 +303,19 @@ public class BriefingWidget extends AppWidgetProvider {
             n++;
         }
         return sb.toString();
+    }
+
+    private static void line(StringBuilder L, StringBuilder V, String label, String value) {
+        if (L.length() > 0) { L.append('\n'); V.append('\n'); }
+        L.append(label);
+        V.append(value);
+    }
+
+    private static boolean upcomingStillValid(JSONObject d) {
+        JSONObject meta = d.optJSONObject("upcomingMeta");
+        if (meta == null) return true;
+        Date when = parseIso(meta.optString("iso", ""));
+        return when == null || when.after(new Date());
     }
 
     private static String nextLine(JSONObject d) {
