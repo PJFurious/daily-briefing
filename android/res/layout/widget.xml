@@ -120,7 +120,7 @@
                     android:textColor="@color/w_good" android:textSize="11.5sp" android:textStyle="bold" android:maxLines="1" />
             </LinearLayout>
         </LinearLayout>
-        <View android:id="@+id/w_div" android:layout_width="match_parent" android:layout_height="1dp"
+        <FrameLayout android:id="@+id/w_div" android:layout_width="match_parent" android:layout_height="1dp"
             android:layout_marginTop="6dp" android:layout_marginBottom="8dp" android:background="@color/w_line" />
         <TextView android:id="@+id/w_next" android:layout_width="match_parent" android:layout_height="wrap_content"
             android:textColor="@color/w_ink" android:textSize="13sp" android:maxLines="2" android:ellipsize="end" />
