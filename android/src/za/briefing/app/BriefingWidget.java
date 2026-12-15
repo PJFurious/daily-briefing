@@ -148,7 +148,11 @@ public class BriefingWidget extends AppWidgetProvider {
         boolean shortH = h < 175;
         boolean showFuel = !( !narrow && shortH );   // wide & short -> stories only
         boolean showStories = !( narrow && shortH ); // small square -> fuel only
-        boolean showMore = h >= 380;                  // about 5+ rows on a 5x6 grid
+        // how many extra headlines fit under each top story, based on the widget's height
+        int storyArea = showFuel ? h - 235 : h - 70;          // dp left for the two story boxes
+        int perBox = showStories ? storyArea / 2 : 0;
+        int extra = Math.max(0, Math.min(8, (perBox - 65) / 19));
+        boolean showMore = extra > 0;
         v.setViewVisibility(R.id.w_fuel, showFuel ? View.VISIBLE : View.GONE);
         v.setViewVisibility(R.id.w_stories, showStories ? View.VISIBLE : View.GONE);
         v.setViewVisibility(R.id.w_ai_more, showMore ? View.VISIBLE : View.GONE);
@@ -183,7 +187,8 @@ public class BriefingWidget extends AppWidgetProvider {
             String upd = "Updated " + shortDate(d.optString("updated", ""));
             if (loading) upd = "Updating…";
             else if (isStale(d.optString("updatedIso", ""))) upd += " · old";
-            else if (p.getString("err", null) != null) upd += " · offline";
+            else if (p.getString("err", null) != null
+                && System.currentTimeMillis() - p.getLong("fetchedAt", 0) > 2L * 3600 * 1000) upd += " · offline";
             v.setTextViewText(R.id.w_updated, upd);
 
             // fuel + repo
@@ -213,8 +218,8 @@ public class BriefingWidget extends AppWidgetProvider {
             v.setTextViewText(R.id.w_cr_label, "★ CRYPTO TOP STORY" + unread(crUnread));
             v.setTextViewText(R.id.w_cr_title, crTop == null ? "No news for your tokens" : crTop.optString("title"));
             if (showMore) {
-                v.setTextViewText(R.id.w_ai_more, others(ai, aiTop, 3));
-                v.setTextViewText(R.id.w_cr_more, others(cr, crTop, 3));
+                v.setTextViewText(R.id.w_ai_more, others(ai, aiTop, extra));
+                v.setTextViewText(R.id.w_cr_more, others(cr, crTop, extra));
             }
         } catch (Exception e) {
             v.setTextViewText(R.id.w_updated, "Couldn't read update · tap ↻");

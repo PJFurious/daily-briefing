@@ -123,13 +123,15 @@
     <LinearLayout
         android:id="@+id/w_stories"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="0dp"
+        android:layout_weight="1"
         android:layout_marginTop="10dp"
         android:orientation="vertical">
         <LinearLayout
             android:id="@+id/w_ai_row"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="0dp"
+            android:layout_weight="1"
             android:orientation="vertical"
             android:background="@drawable/section_bg"
             android:padding="10dp">
@@ -158,14 +160,15 @@
                 android:textColor="@color/w_muted"
                 android:textSize="12.5sp"
                 android:lineSpacingExtra="3dp"
-                android:maxLines="6"
+                android:maxLines="12"
                 android:ellipsize="end"
                 android:visibility="gone" />
         </LinearLayout>
         <LinearLayout
             android:id="@+id/w_cr_row"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="0dp"
+            android:layout_weight="1"
             android:layout_marginTop="8dp"
             android:orientation="vertical"
             android:background="@drawable/section_bg"
@@ -195,7 +198,7 @@
                 android:textColor="@color/w_muted"
                 android:textSize="12.5sp"
                 android:lineSpacingExtra="3dp"
-                android:maxLines="6"
+                android:maxLines="12"
                 android:ellipsize="end"
                 android:visibility="gone" />
         </LinearLayout>
