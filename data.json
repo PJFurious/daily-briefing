@@ -1,64 +1,103 @@
 {
- "updated": "15 December 2026",
+ "updated": "18 December 2026",
  "ai": [
   {
-   "date": "11 Dec",
-   "tag": "Models",
-   "title": "GPT-6.3 Astra ranks second on benchmark",
-   "text": "OpenAI's GPT-6.3 Astra scored 64 on the Artificial Analysis Intelligence Index, one point behind Claude Fable 5.2, at about a quarter of the cost per task.",
-   "source": "Artificial Analysis",
-   "url": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence",
-   "details": "Artificial Analysis runs an Intelligence Index that combines many separate tests into one score per AI model.\nOpenAI released GPT-6.3 Astra on 11 December. At its highest effort setting it scored 64, two points up on GPT-6.2 Astra and one point behind Anthropic's Claude Fable 5.2 (65), with Google's Gemini 4 Neon on 62.\nThe bigger gap is cost: running the index cost about $6 per task with GPT-6.3 Astra against about $27 for Claude Fable 5.2.",
-   "top": true,
-   "why": "The race at the top of AI is now about price as much as smarts: near-best performance for about a quarter of the cost."
-  },
-  {
-   "date": "8 Dec",
-   "tag": "Images",
-   "title": "Nano Banana 3 image model",
-   "text": "Google DeepMind's new image model can edit one object at a time and split a picture into editable layers.",
-   "source": "Google blog",
-   "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
-   "details": "Google DeepMind released Nano Banana 3 on 8 December. Instead of redrawing a whole picture when you ask for a change, you can tap, draw over or describe one object and change only that.\nIt can also split a flat image into separate layers (background, objects and text), like layers in a photo editor, and make images with transparent backgrounds. It is rolling out in the Gemini app, Google Search, Google Flow and the Gemini API, and every image carries Google's invisible SynthID watermark."
-  },
-  {
-   "date": "7 Dec",
-   "tag": "Standards",
-   "title": "Shared context standard for AI tools",
-   "text": "Nvidia, Microsoft, OpenAI and Notion formed Interoperable Context, a group to let AI agents share skills, instructions and documents across tools.",
-   "source": "SiliconANGLE",
-   "url": "https://siliconangle.com/2026/12/07/nvidia-microsoft-openai-and-notion-form-ai-data-interoperability-consortium/",
-   "details": "On 7 December, Nvidia, Microsoft, OpenAI and Notion published a joint letter launching Interoperable Context. The aim is that the instructions, skills and documents you build up with one AI agent can move with you to another, instead of starting from scratch.\nThe group says it will adopt and extend existing standards, several of which Anthropic created, such as MCP, but Anthropic itself is not a member. Other companies are invited to join; no specification or timeline has been published yet."
-  },
-  {
-   "date": "7 Dec",
-   "tag": "Open source",
-   "title": "Open video model weights released",
-   "text": "Vidu S3 generates real-time 1080p character interactions and playable games from text on consumer GPUs; weights and code were released on 7 December.",
-   "source": "Complete AI Training",
-   "url": "https://completeaitraining.com/newsletter/daily-ai-for-work-pulse-9th-of-december-2/",
-   "details": "Vidu S3 is a family of video models that can create real-time 1080p character interactions, edit live video and even generate playable games from a text description.\nIt runs on ordinary consumer graphics cards. The model weights and code were published on 7 December on Hugging Face and GitHub, so anyone can download and run it themselves."
-  },
-  {
-   "date": "4 Dec",
+   "date": "16 Dec",
    "tag": "Legal",
-   "title": "Copyright claim against OpenAI revived",
-   "text": "A US appeals court revived Raw Story and AlterNet's lawsuit claiming OpenAI stripped copyright details from their articles used to train ChatGPT.",
-   "source": "Tech Times",
-   "url": "https://www.techtimes.com/articles/332291/20261207/appeals-court-revives-raw-story-openai-lawsuit-byline-stripping-text-extraction-may-copying.htm",
-   "details": "On 4 December, the US Court of Appeals for the Second Circuit ruled 2 to 1 to revive a lawsuit by news publishers Raw Story and AlterNet against OpenAI, which a lower court had dismissed in 2024.\nThe publishers say OpenAI removed bylines and copyright notices from their articles when using them to train ChatGPT, which they argue breaks the Digital Millennium Copyright Act. The ruling lets them amend and pursue their claim. It does not decide whether OpenAI broke the law."
+   "title": "US states sue top AI labs over frontier models",
+   "text": "Four US states sued OpenAI, Anthropic, Google, Meta and SpaceX, plus several Chinese AI firms, arguing that building the most advanced AI is 'ultrahazardous'.",
+   "details": "On 16 December, attorneys general from Rhode Island, New Mexico, Kentucky and New Hampshire filed the suit. Two are Republicans and two are Democrats.\nThe states say frontier AI development is an 'abnormally dangerous activity', a legal term for work so risky that the person doing it can be held liable for harm even when they take care. They want a federal judge to bar companies from training or releasing new high-risk models until independent monitors find them safe.\nNo court has ruled on the claims yet.",
+   "source": "CBS12",
+   "url": "https://cbs12.com/news/nation-world/four-states-sue-top-ai-firms-calling-advanced-model-development-ultrahazardous-activity",
+   "top": true,
+   "why": "If a court accepted the argument, it could halt releases of the most powerful AI models, which would reshape the whole industry."
   },
   {
-   "date": "1 Dec",
+   "date": "16 Dec",
+   "tag": "Security",
+   "title": "Google launches Gemini Titanium for cyber defence",
+   "text": "Google's first dedicated frontier cybersecurity model is available only to a small set of vetted partners for now.",
+   "details": "Gemini Titanium is built for security work: finding and exploiting software flaws, penetration testing, patching bugs, reverse-engineering malware and red-teaming AI systems. Google announced it on 16 December.\nAccess is limited to partner organisations. A new top tier, Fairwind Beacon, is restricted to selected government bodies, red teams and infrastructure operators.\nGoogle says five researchers found more than 100 zero-day flaws (bugs no one had reported before) in critical internet systems within 48 hours. These are Google's own claims and have not been independently checked.",
+   "source": "TechCrunch",
+   "url": "https://techcrunch.com/2026/12/16/google-launches-titanium-its-first-dedicated-frontier-cyber-model/"
+  },
+  {
+   "date": "16 Dec",
+   "tag": "Privacy",
+   "title": "Google pays $1 billion over kids' data; schools get AI opt-out",
+   "text": "Google agreed to pay $1 billion to settle a US FTC case over its Gemini chatbot reaching under-13s without parental consent. Schools can now switch off AI features in search.",
+   "details": "The FTC said Google rolled out Gemini to users under 13 without parental consent, which breaks the Children's Online Privacy Protection Act (COPPA). Google did not admit the allegations. The settlement was filed in a California federal court on 16 December and is described as the largest COPPA settlement so far.\nGoogle will let K-12 school administrators worldwide choose a search experience without AI Overviews, AI Mode or Lens. Students can still use web, image, video, news and Books search. Parents can apply the same settings to child accounts through Family Link.",
+   "source": "Insurance Journal",
+   "url": "https://www.insurancejournal.com/news/national/2026/12/17/896179.htm"
+  },
+  {
+   "date": "15 Dec",
+   "tag": "Models",
+   "title": "DeepSeek trains new model on Nvidia and Huawei chips",
+   "text": "DeepSeek says its V4.1 Flash 1214 model was co-trained on Nvidia and Huawei Ascend hardware, the first time it has said it used both.",
+   "details": "DeepSeek released V4.1 Flash 1214 and said it was trained on a mix of Nvidia and Huawei Ascend accelerators (specialised AI chips). Huawei is China's main domestic alternative to Nvidia, so this suggests Chinese labs are relying less on US hardware.\nDeepSeek's own tests show large gains over its earlier model, including a 3.57 times speedup on certain kernels (small pieces of code that run on the chip). These figures come from the company and have not been verified independently.",
+   "source": "Notebookcheck",
+   "url": "https://www.notebookcheck.net/DeepSeek-AI-trains-on-Huawei-Ascend-chips-for-the-first-time-as-China-cuts-its-Nvidia-reliance.1479776.0.html"
+  },
+  {
+   "date": "14 Dec",
    "tag": "Products",
-   "title": "Siri AI allowance cut in beta",
-   "text": "The iOS 27.3 beta reportedly cuts the daily Siri AI allowance from 320 to 20 requests per device.",
-   "source": "The Mac Observer",
-   "url": "https://macobserver.com/news/ios-27-3-cuts-siri-ai-daily-usage-limits-by-up-to-94-even-with-icloud",
-   "details": "A software researcher found that in the second iOS 27.3 beta, each Apple device gets 20 Siri AI requests a day, down from 320 in iOS 27.2, a cut of about 94% for people on the free or 50GB iCloud plans.\nBigger iCloud+ plans add a shared pool on top: for example, three devices on a 2TB plan get 140 requests a day in total instead of 960. Apple has not published the exact numbers, and beta limits can change before the public release."
+   "title": "Google's Gemini agent can shop and book for you",
+   "text": "Google's new consumer Gemini agent can research, monitor, buy and book on a user's behalf, and works with Gmail, Calendar and Drive.",
+   "details": "The agent gets its own Agent tab in the Gemini app. It can run several tasks at once across Gmail, Calendar, Drive, Docs, Sheets and the web, and keeps working when the phone is locked.\nIt can place orders through Google's Universal Commerce Protocol and call businesses to check stock, prices or appointments. It is rolling out to all users in the US, Canada, Australia and South Korea, with more countries planned for next year. Pricing was not stated.",
+   "source": "TechCrunch",
+   "url": "https://techcrunch.com/2026/12/14/googles-new-gemini-agent-takes-on-muse-and-instinct/"
   }
  ],
  "crypto": [
+  {
+   "tags": [
+    "ETH",
+    "ALL"
+   ],
+   "date": "17 Dec",
+   "title": "SEC staff says some DeFi lending is not a security",
+   "text": "An SEC staff statement said certain permissionless DeFi lending involving non-security tokens is not a securities transaction. Ether jumped about 9.6% on the day.",
+   "details": "On 16 December, SEC staff said that some permissionless DeFi lending, where users lend and borrow crypto without a middleman, does not count as a securities transaction when the assets involved are not securities.\nThe statement is staff guidance, not a binding rule, and it does not cover all of DeFi. Even so, it eased a major regulatory worry for the sector. On 17 December ether rose to about $1,489 and bitcoin to about $45,960.",
+   "source": "Motley Fool",
+   "url": "https://www.fool.com/coverage/stock-market-today/2026/12/17/crypto-market-today-dec-17-crypto-rebounds-as-sec-clarifies-defi-lending-rules/",
+   "top": true,
+   "why": "A sign that US regulators may not treat some DeFi lending as securities moves ether and the wider DeFi sector."
+  },
+  {
+   "tags": [
+    "SOL"
+   ],
+   "date": "17 Dec",
+   "title": "Solana's co-founder targets quantum-safe finality in Q1 2027",
+   "text": "Anatoly Yakovenko said Solana should have post-quantum finality protection by the first quarter of 2027.",
+   "details": "On 16 December, Solana co-founder Anatoly Yakovenko said on X that the network should have post-quantum finality. That means finalised blocks could not be reversed even if the cryptography protecting signatures were broken.\nBlock production would still use today's cryptography. He called the finality protection easy to ship in Q1. A separate wallet backup-key registry is targeted for 31 March 2027. These are plans, not shipped features.",
+   "source": "Crypto.news",
+   "url": "https://crypto.news/solana-quantum-resistant-finality-march-2027"
+  },
+  {
+   "tags": [
+    "PAXG",
+    "XAUT"
+   ],
+   "date": "17 Dec",
+   "title": "Gold holds near $3,680 an ounce",
+   "text": "Spot gold rose about 0.4% to $3,676 on 17 December, but it is still about 15% below a year ago.",
+   "details": "Gold traded at $3,676.28 an ounce early on 17 December, up $15.63 from the previous close, according to a daily price report.\nIt is up 0.3% on the week but down about 4.5% over the month and about 15% over the year. Tokenised gold such as PAXG and XAUT tracks the spot price, so holders see the same moves.",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/commodities/articles/gold-price-today-december-17-110904457.html"
+  },
+  {
+   "tags": [
+    "BTC"
+   ],
+   "date": "17 Dec",
+   "title": "Bitcoin rebounds to about $46,000",
+   "text": "Bitcoin rose about 4.5% on 17 December to roughly $46,000, alongside a broad bounce in major tokens.",
+   "details": "Bitcoin rose about 4.5% on 17 December to roughly $45,960. XRP was up about 8% over 24 hours, to around $0.79.\nThe move followed a weak spell for the market and came on the same day as the SEC DeFi statement, which lifted ether more sharply.",
+   "source": "Motley Fool",
+   "url": "https://www.fool.com/coverage/stock-market-today/2026/12/17/crypto-market-today-dec-17-crypto-rebounds-as-sec-clarifies-defi-lending-rules/"
+  },
   {
    "tags": [
     "NEAR"
@@ -94,30 +133,6 @@
   },
   {
    "tags": [
-    "BTC"
-   ],
-   "date": "12 Dec",
-   "title": "Bitcoin down about 47% this year",
-   "text": "Bitcoin is down 47% year to date as worries about AI and quantum encryption weigh on investors.",
-   "source": "Crypto Briefing",
-   "url": "https://cryptobriefing.com/bitcoin-down-47-percent-quantum-ai-fears/",
-   "details": "By 12 December, Bitcoin had lost 47% of its value since the start of 2026, and Wall Street has been cooling on it.\nThe main worry is that advances in AI and quantum computing could one day break the encryption that secures Bitcoin wallets. That goes to the heart of Bitcoin's selling point as a secure alternative to traditional finance, even though no practical attack on Bitcoin has been shown.",
-   "top": true,
-   "why": "Fears that AI could weaken crypto's encryption are now moving prices across the whole market, not just Bitcoin."
-  },
-  {
-   "tags": [
-    "BTC"
-   ],
-   "date": "12 Dec",
-   "title": "Call to move off the current signature curve",
-   "text": "Bitcoin cryptographer Tim Ruffing says replacing secp256k1, the curve behind Bitcoin's signatures, has to be Bitcoin's top priority.",
-   "source": "The Block",
-   "url": "https://theblock.co/news/ecosystems/2026-12-12-bitcoin-cryptographer-says-moving-to-new-signature-cryptography-has-to-be-bitcoins-top-priority-455046",
-   "details": "Tim Ruffing, who maintains Bitcoin's signature library, said on 12 December that moving off secp256k1 (the maths behind the signatures that prove you own your coins) has to be Bitcoin's top priority.\nHe argued that a recent discovery by AI researchers could put private keys at risk well before powerful quantum computers exist. He is one of ten co-authors, with Pieter Wuille, of a 7 December proposal for how Bitcoin could make the switch. Any change needs broad agreement and a network upgrade, which usually takes years."
-  },
-  {
-   "tags": [
     "SOL"
    ],
    "date": "12 Dec",
@@ -137,94 +152,6 @@
    "source": "CryptoTicker",
    "url": "https://cryptoticker.io/en/xrp-price-prediction-xrpld-3-5-0-eight-validators/",
    "details": "A security fix for the XRP Ledger only switches on once enough validators (the computers that run the network) vote for it: 28 of 35 are needed, and the majority must hold for two weeks.\nOn 12 December only 8 of 35 supported the xrpld 3.5.0 security package. For it to activate in 2026, about 20 more would have had to sign on by around 17 December, so January 2027 now looks more likely."
-  },
-  {
-   "tags": [
-    "NEAR"
-   ],
-   "date": "9 Dec",
-   "title": "NEAR plans quantum safeguards",
-   "text": "NEAR Protocol announced quantum safeguards coming in the first quarter of 2027.",
-   "source": "Cryptonews.net",
-   "url": "https://cryptonews.net/news/altcoins/33872122/",
-   "details": "NEAR Protocol announced that protections against future quantum computers are coming in the first quarter of 2027.\nIt is part of a wider push across blockchains to make wallets safe from quantum attacks before such computers exist."
-  },
-  {
-   "tags": [
-    "ALL"
-   ],
-   "date": "8 Dec",
-   "title": "CFTC on developer registration",
-   "text": "The CFTC chair says the agency has no plans to make software developers register as intermediaries.",
-   "source": "Crypto Briefing",
-   "url": "https://cryptobriefing.com/cftc-chair-software-developers-registration/",
-   "details": "Michael Selig, chair of the US Commodity Futures Trading Commission, said on 8 December that the agency does not plan to make software developers register as intermediaries such as brokers.\nHe described plans for a formal framework separating people who only write software from the exchanges and brokers that handle customers' trades. That matters because registration brings broker-style rules and costs."
-  },
-  {
-   "tags": [
-    "NEAR"
-   ],
-   "date": "8 Dec",
-   "title": "1Click EARN launches on L2Pass",
-   "text": "NEAR Intents launched 1Click EARN, linking users to a USDC vault with an option for confidential deposits.",
-   "source": "AD HOC NEWS",
-   "url": "https://www.ad-hoc-news.de/boerse/news/marktberichte/near-protocol-price-1click-earn-launches-on-l2pass/70662008",
-   "details": "On 8 December, NEAR Intents launched 1Click EARN on L2Pass.\nIt connects users to Taler Finance's USDC vault, where deposits can earn yield, with an option to keep deposits confidential. NEAR was quoted at $2.78 on 10 December."
-  },
-  {
-   "tags": [
-    "ETH"
-   ],
-   "date": "6 Dec",
-   "title": "Validator cryptography warning",
-   "text": "Vitalik Buterin says BLS12-381, the cryptography Ethereum's validators use to sign blocks, is no longer comfortably safe.",
-   "source": "The Block",
-   "url": "https://theblock.co/news/defi/2026-12-06-vitalik-buterin-says-cryptography-behind-ethereums-validators-is-no-longer-comfortably-safe-450816",
-   "details": "On 6 December, Ethereum co-founder Vitalik Buterin said BLS12-381, the cryptography Ethereum's validators (the computers that secure the network) use to sign off on new blocks, is no longer comfortably safe and may be within reach of a nation-state attacker.\nHe based this on rumours following undisclosed cryptography findings by AI labs, not on a published attack. He said Ethereum's roadmap has been reworked to move to newer hash-based cryptography as soon as practical."
-  },
-  {
-   "tags": [
-    "ETH"
-   ],
-   "date": "6 Dec",
-   "title": "Ethereum's worst month of 2026",
-   "text": "Ethereum ended November down 26.2%, its worst monthly result this year, with $1.5 billion in total ETF outflows.",
-   "source": "Incrypted",
-   "url": "https://incrypted.com/en/weekly-quantum-threat-another-bitcoin-crash-wlfi-issues-and-new-challenges-for-nvidia/",
-   "details": "Ethereum fell 26.2% in November, its worst month this year.\nInvestors pulled $1.5 billion out of spot Ethereum ETFs during November, and more than $155 million left on 3 December alone. Around the start of December it was trading near $1,408."
-  },
-  {
-   "tags": [
-    "XRP"
-   ],
-   "date": "4 Dec",
-   "title": "XRP's steepest December drop since 2017",
-   "text": "XRP fell 22.1% in the first days of December, from $0.94 on 30 November to $0.73 by 4 December.",
-   "source": "24/7 Wall St",
-   "url": "https://247wallst.com/investing/cryptocurrency/2026/12/05/xrp-is-having-a-rough-december-what-happened-after-its-previous-early-december-crashes",
-   "details": "XRP started December with its sharpest drop since at least 2017, falling 22.1% from $0.94 at the end of November to $0.73 by 4 December.\nOne report put XRP down about 58% for 2026 overall."
-  },
-  {
-   "tags": [
-    "XRP"
-   ],
-   "date": "3 Dec",
-   "title": "Ripple makes quantum safety a 2027 priority",
-   "text": "Ripple's CEO said 2028 is no longer soon enough to make XRP quantum-safe and named security a top priority for 2027.",
-   "source": "The Crypto Basic",
-   "url": "https://thecryptobasic.com/2026/12/04/ripple-ceo-says-2028-is-no-longer-soon-enough-to-make-xrp-quantum-safe-declares-security-a-top-priority-for-2027/",
-   "details": "On 3 December, Ripple CEO Brad Garlinghouse said the 2028 target Ripple set in April for making the XRP Ledger safe from quantum computers is no longer soon enough, and called it a top priority for 2027.\nRipple is testing new quantum-resistant signature types. Any change still needs approval from the XRP Ledger's independent validators, and Ripple said more details would follow by the end of 2026."
-  },
-  {
-   "tags": [
-    "POL"
-   ],
-   "date": "3 Dec",
-   "title": "Base goes live on Polygon Open Money Stack",
-   "text": "Payment providers can now collect, pay and settle with customers holding USDC on Base through one Polygon integration.",
-   "source": "edgeX News",
-   "url": "https://pro.edgex.exchange/en-US/news/article/polygon-post-quantum-signatures-base-open-money-stack",
-   "details": "On 3 December, Polygon announced that Base, Coinbase's blockchain, is now connected to Polygon's Open Money Stack.\nPayment providers and online marketplaces can accept and settle payments from customers holding USDC on Base, with bank (fiat) access, wallets and payment routing handled through a single integration."
   }
  ],
  "fuel": {
@@ -291,17 +218,22 @@
   {
    "what": "Petrol 95",
    "sub": "From 6 Jan 2027",
-   "chg": "≈ −R1.79"
+   "chg": "≈ −61c"
   },
   {
    "what": "Petrol 93",
    "sub": "From 6 Jan 2027",
-   "chg": "≈ −R1.68"
+   "chg": "≈ −52c"
   },
   {
-   "what": "Diesel (wholesale)",
+   "what": "Diesel 500ppm (wholesale)",
    "sub": "From 6 Jan 2027",
-   "chg": "≈ −R1.23 to −R1.61"
+   "chg": "≈ −R1.21"
+  },
+  {
+   "what": "Diesel 50ppm (wholesale)",
+   "sub": "From 6 Jan 2027",
+   "chg": "≈ −R1.52"
   }
  ],
  "rates": {
@@ -313,12 +245,12 @@
    "iso": "2027-01-28T15:00:00+02:00"
   },
   "expected": {
-   "sub": "RMB expects a 0.25% hike",
+   "sub": "Nedbank and BER expect a 0.25% hike",
    "chg": "+0.25%"
   },
   "ifRepo": "7.50%",
   "ifPrime": "11.00%",
-  "forecastNote": "Analyst forecast, not a SARB decision",
+  "forecastNote": "Analyst views are split (Investec expects no change in 2027). Forecast, not a SARB decision",
   "otherDates": "18 Mar, 27 May, 22 Jul, 29 Sep, 25 Nov 2027"
  },
  "sources": [
@@ -335,14 +267,18 @@
    "u": "https://www.ewn.co.za/2026/11/19/reserve-bank-keeps-rates-on-hold-but-warns-its-a-pause-for-now"
   },
   {
-   "t": "January fuel outlook · EWN",
-   "u": "https://www.ewn.co.za/petrol-and-diesel-prices-could-drop-again-in-january/"
+   "t": "January 2027 fuel outlook · Business News SA",
+   "u": "https://businessnewssouthafrica.co.za/energy-infrastructure/january-2027-fuel-price-outlook-diesel-cut-petrol-shrinking-levy-relief-ends/"
+  },
+  {
+   "t": "Rate-hike views split · BusinessTech",
+   "u": "https://businesstech.co.za/news/finance/888880/big-shift-in-interest-rate-expectations-for-south-africa-6/"
   }
  ],
- "updatedIso": "2026-12-15T01:30:00+02:00",
+ "updatedIso": "2026-12-18T07:50:00+02:00",
  "upcomingMeta": {
-  "asOf": "8 Dec CEF data",
+  "asOf": "14 Dec CEF data",
   "iso": "2027-01-06T00:00:00+02:00",
-  "note": "The temporary fuel-levy relief ends on 5 Jan, adding R1/L back to petrol and R1.50/L to diesel, so the cut is smaller than it would otherwise be (up to R2.79 for petrol)."
+  "note": "Mid-month estimate, not final. The temporary levy relief ends 5 Jan, adding R1/L to petrol and R1.50/L to diesel; the cuts above already include this."
  }
 }
