@@ -1,6 +1,42 @@
 {
- "updated": "18 December 2026",
+ "updated": "19 December 2026",
  "ai": [
+  {
+   "date": "17 Dec",
+   "tag": "Products",
+   "title": "Anthropic adds voice dictation to Claude's desktop app",
+   "text": "Claude Quick Write lets people dictate into almost any desktop app, and Voice Mode can now carry out tasks such as building slides.",
+   "details": "Quick Write is a beta in the Claude desktop app. You click where the text should go, hold a shortcut key and speak, and the words appear within seconds. Speak mode has Claude write a message from your instructions, while Type mode transcribes what you say and handles corrections.\nVoice Mode can also now do jobs like creating slideshows or updating spreadsheets, where before it could only reply with words. The dictation feature is off by default and uses normal Claude usage limits.",
+   "source": "Forbes",
+   "url": "https://www.forbes.com/sites/barrycollins/2026/12/18/claudes-new-quick-write-feature-lets-you-dictate-into-almost-any-app/"
+  },
+  {
+   "date": "17 Dec",
+   "tag": "Models",
+   "title": "Mistral releases two open-weight models",
+   "text": "Mistral's Flash 5 and Nano can be downloaded and run by others, and Nano is small enough to run on a single Nvidia H100 chip.",
+   "details": "The French company built both models with Nvidia, with post-training done on its own infrastructure in Europe. Flash 5 has 422 billion parameters (the numbers that store what a model has learned) and needs several high-end chips. Nano is much smaller and runs on one H100.\nMistral says Flash 5 matches DeepSeek's recent V4.1 Flash, and that Nano matches Anthropic's Claude Haiku 5.5 on its tests. These are company claims, and the article did not state the licence terms.",
+   "source": "TechCrunch",
+   "url": "https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models/"
+  },
+  {
+   "date": "17 Dec",
+   "tag": "Security",
+   "title": "OpenAI model helps draft a theoretical attack on elliptic-curve encryption",
+   "text": "A Tsinghua University researcher reportedly used GPT-6.3 Astra to build a theoretical attack on elliptic-curve cryptography, which protects web traffic and Bitcoin signatures.",
+   "details": "Elliptic-curve cryptography is the maths behind many secure web connections and Bitcoin's signatures. Reports say the model did much of the work on the design, while the researcher's own claims remain unpublished and unreviewed.\nThe attack is described as theoretical. Crypto Briefing reports that it does not show Bitcoin has been broken, and no practical break has been demonstrated.",
+   "source": "Crypto Briefing",
+   "url": "https://cryptobriefing.com/gpt-63-astra-helps-a-tsinghua-researcher-build-a-theoretical-attack-on-widely/"
+  },
+  {
+   "date": "17 Dec",
+   "tag": "Policy",
+   "title": "Microsoft and Amazon join US voluntary AI safety pact",
+   "text": "Both companies signed up to a voluntary White House pact that calls for internal safety teams, audits and board oversight of AI risks.",
+   "details": "The pact is voluntary, so it does not carry direct penalties. Joining means Microsoft and Amazon agree to the same safety commitments that the government has asked AI developers to adopt.\nThe deal was reported by CNBC on 17 December. Its effect will depend on how far companies follow through on the audits and oversight it describes.",
+   "source": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/17/trump-amazon-microsoft-ai-pact.html"
+  },
   {
    "date": "16 Dec",
    "tag": "Legal",
@@ -20,36 +56,32 @@
    "details": "Gemini Titanium is built for security work: finding and exploiting software flaws, penetration testing, patching bugs, reverse-engineering malware and red-teaming AI systems. Google announced it on 16 December.\nAccess is limited to partner organisations. A new top tier, Fairwind Beacon, is restricted to selected government bodies, red teams and infrastructure operators.\nGoogle says five researchers found more than 100 zero-day flaws (bugs no one had reported before) in critical internet systems within 48 hours. These are Google's own claims and have not been independently checked.",
    "source": "TechCrunch",
    "url": "https://techcrunch.com/2026/12/16/google-launches-titanium-its-first-dedicated-frontier-cyber-model/"
-  },
-  {
-   "date": "16 Dec",
-   "tag": "Privacy",
-   "title": "Google pays $1 billion over kids' data; schools get AI opt-out",
-   "text": "Google agreed to pay $1 billion to settle a US FTC case over its Gemini chatbot reaching under-13s without parental consent. Schools can now switch off AI features in search.",
-   "details": "The FTC said Google rolled out Gemini to users under 13 without parental consent, which breaks the Children's Online Privacy Protection Act (COPPA). Google did not admit the allegations. The settlement was filed in a California federal court on 16 December and is described as the largest COPPA settlement so far.\nGoogle will let K-12 school administrators worldwide choose a search experience without AI Overviews, AI Mode or Lens. Students can still use web, image, video, news and Books search. Parents can apply the same settings to child accounts through Family Link.",
-   "source": "Insurance Journal",
-   "url": "https://www.insurancejournal.com/news/national/2026/12/17/896179.htm"
-  },
-  {
-   "date": "15 Dec",
-   "tag": "Models",
-   "title": "DeepSeek trains new model on Nvidia and Huawei chips",
-   "text": "DeepSeek says its V4.1 Flash 1214 model was co-trained on Nvidia and Huawei Ascend hardware, the first time it has said it used both.",
-   "details": "DeepSeek released V4.1 Flash 1214 and said it was trained on a mix of Nvidia and Huawei Ascend accelerators (specialised AI chips). Huawei is China's main domestic alternative to Nvidia, so this suggests Chinese labs are relying less on US hardware.\nDeepSeek's own tests show large gains over its earlier model, including a 3.57 times speedup on certain kernels (small pieces of code that run on the chip). These figures come from the company and have not been verified independently.",
-   "source": "Notebookcheck",
-   "url": "https://www.notebookcheck.net/DeepSeek-AI-trains-on-Huawei-Ascend-chips-for-the-first-time-as-China-cuts-its-Nvidia-reliance.1479776.0.html"
-  },
-  {
-   "date": "14 Dec",
-   "tag": "Products",
-   "title": "Google's Gemini agent can shop and book for you",
-   "text": "Google's new consumer Gemini agent can research, monitor, buy and book on a user's behalf, and works with Gmail, Calendar and Drive.",
-   "details": "The agent gets its own Agent tab in the Gemini app. It can run several tasks at once across Gmail, Calendar, Drive, Docs, Sheets and the web, and keeps working when the phone is locked.\nIt can place orders through Google's Universal Commerce Protocol and call businesses to check stock, prices or appointments. It is rolling out to all users in the US, Canada, Australia and South Korea, with more countries planned for next year. Pricing was not stated.",
-   "source": "TechCrunch",
-   "url": "https://techcrunch.com/2026/12/14/googles-new-gemini-agent-takes-on-muse-and-instinct/"
   }
  ],
  "crypto": [
+  {
+   "tags": [
+    "PAXG",
+    "XAUT"
+   ],
+   "date": "18 Dec",
+   "title": "Gold slips to about $3,650 an ounce",
+   "text": "Spot gold fell about 1% on 18 December to roughly $3,652 and is down about 2% on the week.",
+   "details": "Gold was at $3,652.12 an ounce on the morning of 18 December, down $38.42 from the previous close, according to a Yahoo Finance daily report. It is also about 2.4% lower over the month.\nTokenised gold such as PAXG and XAUT tracks the spot price, so holders see the same moves. Market commentary links the drop to bets on higher US interest rates.",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/commodities/articles/gold-price-today-december-18-110926001.html"
+  },
+  {
+   "tags": [
+    "ALL"
+   ],
+   "date": "17 Dec",
+   "title": "Crypto thefts hit a record $10 billion in 2026",
+   "text": "Chainalysis counts more than $10 billion stolen from January to early December, more than double the total for 2025.",
+   "details": "Chainalysis says losses passed $10 billion by early December, compared with $4.34 billion in all of 2025. North Korea-linked groups are reported to account for most of the stolen funds.\nFor ordinary holders, the lesson is about security: check exchange and wallet protections, and be wary of unexpected job offers or software tests.",
+   "source": "Cointelegraph",
+   "url": "https://cointelegraph.com/news/crypto-theft-hits-record-10b-2026-ai-security-threats-chainalysis"
+  },
   {
    "tags": [
     "ETH",
@@ -66,29 +98,6 @@
   },
   {
    "tags": [
-    "SOL"
-   ],
-   "date": "17 Dec",
-   "title": "Solana's co-founder targets quantum-safe finality in Q1 2027",
-   "text": "Anatoly Yakovenko said Solana should have post-quantum finality protection by the first quarter of 2027.",
-   "details": "On 16 December, Solana co-founder Anatoly Yakovenko said on X that the network should have post-quantum finality. That means finalised blocks could not be reversed even if the cryptography protecting signatures were broken.\nBlock production would still use today's cryptography. He called the finality protection easy to ship in Q1. A separate wallet backup-key registry is targeted for 31 March 2027. These are plans, not shipped features.",
-   "source": "Crypto.news",
-   "url": "https://crypto.news/solana-quantum-resistant-finality-march-2027"
-  },
-  {
-   "tags": [
-    "PAXG",
-    "XAUT"
-   ],
-   "date": "17 Dec",
-   "title": "Gold holds near $3,680 an ounce",
-   "text": "Spot gold rose about 0.4% to $3,676 on 17 December, but it is still about 15% below a year ago.",
-   "details": "Gold traded at $3,676.28 an ounce early on 17 December, up $15.63 from the previous close, according to a daily price report.\nIt is up 0.3% on the week but down about 4.5% over the month and about 15% over the year. Tokenised gold such as PAXG and XAUT tracks the spot price, so holders see the same moves.",
-   "source": "Yahoo Finance",
-   "url": "https://finance.yahoo.com/markets/commodities/articles/gold-price-today-december-17-110904457.html"
-  },
-  {
-   "tags": [
     "BTC"
    ],
    "date": "17 Dec",
@@ -97,6 +106,39 @@
    "details": "Bitcoin rose about 4.5% on 17 December to roughly $45,960. XRP was up about 8% over 24 hours, to around $0.79.\nThe move followed a weak spell for the market and came on the same day as the SEC DeFi statement, which lifted ether more sharply.",
    "source": "Motley Fool",
    "url": "https://www.fool.com/coverage/stock-market-today/2026/12/17/crypto-market-today-dec-17-crypto-rebounds-as-sec-clarifies-defi-lending-rules/"
+  },
+  {
+   "tags": [
+    "BTC"
+   ],
+   "date": "17 Dec",
+   "title": "Bitcoin developers drop forced migration from quantum plan",
+   "text": "A revised post-quantum proposal called Waystone removes a planned 'Tripwire' that would have forced wallet changes if an older signature curve were broken.",
+   "details": "The Tripwire would have eventually disabled certain signature paths on a curve called secp521r1 if that curve were compromised. After community pushback, the developers dropped it from the draft.\nThe developers say migration 'cannot go anywhere without consensus and adoption'. It is a draft, and Bitcoin changes need broad agreement before anything takes effect.",
+   "source": "The Block",
+   "url": "https://www.theblock.co/news/ecosystems/2026-12-17-bitcoin-developers-revise-post-quantum-upgrade-proposal-456053"
+  },
+  {
+   "tags": [
+    "SOL"
+   ],
+   "date": "17 Dec",
+   "title": "Solana brings post-quantum security forward to February 2027",
+   "text": "Solana's core developers moved their post-quantum target up to February 2027, covering both assets and consensus.",
+   "details": "Solana now aims to protect assets and block consensus against future quantum computers by February 2027. The previous goal was the end of March 2027.\nThese are roadmap targets, not shipped features.",
+   "source": "Solana",
+   "url": "https://solana.com/news/solana-accelerates-post-quantum-roadmap-to-february-including-consensus"
+  },
+  {
+   "tags": [
+    "XRP"
+   ],
+   "date": "17 Dec",
+   "title": "XRP Ledger cleanup fix at 26 of 35 validators",
+   "text": "A security fix for the XRP Ledger had 26 of 35 validator votes on 17 December, three short of the 29 needed to activate.",
+   "details": "The fix, fixCleanup3_5_0 in xrpld 3.5.0, activates only after more than 80% of trusted validators back it for two straight weeks. At 26 of 35 it is three votes short of that line.\nThe count is updated at each flag ledger, roughly every 15 minutes, so the position can change quickly.",
+   "source": "TokenPost",
+   "url": "https://www.tokenpost.com/news/technology/77597"
   },
   {
    "tags": [
@@ -122,17 +164,6 @@
   },
   {
    "tags": [
-    "BTC"
-   ],
-   "date": "12 Dec",
-   "title": "Bitcoin gains on ETF money",
-   "text": "Bitcoin rose about 13% in the week to 12 December on ETF inflows, though analysts say the bottom is still unproven.",
-   "source": "Pandaforecast",
-   "url": "https://pandaforecast.com/crypto-news/crypto-week-review-bitcoin-rebounds-etf-inflows/",
-   "details": "Bitcoin rose about 13% in the week to 12 December, to roughly $47,765, helped by money flowing into Bitcoin ETFs (funds that let people invest in Bitcoin through the stock market).\nAnalysts warn it is too early to call the bottom after this year's heavy fall."
-  },
-  {
-   "tags": [
     "SOL"
    ],
    "date": "12 Dec",
@@ -141,17 +172,6 @@
    "source": "Crypto Briefing",
    "url": "https://cryptobriefing.com/solana-activates-simd-0433-program-resizing/",
    "details": "Solana switched on an upgrade called SIMD-0433 on its main network on 11 December.\nWhen developers upgrade a program (Solana's version of a smart contract), the storage it uses now grows or shrinks automatically to fit the new code. If it shrinks, the leftover rent deposit is refunded. That removes a manual step and frees up money developers previously had to leave locked up."
-  },
-  {
-   "tags": [
-    "XRP"
-   ],
-   "date": "12 Dec",
-   "title": "XRP Ledger security fix stalls",
-   "text": "Only 8 of 35 validators back the xrpld 3.5.0 security fix; about 20 more were needed by around 17 December for it to activate this year.",
-   "source": "CryptoTicker",
-   "url": "https://cryptoticker.io/en/xrp-price-prediction-xrpld-3-5-0-eight-validators/",
-   "details": "A security fix for the XRP Ledger only switches on once enough validators (the computers that run the network) vote for it: 28 of 35 are needed, and the majority must hold for two weeks.\nOn 12 December only 8 of 35 supported the xrpld 3.5.0 security package. For it to activate in 2026, about 20 more would have had to sign on by around 17 December, so January 2027 now looks more likely."
   }
  ],
  "fuel": {
@@ -275,7 +295,7 @@
    "u": "https://businesstech.co.za/news/finance/888880/big-shift-in-interest-rate-expectations-for-south-africa-6/"
   }
  ],
- "updatedIso": "2026-12-18T07:50:00+02:00",
+ "updatedIso": "2026-12-19T05:40:00+02:00",
  "upcomingMeta": {
   "asOf": "14 Dec CEF data",
   "iso": "2027-01-06T00:00:00+02:00",
