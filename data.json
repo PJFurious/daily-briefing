@@ -1,59 +1,59 @@
 {
-  "updated": "20 December 2026",
+  "updated": "21 December 2026",
   "ai": [
     {
       "date": "18 Dec",
       "tag": "Policy",
-      "title": "Anthropic urges laws to slow frontier AI and delays its next model",
-      "text": "Chief executive Dario Amodei called for laws to slow the building of the most advanced AI, and Anthropic says it is delaying pre-training of its next frontier model by at least six weeks.",
-      "details": "Pre-training is the first and most compute-heavy stage of building a model. Anthropic is also testing a 14-day waiting period before using newly trained frontier models for AI research, which would slow how quickly its models speed up its own work.\nInvestors reacted differently. Wells Fargo and JPMorgan, both of which worked on Anthropic's IPO, started coverage with positive ratings this week and project very large revenue growth, and the shares reportedly rose about 15% after the delay was announced. The company's IPO filing had warned that safety measures could slow growth.",
+      "title": "Anthropic delays its next frontier model to pace AI progress",
+      "text": "Anthropic says it is pushing back pre-training of its next frontier model by at least six weeks, and is testing a 14-day wait before new models are used for AI research.",
+      "details": "Pre-training is the first and most compute-heavy stage of building a model. Anthropic says the changes are meant to slow how quickly each new public model improves its own AI research, and to strengthen model-weight security and alignment.\nInvestors reacted strongly. Anthropic's shares rose about 15% after the delay was announced, and JPMorgan and Wells Fargo both started coverage with overweight ratings. The article notes that the timing alone does not prove the delay caused the rise.",
       "source": "TechCrunch",
       "url": "https://techcrunch.com/2026/12/18/anthropic-wants-to-pace-ai-development-wall-street-is-betting-on-acceleration/",
       "top": true,
-      "why": "One of the largest AI companies is asking for rules that would slow frontier AI, which could shape how fast the most powerful models get built and released."
+      "why": "One of the largest AI developers is deliberately slowing its own release pace, a sign that safety concerns are starting to shape how fast frontier AI advances."
     },
     {
       "date": "18 Dec",
       "tag": "Products",
       "title": "OpenAI launches GPT-Live-1.2 with live video in voice chat",
       "text": "The new voice model can listen, talk and watch a camera or shared screen at the same time, and is now the default voice model for paying ChatGPT users.",
-      "details": "Earlier voice models took turns with the user. GPT-Live-1.2 is full-duplex, meaning it handles audio and video in both directions at once, so it can comment on what you are pointing your camera at or help with a phone screen while you talk.\nPlus, Pro, Business and Enterprise users get live video and screen sharing on iOS and Android. Free users get a lighter version, GPT-Live-1.2 Quip, without video. Developers can use the model and the full-duplex video in the API.",
+      "details": "GPT-Live-1.2 is full-duplex, meaning it handles audio and video in both directions at once rather than waiting for you to finish. It can comment on what your camera is pointed at or help with a phone screen while you talk.\nPlus, Pro, Business and Enterprise users get live video and screen sharing on iOS and Android. Free and Go users get a lighter default, GPT-Live-1.2 Quip, and developers can use full-duplex video in the API.",
       "source": "OpenAI",
       "url": "https://openai.com/index/introducing-gpt-live-1-2/"
+    },
+    {
+      "date": "17 Dec",
+      "tag": "Copyright",
+      "title": "Newsweek sues OpenAI over training on its articles",
+      "text": "Newsweek filed a proposed class action on behalf of news publishers, claiming OpenAI copied their articles to train its models without permission or payment.",
+      "details": "The suit, filed in a Manhattan federal court, alleges copyright infringement. It says OpenAI ignored copyright notices, terms of service, paywalls and robots.txt files, which are the signals sites use to say they should not be scraped.\nMore than 160 copyright suits have been filed against AI companies in the US, so this is one of many. No ruling has been made, and the article does not say what damages or orders are sought.",
+      "source": "Al Jazeera",
+      "url": "https://www.aljazeera.com/economy/2026/12/17/newsweek-sues-openai-alleging-copyright-violations-in-training-its-models"
     },
     {
       "date": "17 Dec",
       "tag": "Models",
       "title": "Mistral releases two open-weight models",
       "text": "Mistral's Flash 5 and Nano can be downloaded and run by others, and Nano is small enough to run on a single Nvidia H100 chip.",
-      "details": "The French company built both models with Nvidia, with post-training done on its own infrastructure in Europe. Flash 5 has 422 billion parameters (the numbers that store what a model has learned) and needs several high-end chips. Nano is much smaller and runs on one H100.\nMistral says Flash 5 matches DeepSeek's recent V4.1 Flash, and that Nano matches Anthropic's Claude Haiku 5.5 on its tests. These are company claims, and the article did not state the licence terms.",
+      "details": "Flash 5 has 422 billion parameters (the numbers that store what a model has learned) and needs several high-end chips, such as eight H100s. Nano is much smaller and runs on one H100.\nMistral says Flash 5 matches DeepSeek's recent V4.1 Flash, and that Nano matches Anthropic's Claude Haiku 5.5. These are company claims, and the licence terms were not stated.",
       "source": "TechCrunch",
       "url": "https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models/"
-    },
-    {
-      "date": "17 Dec",
-      "tag": "Policy",
-      "title": "Microsoft and Amazon join US voluntary AI safety pact",
-      "text": "Both companies signed up to a voluntary White House pact that calls for internal safety teams, audits and board oversight of AI risks.",
-      "details": "The pact is voluntary, so it does not carry direct penalties. Joining means Microsoft and Amazon agree to the same safety commitments that the government has asked AI developers to adopt.\nThe deal was reported by CNBC on 17 December. Its effect will depend on how far companies follow through on the audits and oversight it describes.",
-      "source": "CNBC",
-      "url": "https://www.cnbc.com/2026/12/17/trump-amazon-microsoft-ai-pact.html"
     },
     {
       "date": "16 Dec",
       "tag": "Legal",
       "title": "US states sue top AI labs over frontier models",
       "text": "Four US states sued OpenAI, Anthropic, Google, Meta and SpaceX, plus several Chinese AI firms, arguing that building the most advanced AI is 'ultrahazardous'.",
-      "details": "On 16 December, attorneys general from Rhode Island, New Mexico, Kentucky and New Hampshire filed the suit. Two are Republicans and two are Democrats.\nThe states say frontier AI development is an 'abnormally dangerous activity', a legal term for work so risky that the person doing it can be held liable for harm even when they take care. They want a federal judge to bar companies from training or releasing new high-risk models until independent monitors find them safe.\nNo court has ruled on the claims yet.",
-      "source": "CBS12",
-      "url": "https://cbs12.com/news/nation-world/four-states-sue-top-ai-firms-calling-advanced-model-development-ultrahazardous-activity"
+      "details": "Attorneys general from Rhode Island, New Mexico, Kentucky and New Hampshire filed the suit on 16 December. Two are Republicans and two are Democrats.\nThe states say frontier AI development is an 'abnormally dangerous activity', a legal term for work so risky that the person doing it can be liable for harm even when they take care. They want a federal judge to bar companies from training or releasing new high-risk models until independent monitors find them safe.\nNo court has ruled yet. The article says a federal judge in Rhode Island will decide whether the companies must slow down.",
+      "source": "ABC News 4",
+      "url": "https://abcnews4.com/news/nation-world/four-states-sue-top-ai-firms-calling-advanced-model-development-ultrahazardous-activity"
     },
     {
       "date": "16 Dec",
       "tag": "Security",
       "title": "Google launches Gemini Titanium for cyber defence",
       "text": "Google's first dedicated frontier cybersecurity model is available only to a small set of vetted partners for now.",
-      "details": "Gemini Titanium is built for security work: finding and exploiting software flaws, penetration testing, patching bugs, reverse-engineering malware and red-teaming AI systems. Google announced it on 16 December.\nAccess is limited to partner organisations. A new top tier, Fairwind Beacon, is restricted to selected government bodies, red teams and infrastructure operators.\nGoogle says five researchers found more than 100 zero-day flaws (bugs no one had reported before) in critical internet systems within 48 hours. These are Google's own claims and have not been independently checked.",
+      "details": "Google announced Titanium on 16 December as its first model built specifically for security work, and it is in limited release through its Fairwind partner programme. A new top tier, Fairwind Beacon, is restricted to selected government bodies, red teams and infrastructure operators.\nGoogle says five researchers found more than 100 zero-day flaws (bugs no one had reported before) in critical internet systems within 48 hours. These are Google's own claims and have not been independently checked.",
       "source": "TechCrunch",
       "url": "https://techcrunch.com/2026/12/16/google-launches-titanium-its-first-dedicated-frontier-cyber-model/"
     }
@@ -66,9 +66,9 @@
       "date": "19 Dec",
       "title": "Bitcoin climbs above $47,000 as short sellers are squeezed",
       "text": "Bitcoin rose more than 6% in 24 hours to above $47,000 on 19 December, mainly because traders betting on lower prices were forced to buy back their positions.",
-      "details": "About $313 million of bets against bitcoin and ether were liquidated, according to CoinGlass data cited by CoinDesk. Bitcoin futures open interest fell, which points to forced buying rather than fresh demand driving the move.\nUS spot bitcoin ETFs took in $12.6 million on Friday, ending a six-session outflow streak that had totalled about $1.15 billion.",
+      "details": "About $313 million of bets against bitcoin and ether were liquidated, according to CoinGlass data cited by CoinDesk. Bitcoin futures open interest fell, which suggests forced buying rather than fresh demand drove the move.\nSpot bitcoin ETFs took in $12.6 million on Friday, ending a six-session outflow streak that had totalled about $1.15 billion.",
       "source": "CoinDesk",
-      "url": "https://coindesk.com/markets/2026/12/19/bitcoin-tops-usd47-000-in-6-jump-as-crypto-rally-wipes-out-usd313m-in-btc-eth-shorts"
+      "url": "https://www.coindesk.com/markets/2026/12/19/bitcoin-tops-usd47-000-in-6-jump-as-crypto-rally-wipes-out-usd313m-in-btc-eth-shorts"
     },
     {
       "tags": [
@@ -76,8 +76,8 @@
       ],
       "date": "19 Dec",
       "title": "Ether jumps about 9% as short bets are liquidated",
-      "text": "Ether rose about 9% on 19 December to near $1,568, after roughly $160 million of ETH futures were liquidated, most of them short bets.",
-      "details": "Around 85% of the liquidated ether positions were shorts, so forced buying pushed the price up. US spot ether ETFs took in a net $49.2 million, mostly into BlackRock's fund, a smaller factor than the short squeeze.\nEther is still below its 50-day average of roughly $1,720. The author says the broader trend still points down, so the bounce may be only a relief rally.",
+      "text": "Ether rose about 9% on 19 December to near $1,568, after roughly $160 million of ether futures were liquidated, about 85% of them short bets.",
+      "details": "The forced buying pushed the price up. US spot ether ETFs took in a net $49.2 million, mostly into BlackRock's fund, a smaller factor than the short squeeze. Ether is still below its 50-day average of roughly $1,720.\nThe author, Karim Daniels, sees the rally as a relief bounce within a longer downtrend, and warns that new leveraged positions could unwind quickly.",
       "source": "CryptoDaily",
       "url": "https://cryptodaily.co.uk/2026/12/why-eth-jumped-9-today-shorts-made-up-85-of-160m-in-liquidations"
     },
@@ -88,35 +88,32 @@
       ],
       "date": "18 Dec",
       "title": "Gold slips to about $3,650 an ounce",
-      "text": "Spot gold fell about 1% on 18 December to roughly $3,652 and is down about 2% on the week.",
-      "details": "Gold was at $3,652.12 an ounce on the morning of 18 December, down $38.42 from the previous close, according to a Yahoo Finance daily report. It is also about 2.4% lower over the month.\nTokenised gold such as PAXG and XAUT tracks the spot price, so holders see the same moves. Market commentary links the drop to bets on higher US interest rates.",
+      "text": "Spot gold fell about 1% on 18 December to roughly $3,650 an ounce.",
+      "details": "Gold was at about $3,652 an ounce on the morning of 18 December, down about $38 from the previous close, according to a Yahoo Finance daily report.\nTokenised gold such as PAXG and XAUT tracks the spot price, so holders see the same moves. Market commentary linked the drop to bets on higher interest rates.",
       "source": "Yahoo Finance",
       "url": "https://finance.yahoo.com/markets/commodities/articles/gold-price-today-december-18-110926001.html"
     },
     {
       "tags": [
-        "ETH",
-        "ALL"
+        "XRP"
       ],
-      "date": "17 Dec",
-      "title": "SEC staff says some DeFi lending is not a security",
-      "text": "An SEC staff statement said certain permissionless DeFi lending involving non-security tokens is not a securities transaction. Ether jumped about 9.6% on the day.",
-      "details": "On 16 December, SEC staff said that some permissionless DeFi lending, where users lend and borrow crypto without a middleman, does not count as a securities transaction when the assets involved are not securities.\nThe statement is staff guidance, not a binding rule, and it does not cover all of DeFi. Even so, it eased a major regulatory worry for the sector. On 17 December ether rose to about $1,489 and bitcoin to about $45,960.",
-      "source": "Motley Fool",
-      "url": "https://www.fool.com/coverage/stock-market-today/2026/12/17/crypto-market-today-dec-17-crypto-rebounds-as-sec-clarifies-defi-lending-rules/",
-      "top": true,
-      "why": "A sign that US regulators may not treat some DeFi lending as securities moves ether and the wider DeFi sector."
+      "date": "18 Dec",
+      "title": "XRP Ledger cleanup fix reaches 31 of 35 validators",
+      "text": "A security fix for the XRP Ledger has 31 of 35 validator votes, above the 80% line, and is set to activate on 31 December if support holds.",
+      "details": "The fix, fixCleanup3_5_0 in xrpld 3.5.0, needs at least 28 of 35 trusted validators to hold that support for two straight weeks. If support drops below 28 votes, the two-week clock resets.\nSupport was 26 of 35 on 17 December, so it rose quickly in a day. The count is tracked by XRPScan and can change at any time.",
+      "source": "BSC News",
+      "url": "https://bsc.news/news/xrp-ledger-amendment-fixcleanup-majority"
     },
     {
       "tags": [
         "ALL"
       ],
-      "date": "17 Dec",
-      "title": "Crypto thefts hit a record $10 billion in 2026",
-      "text": "Chainalysis counts more than $10 billion stolen from January to early December, more than double the total for 2025.",
-      "details": "Chainalysis says losses passed $10 billion by early December, compared with $4.34 billion in all of 2025. North Korea-linked groups are reported to account for most of the stolen funds.\nFor ordinary holders, the lesson is about security: check exchange and wallet protections, and be wary of unexpected job offers or software tests.",
-      "source": "Cointelegraph",
-      "url": "https://cointelegraph.com/news/crypto-theft-hits-record-10b-2026-ai-security-threats-chainalysis"
+      "date": "18 Dec",
+      "title": "Crypto thefts pass a record $10 billion in 2026",
+      "text": "Chainalysis counts more than $10 billion stolen from January to early December, far above the usual annual total of about $3 to $4 billion.",
+      "details": "Suspected North Korean hackers are linked to nearly $8 billion across 41 attacks, roughly 80% of the total. Chainalysis says AI tools appear to be raising the baseline rate of attacks.\nFor ordinary holders, the lesson is about security: use the protections your exchange and wallet offer, and be wary of unexpected job offers or software tests.",
+      "source": "The Record",
+      "url": "https://therecord.media/crypto-thefts-hit-record-ten-billion"
     },
     {
       "tags": [
@@ -125,7 +122,7 @@
       "date": "17 Dec",
       "title": "Bitcoin developers drop forced migration from quantum plan",
       "text": "A revised post-quantum proposal called Waystone removes a planned 'Tripwire' that would have forced wallet changes if an older signature curve were broken.",
-      "details": "The Tripwire would have eventually disabled certain signature paths on a curve called secp521r1 if that curve were compromised. After community pushback, the developers dropped it from the draft.\nThe developers say migration 'cannot go anywhere without consensus and adoption'. It is a draft, and Bitcoin changes need broad agreement before anything takes effect.",
+      "details": "The Tripwire would have eventually disabled certain signature paths on a curve called secp521r1 if that curve were compromised. After community pushback, the developers dropped it from the draft.\nIt is still a draft, and Bitcoin changes need broad agreement before anything takes effect.",
       "source": "The Block",
       "url": "https://www.theblock.co/news/ecosystems/2026-12-17-bitcoin-developers-revise-post-quantum-upgrade-proposal-456053"
     },
@@ -136,20 +133,9 @@
       "date": "17 Dec",
       "title": "Solana brings post-quantum security forward to February 2027",
       "text": "Solana's core developers moved their post-quantum target up to February 2027, covering both assets and consensus.",
-      "details": "Solana now aims to protect assets and block consensus against future quantum computers by February 2027. The previous goal was the end of March 2027.\nThese are roadmap targets, not shipped features.",
+      "details": "Native post-quantum signatures are planned for mainnet, starting with ML-DSA-44, and holders would move from their current keys to them. Consensus is also to be protected, so a finalised block could not be reverted even if elliptic-curve cryptography were broken.\nThese are roadmap targets, not shipped features.",
       "source": "Solana",
       "url": "https://solana.com/news/solana-accelerates-post-quantum-roadmap-to-february-including-consensus"
-    },
-    {
-      "tags": [
-        "XRP"
-      ],
-      "date": "17 Dec",
-      "title": "XRP Ledger cleanup fix at 26 of 35 validators",
-      "text": "A security fix for the XRP Ledger had 26 of 35 validator votes on 17 December, three short of the 29 needed to activate.",
-      "details": "The fix, fixCleanup3_5_0 in xrpld 3.5.0, activates only after more than 80% of trusted validators back it for two straight weeks. At 26 of 35 it is three votes short of that line.\nThe count is updated at each flag ledger, roughly every 15 minutes, so the position can change quickly.",
-      "source": "TokenPost",
-      "url": "https://www.tokenpost.com/news/technology/77597"
     },
     {
       "tags": [
@@ -158,20 +144,34 @@
       "date": "17 Dec",
       "title": "Polygon's Agglayer connects to Solana for the first time",
       "text": "Polygon Labs said Rome Protocol's Rubicon chain is live on the Agglayer mainnet, the first route linking Polygon's Agglayer with Solana.",
-      "details": "Five tokens, including SOL, ETH, USDT, OKB and WBTC, have already moved across in both directions. Transfers are checked with Agglayer's zero-knowledge pessimistic proof, a cryptographic check that a transfer is valid.\nThe article says no third-party validator network is involved in the transfer path.",
+      "details": "Five tokens, including SOL, ETH, USDT, OKB and WBTC, have already moved in both directions. Transfers are checked with Agglayer's zero-knowledge pessimistic proof, a cryptographic check that no connected chain can withdraw more than was deposited into it.\nPolygon says no third-party validator or guardian network is in the transfer path.",
       "source": "CryptoNews",
       "url": "https://cryptonews.net/news/blockchain/33916381/"
+    },
+    {
+      "tags": [
+        "ETH",
+        "ALL"
+      ],
+      "date": "16 Dec",
+      "title": "SEC staff says some DeFi lending is not a security",
+      "text": "An SEC staff statement said that supplying non-security crypto to certain permissionless DeFi lending pools is not a securities offer or sale, so suppliers need not register.",
+      "details": "The view holds only where no one can materially change the pool's economics, for example when the smart contract cannot be modified. Changing interest rates or collateral rules would take a pool outside it.\nThe statement is staff guidance, not a binding SEC rule, and courts are not bound by it. Even so, it eases a major regulatory worry for the sector.",
+      "source": "Decrypt",
+      "url": "https://decrypt.co/385310/sec-just-blessed-defi-lending-without-writing-rule",
+      "top": true,
+      "why": "If US regulators treat some DeFi lending as outside securities rules, that changes the risk picture for ether and the wider DeFi sector."
     },
     {
       "tags": [
         "NEAR"
       ],
       "date": "14 Dec",
-      "title": "NEAR votes on keyless contract calls",
+      "title": "NEAR validators vote on keyless contract calls",
       "text": "Validator voting on protocol version 89 started on 14 December. It adds external contract calls, so a wallet can be a contract that checks a passkey.",
-      "source": "Coinranking",
-      "url": "https://coinranking.com/news/near-votes-december-14-letting-smart-contracts-accept-calls",
-      "details": "NEAR validators started voting on protocol version 89 on 14 December.\nIt adds external contract calls, a new type of transaction that needs no signer, key or nonce. In practice, your wallet could be a smart contract that checks a passkey, like your phone's fingerprint or face unlock, instead of relying on a private key you have to keep safe."
+      "details": "External contract calls need no signer, access key or nonce. The contract decides whether to accept the call and pays for it from its own balance.\nIn practice, your wallet could be a smart contract that checks a passkey, like your phone's fingerprint or face unlock, instead of a private key you have to keep safe.",
+      "source": "The Industry Spread",
+      "url": "https://theindustryspread.com/near-protocol-starts-vote-on-keyless-contract-calls/"
     }
   ],
   "fuel": {
@@ -238,22 +238,22 @@
     {
       "what": "Petrol 95",
       "sub": "From 6 Jan 2027",
-      "chg": "≈ −61c"
+      "chg": "≈ −53c"
     },
     {
       "what": "Petrol 93",
       "sub": "From 6 Jan 2027",
-      "chg": "≈ −52c"
+      "chg": "≈ −44c"
     },
     {
       "what": "Diesel 500ppm (wholesale)",
       "sub": "From 6 Jan 2027",
-      "chg": "≈ −R1.21"
+      "chg": "≈ −R1.26"
     },
     {
       "what": "Diesel 50ppm (wholesale)",
       "sub": "From 6 Jan 2027",
-      "chg": "≈ −R1.52"
+      "chg": "≈ −R1.57"
     }
   ],
   "rates": {
@@ -265,12 +265,12 @@
       "iso": "2027-01-28T15:00:00+02:00"
     },
     "expected": {
-      "sub": "Nedbank expects a 0.25% hike",
-      "chg": "+0.25%"
+      "sub": "Investec expects no change in 2027",
+      "chg": "0%"
     },
     "ifRepo": "7.50%",
     "ifPrime": "11.00%",
-    "forecastNote": "Analyst views are split (Investec expects no change in 2027). Forecast, not a SARB decision",
+    "forecastNote": "Analyst views are split (Nedbank and others have pointed to a possible hike). Forecast, not a SARB decision",
     "otherDates": "18 Mar, 27 May, 22 Jul, 29 Sep, 25 Nov 2027"
   },
   "sources": [
@@ -287,6 +287,10 @@
       "u": "https://www.ewn.co.za/2026/11/19/reserve-bank-keeps-rates-on-hold-but-warns-its-a-pause-for-now"
     },
     {
+      "t": "January 2027 fuel outlook · IOL Business",
+      "u": "https://iol.co.za/business/2026-12-18-petrol-and-diesel-prices-could-fall-in-january-but-theres-a-catch-for-motorists/"
+    },
+    {
       "t": "January 2027 fuel outlook · Business News SA",
       "u": "https://businessnewssouthafrica.co.za/energy-infrastructure/january-2027-fuel-price-outlook-diesel-cut-petrol-shrinking-levy-relief-ends/"
     },
@@ -295,10 +299,10 @@
       "u": "https://businesstech.co.za/news/finance/888880/big-shift-in-interest-rate-expectations-for-south-africa-6/"
     }
   ],
-  "updatedIso": "2026-12-20T05:45:00+02:00",
+  "updatedIso": "2026-12-21T05:45:00+02:00",
   "upcomingMeta": {
-    "asOf": "14 Dec CEF data",
+    "asOf": "18 Dec CEF-based estimate",
     "iso": "2027-01-06T00:00:00+02:00",
-    "note": "Mid-month estimate, not final. The temporary levy relief ends 5 Jan, adding R1/L to petrol and R1.50/L to diesel; the cuts above already include this. CAR (18 Dec) projects smaller petrol cuts (about 44c and 53c)."
+    "note": "Mid-month estimate, not final. The temporary levy relief ends 5 Jan, adding back R1/L on petrol and R1.50/L on diesel; the cuts above are already net of that. The earlier 14 Dec estimate was larger (petrol about 52c and 61c, diesel about R1.21 and R1.52)."
   }
 }
