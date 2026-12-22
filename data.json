@@ -1,6 +1,26 @@
 {
-  "updated": "21 December 2026",
+  "updated": "22 December 2026",
   "ai": [
+    {
+      "date": "21 Dec",
+      "tag": "Models",
+      "title": "Anthropic releases Claude Opus 5.6 and Sonnet 5.6",
+      "text": "Anthropic launched Opus 5.6 and Sonnet 5.6 at the same prices as their predecessors, with new limits on biology and cryptography requests.",
+      "details": "Opus is Anthropic's larger, more capable model tier and Sonnet is the mid-sized one. Opus 5.6 costs $4 per million input tokens and $20 per million output tokens, and Sonnet 5.6 costs $2 and $10.\nAnthropic says Opus 5.6 is capable enough to pass its own chemical and biological risk threshold without safeguards. Blocked biology requests are redirected to older models, Opus 5 for Opus 5.6 and Sonnet 5.5 for Sonnet 5.6.\nQueries on cryptography, number theory and quantum algorithms are also redirected to Opus 5.5 or Sonnet 5.5, to limit the discovery of new encryption weaknesses.",
+      "source": "Anthropic",
+      "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "top": true,
+      "why": "A new top-tier model is out at unchanged prices, but with built-in limits on sensitive science and encryption topics."
+    },
+    {
+      "date": "21 Dec",
+      "tag": "Access",
+      "title": "OpenAI opens its unreleased GPT-Ada model to select partners",
+      "text": "OpenAI's new Voyager programme gives a small set of outside firms early access to GPT-Ada, a model it had kept for internal use.",
+      "details": "Voyager is invitation-only. Early testers named on OpenAI's page include AMD, Epic Games, Shopify, Higgsfield and Diode Computers.\nGPT-Ada, named after Ada Lovelace, is the programme's debut model. It is not publicly available, and OpenAI has not published pricing.",
+      "source": "BetaNews",
+      "url": "https://betanews.com/article/gpt-ada-model-openai-voyager/"
+    },
     {
       "date": "18 Dec",
       "tag": "Policy",
@@ -8,9 +28,7 @@
       "text": "Anthropic says it is pushing back pre-training of its next frontier model by at least six weeks, and is testing a 14-day wait before new models are used for AI research.",
       "details": "Pre-training is the first and most compute-heavy stage of building a model. Anthropic says the changes are meant to slow how quickly each new public model improves its own AI research, and to strengthen model-weight security and alignment.\nInvestors reacted strongly. Anthropic's shares rose about 15% after the delay was announced, and JPMorgan and Wells Fargo both started coverage with overweight ratings. The article notes that the timing alone does not prove the delay caused the rise.",
       "source": "TechCrunch",
-      "url": "https://techcrunch.com/2026/12/18/anthropic-wants-to-pace-ai-development-wall-street-is-betting-on-acceleration/",
-      "top": true,
-      "why": "One of the largest AI developers is deliberately slowing its own release pace, a sign that safety concerns are starting to shape how fast frontier AI advances."
+      "url": "https://techcrunch.com/2026/12/18/anthropic-wants-to-pace-ai-development-wall-street-is-betting-on-acceleration/"
     },
     {
       "date": "18 Dec",
@@ -47,15 +65,6 @@
       "details": "Attorneys general from Rhode Island, New Mexico, Kentucky and New Hampshire filed the suit on 16 December. Two are Republicans and two are Democrats.\nThe states say frontier AI development is an 'abnormally dangerous activity', a legal term for work so risky that the person doing it can be liable for harm even when they take care. They want a federal judge to bar companies from training or releasing new high-risk models until independent monitors find them safe.\nNo court has ruled yet. The article says a federal judge in Rhode Island will decide whether the companies must slow down.",
       "source": "ABC News 4",
       "url": "https://abcnews4.com/news/nation-world/four-states-sue-top-ai-firms-calling-advanced-model-development-ultrahazardous-activity"
-    },
-    {
-      "date": "16 Dec",
-      "tag": "Security",
-      "title": "Google launches Gemini Titanium for cyber defence",
-      "text": "Google's first dedicated frontier cybersecurity model is available only to a small set of vetted partners for now.",
-      "details": "Google announced Titanium on 16 December as its first model built specifically for security work, and it is in limited release through its Fairwind partner programme. A new top tier, Fairwind Beacon, is restricted to selected government bodies, red teams and infrastructure operators.\nGoogle says five researchers found more than 100 zero-day flaws (bugs no one had reported before) in critical internet systems within 48 hours. These are Google's own claims and have not been independently checked.",
-      "source": "TechCrunch",
-      "url": "https://techcrunch.com/2026/12/16/google-launches-titanium-its-first-dedicated-frontier-cyber-model/"
     }
   ],
   "crypto": [
@@ -63,12 +72,48 @@
       "tags": [
         "BTC"
       ],
-      "date": "19 Dec",
-      "title": "Bitcoin climbs above $47,000 as short sellers are squeezed",
-      "text": "Bitcoin rose more than 6% in 24 hours to above $47,000 on 19 December, mainly because traders betting on lower prices were forced to buy back their positions.",
-      "details": "About $313 million of bets against bitcoin and ether were liquidated, according to CoinGlass data cited by CoinDesk. Bitcoin futures open interest fell, which suggests forced buying rather than fresh demand drove the move.\nSpot bitcoin ETFs took in $12.6 million on Friday, ending a six-session outflow streak that had totalled about $1.15 billion.",
-      "source": "CoinDesk",
-      "url": "https://www.coindesk.com/markets/2026/12/19/bitcoin-tops-usd47-000-in-6-jump-as-crypto-rally-wipes-out-usd313m-in-btc-eth-shorts"
+      "date": "21 Dec",
+      "title": "Bitcoin slips to near $45,000 as Strategy buys more",
+      "text": "Bitcoin fell about 3% to near $45,000 on 21 December, while Strategy said it had added 1,500 BTC the week before.",
+      "details": "CryptoDaily says bitcoin is down about 5% over seven days and about 23% over 30 days. It trades below both its 50-day average (near $57,000) and 200-day average (near $69,000), and is on track for a second straight yearly loss.\nStrategy did not disclose what it paid for the 1,500 coins, so the purchase cannot be priced from the article.",
+      "source": "CryptoDaily",
+      "url": "https://www.cryptodaily.co.uk/2026/12/strategy-buys-1-500-more-btc-as-bitcoin-heads-for-a-second-straight-yearly-loss",
+      "top": true,
+      "why": "Bitcoin is the largest crypto asset, so a slide towards $45,000 moves prices across the market and hits many people's holdings."
+    },
+    {
+      "tags": [
+        "XRP"
+      ],
+      "date": "21 Dec",
+      "title": "XRP ETFs record their weakest month on outflows",
+      "text": "US spot XRP ETFs have seen about $36 million of net outflows in December so far, the largest monthly outflow for these funds to date.",
+      "details": "The figures, from SoSoValue data cited by BSC News and BeInCrypto, run to 18 December. They beat the previous worst month, March 2026, at about $31.2 million.\nThe numbers are weekly and can change quickly, and the sources do not name a single cause. Fund flows show demand for the ETFs, not all trading in XRP.",
+      "source": "IG",
+      "url": "https://www.ig.com/uk/news/xrp-etf-record-december-outflows-261221"
+    },
+    {
+      "tags": [
+        "NEAR"
+      ],
+      "date": "21 Dec",
+      "title": "NEAR nodes slow over weekend as emergency patches ship",
+      "text": "NEAR block production slowed on 19 and 20 December after validators reported heavy traffic, and NEAR One released two emergency node patches.",
+      "details": "Version 2.15.2 came out on 19 December and version 2.15.3 on 20 December. The article's account of an attack rests mainly on one validator operator's social media post.\nNEAR's official channels have not confirmed an attack, and no formal post-incident report had been published when the article was written.",
+      "source": "CryptoTimes",
+      "url": "https://cryptotimes.io/2026/12/21/near-network-slows-amid-reported-dos-attack-emergency-patches-released"
+    },
+    {
+      "tags": [
+        "PAXG",
+        "XAUT"
+      ],
+      "date": "21 Dec",
+      "title": "Gold slips to about $3,644 an ounce",
+      "text": "Spot gold fell about 0.8% on 21 December to roughly $3,644 an ounce.",
+      "details": "Yahoo Finance put gold at $3,643.84 at 6am ET, down $29.86 from the previous close of $3,673.70.\nThe report gives no specific cause, only general drivers such as inflation expectations, central bank policy and the dollar. Tokenised gold such as PAXG and XAUT tracks the spot price, so holders see the same move.",
+      "source": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/markets/commodities/articles/gold-price-today-december-21-111002601.html"
     },
     {
       "tags": [
@@ -80,18 +125,6 @@
       "details": "The forced buying pushed the price up. US spot ether ETFs took in a net $49.2 million, mostly into BlackRock's fund, a smaller factor than the short squeeze. Ether is still below its 50-day average of roughly $1,720.\nThe author, Karim Daniels, sees the rally as a relief bounce within a longer downtrend, and warns that new leveraged positions could unwind quickly.",
       "source": "CryptoDaily",
       "url": "https://cryptodaily.co.uk/2026/12/why-eth-jumped-9-today-shorts-made-up-85-of-160m-in-liquidations"
-    },
-    {
-      "tags": [
-        "PAXG",
-        "XAUT"
-      ],
-      "date": "18 Dec",
-      "title": "Gold slips to about $3,650 an ounce",
-      "text": "Spot gold fell about 1% on 18 December to roughly $3,650 an ounce.",
-      "details": "Gold was at about $3,652 an ounce on the morning of 18 December, down about $38 from the previous close, according to a Yahoo Finance daily report.\nTokenised gold such as PAXG and XAUT tracks the spot price, so holders see the same moves. Market commentary linked the drop to bets on higher interest rates.",
-      "source": "Yahoo Finance",
-      "url": "https://finance.yahoo.com/markets/commodities/articles/gold-price-today-december-18-110926001.html"
     },
     {
       "tags": [
@@ -158,9 +191,7 @@
       "text": "An SEC staff statement said that supplying non-security crypto to certain permissionless DeFi lending pools is not a securities offer or sale, so suppliers need not register.",
       "details": "The view holds only where no one can materially change the pool's economics, for example when the smart contract cannot be modified. Changing interest rates or collateral rules would take a pool outside it.\nThe statement is staff guidance, not a binding SEC rule, and courts are not bound by it. Even so, it eases a major regulatory worry for the sector.",
       "source": "Decrypt",
-      "url": "https://decrypt.co/385310/sec-just-blessed-defi-lending-without-writing-rule",
-      "top": true,
-      "why": "If US regulators treat some DeFi lending as outside securities rules, that changes the risk picture for ether and the wider DeFi sector."
+      "url": "https://decrypt.co/385310/sec-just-blessed-defi-lending-without-writing-rule"
     },
     {
       "tags": [
@@ -299,7 +330,7 @@
       "u": "https://businesstech.co.za/news/finance/888880/big-shift-in-interest-rate-expectations-for-south-africa-6/"
     }
   ],
-  "updatedIso": "2026-12-21T05:45:00+02:00",
+  "updatedIso": "2026-12-22T05:45:00+02:00",
   "upcomingMeta": {
     "asOf": "18 Dec CEF-based estimate",
     "iso": "2027-01-06T00:00:00+02:00",
