@@ -1,6 +1,24 @@
 {
-  "updated": "22 December 2026",
+  "updated": "23 December 2026",
   "ai": [
+    {
+      "date": "22 Dec",
+      "tag": "Security",
+      "title": "OpenAI launches GPT-6.2 Cyber for select security customers",
+      "text": "OpenAI's GPT-6.2 Cyber model can find, exploit and fix software bugs, and is limited to selected customers in its Daybreak Red programme.",
+      "details": "The model is aimed at security work: finding vulnerabilities, writing exploits to test them (an exploit is an attack that takes advantage of a bug), and red-teaming patches, meaning trying to break fixes before they ship.\nOpenAI has added safeguards against attacks on modern and post-quantum cryptography, the encryption designed to resist future quantum computers, and on secure communication protocols.\nAccess is restricted to selected Daybreak Red customers. The article gives no public pricing.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/anthropic-and-openai-launch-new-ai.html"
+    },
+    {
+      "date": "22 Dec",
+      "tag": "Models",
+      "title": "Moonshot AI releases Kimi K3.2 Flash, a low-cost model",
+      "text": "Moonshot's lightweight Kimi K3.2 Flash costs $0.30 per million input tokens and is tuned to run well on Chinese-made chips.",
+      "details": "Flash models are small, fast versions built for speed and low cost rather than maximum capability. Kimi K3.2 Flash costs $0.30 per million input tokens and $1.20 per million output tokens, roughly seven to eight times less than the K3.1 Pro flagship.\nIt is optimised for Chinese-made chips such as those from Huawei and Alibaba. Moonshot plans to release the model weights in the coming weeks, which would let others download and run it.\nThese figures come from one report and have not been checked against Moonshot's own announcement.",
+      "source": "Invezz",
+      "url": "https://invezz.com/news/2026/12/22/anthropic-openai-and-chinese-labs-launch-new-models-as-ai-race-intensifies"
+    },
     {
       "date": "21 Dec",
       "tag": "Models",
@@ -47,24 +65,6 @@
       "details": "The suit, filed in a Manhattan federal court, alleges copyright infringement. It says OpenAI ignored copyright notices, terms of service, paywalls and robots.txt files, which are the signals sites use to say they should not be scraped.\nMore than 160 copyright suits have been filed against AI companies in the US, so this is one of many. No ruling has been made, and the article does not say what damages or orders are sought.",
       "source": "Al Jazeera",
       "url": "https://www.aljazeera.com/economy/2026/12/17/newsweek-sues-openai-alleging-copyright-violations-in-training-its-models"
-    },
-    {
-      "date": "17 Dec",
-      "tag": "Models",
-      "title": "Mistral releases two open-weight models",
-      "text": "Mistral's Flash 5 and Nano can be downloaded and run by others, and Nano is small enough to run on a single Nvidia H100 chip.",
-      "details": "Flash 5 has 422 billion parameters (the numbers that store what a model has learned) and needs several high-end chips, such as eight H100s. Nano is much smaller and runs on one H100.\nMistral says Flash 5 matches DeepSeek's recent V4.1 Flash, and that Nano matches Anthropic's Claude Haiku 5.5. These are company claims, and the licence terms were not stated.",
-      "source": "TechCrunch",
-      "url": "https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models/"
-    },
-    {
-      "date": "16 Dec",
-      "tag": "Legal",
-      "title": "US states sue top AI labs over frontier models",
-      "text": "Four US states sued OpenAI, Anthropic, Google, Meta and SpaceX, plus several Chinese AI firms, arguing that building the most advanced AI is 'ultrahazardous'.",
-      "details": "Attorneys general from Rhode Island, New Mexico, Kentucky and New Hampshire filed the suit on 16 December. Two are Republicans and two are Democrats.\nThe states say frontier AI development is an 'abnormally dangerous activity', a legal term for work so risky that the person doing it can be liable for harm even when they take care. They want a federal judge to bar companies from training or releasing new high-risk models until independent monitors find them safe.\nNo court has ruled yet. The article says a federal judge in Rhode Island will decide whether the companies must slow down.",
-      "source": "ABC News 4",
-      "url": "https://abcnews4.com/news/nation-world/four-states-sue-top-ai-firms-calling-advanced-model-development-ultrahazardous-activity"
     }
   ],
   "crypto": [
@@ -109,11 +109,22 @@
         "XAUT"
       ],
       "date": "21 Dec",
-      "title": "Gold slips to about $3,644 an ounce",
-      "text": "Spot gold fell about 0.8% on 21 December to roughly $3,644 an ounce.",
-      "details": "Yahoo Finance put gold at $3,643.84 at 6am ET, down $29.86 from the previous close of $3,673.70.\nThe report gives no specific cause, only general drivers such as inflation expectations, central bank policy and the dollar. Tokenised gold such as PAXG and XAUT tracks the spot price, so holders see the same move.",
-      "source": "Yahoo Finance",
-      "url": "https://finance.yahoo.com/markets/commodities/articles/gold-price-today-december-21-111002601.html"
+      "title": "Gold slips to about $3,626 an ounce",
+      "text": "Spot gold fell about 0.9% on 21 December to roughly $3,626 an ounce, near its lowest level since 2 December.",
+      "details": "Khaleej Times attributes the move to rising US Treasury yields. The 10-year yield rose to near 5% as investors bet the Federal Reserve will raise rates next year to fight energy-driven inflation.\nHigher yields make gold, which pays no interest, less attractive. Investors were also waiting for US PCE inflation data due on Wednesday. Tokenised gold such as PAXG and XAUT tracks the spot price, so holders see the same move.",
+      "source": "Khaleej Times",
+      "url": "https://www.khaleejtimes.com/business/gold-slips-to-near-three-week-low-as-rate-hike-bets-lift-yields"
+    },
+    {
+      "tags": [
+        "ETH"
+      ],
+      "date": "21 Dec",
+      "title": "Ether slips below $1,500 as ETF outflow streak ends",
+      "text": "Ether fell about 3% to near $1,506 on 21 December, briefly dipping under $1,500, even as US spot ether ETFs ended a record 11-week outflow run.",
+      "details": "The ETFs took in $47.8 million net for the week, which ended the longest outflow streak on record for these funds.\nThe source gives no single cause for the drop. It erased most of a 3% weekly gain and followed a week of returning demand for regulated ether products.",
+      "source": "CoinCentral",
+      "url": "https://coincentral.com/ethereum-eth-price-slips-to-1500-after-record-11-week-etf-outflow-streak-ends/"
     },
     {
       "tags": [
@@ -269,22 +280,22 @@
     {
       "what": "Petrol 95",
       "sub": "From 6 Jan 2027",
-      "chg": "≈ −53c"
+      "chg": "≈ −28c"
     },
     {
       "what": "Petrol 93",
       "sub": "From 6 Jan 2027",
-      "chg": "≈ −44c"
+      "chg": "≈ −17c"
     },
     {
       "what": "Diesel 500ppm (wholesale)",
       "sub": "From 6 Jan 2027",
-      "chg": "≈ −R1.26"
+      "chg": "≈ −R1.23"
     },
     {
       "what": "Diesel 50ppm (wholesale)",
       "sub": "From 6 Jan 2027",
-      "chg": "≈ −R1.57"
+      "chg": "≈ −R1.53"
     }
   ],
   "rates": {
@@ -318,6 +329,10 @@
       "u": "https://www.ewn.co.za/2026/11/19/reserve-bank-keeps-rates-on-hold-but-warns-its-a-pause-for-now"
     },
     {
+      "t": "January 2027 fuel outlook · TimesLIVE",
+      "u": "https://www.timeslive.co.za/motoring/2026-12-21-petrol-set-for-small-january-cut-diesel-drivers-to-score/"
+    },
+    {
       "t": "January 2027 fuel outlook · IOL Business",
       "u": "https://iol.co.za/business/2026-12-18-petrol-and-diesel-prices-could-fall-in-january-but-theres-a-catch-for-motorists/"
     },
@@ -330,10 +345,10 @@
       "u": "https://businesstech.co.za/news/finance/888880/big-shift-in-interest-rate-expectations-for-south-africa-6/"
     }
   ],
-  "updatedIso": "2026-12-22T05:45:00+02:00",
+  "updatedIso": "2026-12-23T11:50:00+02:00",
   "upcomingMeta": {
-    "asOf": "18 Dec CEF-based estimate",
+    "asOf": "18 Dec CEF data (reported 21 Dec)",
     "iso": "2027-01-06T00:00:00+02:00",
-    "note": "Mid-month estimate, not final. The temporary levy relief ends 5 Jan, adding back R1/L on petrol and R1.50/L on diesel; the cuts above are already net of that. The earlier 14 Dec estimate was larger (petrol about 52c and 61c, diesel about R1.21 and R1.52)."
+    "note": "Indicative inland estimates from TimesLIVE and IOL, not final. Reported as already adjusted for the temporary levy relief ending 5 Jan (petrol R1/L, diesel R1.50/L); TimesLIVE says that reversal offsets part of the cut. Coastal figures not reported."
   }
 }
