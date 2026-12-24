@@ -1,30 +1,21 @@
 {
-  "updated": "23 December 2026",
+  "updated": "24 December 2026",
   "ai": [
     {
-      "date": "22 Dec",
+      "date": "21 Dec",
       "tag": "Security",
-      "title": "OpenAI launches GPT-6.2 Cyber for select security customers",
-      "text": "OpenAI's GPT-6.2 Cyber model can find, exploit and fix software bugs, and is limited to selected customers in its Daybreak Red programme.",
-      "details": "The model is aimed at security work: finding vulnerabilities, writing exploits to test them (an exploit is an attack that takes advantage of a bug), and red-teaming patches, meaning trying to break fixes before they ship.\nOpenAI has added safeguards against attacks on modern and post-quantum cryptography, the encryption designed to resist future quantum computers, and on secure communication protocols.\nAccess is restricted to selected Daybreak Red customers. The article gives no public pricing.",
-      "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/12/anthropic-and-openai-launch-new-ai.html"
-    },
-    {
-      "date": "22 Dec",
-      "tag": "Models",
-      "title": "Moonshot AI releases Kimi K3.2 Flash, a low-cost model",
-      "text": "Moonshot's lightweight Kimi K3.2 Flash costs $0.30 per million input tokens and is tuned to run well on Chinese-made chips.",
-      "details": "Flash models are small, fast versions built for speed and low cost rather than maximum capability. Kimi K3.2 Flash costs $0.30 per million input tokens and $1.20 per million output tokens, roughly seven to eight times less than the K3.1 Pro flagship.\nIt is optimised for Chinese-made chips such as those from Huawei and Alibaba. Moonshot plans to release the model weights in the coming weeks, which would let others download and run it.\nThese figures come from one report and have not been checked against Moonshot's own announcement.",
-      "source": "Invezz",
-      "url": "https://invezz.com/news/2026/12/22/anthropic-openai-and-chinese-labs-launch-new-models-as-ai-race-intensifies"
+      "title": "OpenAI releases GPT-6.2 Cyber for vetted security customers",
+      "text": "OpenAI's GPT-6.2 Cyber model finds, exploits and patches software bugs, and is limited to selected customers, including through Amazon Bedrock.",
+      "details": "The model is built for defensive security work. It is strong at finding flaws, testing whether they can be exploited, and attacking its own patches to check they hold. It can also analyse compiled programs and firmware, sometimes without the source code.\nOpenAI reports a score of 82.7% on the ExploitBench Plus test. Access runs through its Daybreak Red programme, and OpenAI has added controls that block high-risk activity even for approved users.\nA separate pilot, Daybreak for Cryptography, is planned to protect widely used encryption.",
+      "source": "OpenAI",
+      "url": "https://openai.com/index/introducing-gpt-6-2-cyber/"
     },
     {
       "date": "21 Dec",
       "tag": "Models",
       "title": "Anthropic releases Claude Opus 5.6 and Sonnet 5.6",
       "text": "Anthropic launched Opus 5.6 and Sonnet 5.6 at the same prices as their predecessors, with new limits on biology and cryptography requests.",
-      "details": "Opus is Anthropic's larger, more capable model tier and Sonnet is the mid-sized one. Opus 5.6 costs $4 per million input tokens and $20 per million output tokens, and Sonnet 5.6 costs $2 and $10.\nAnthropic says Opus 5.6 is capable enough to pass its own chemical and biological risk threshold without safeguards. Blocked biology requests are redirected to older models, Opus 5 for Opus 5.6 and Sonnet 5.5 for Sonnet 5.6.\nQueries on cryptography, number theory and quantum algorithms are also redirected to Opus 5.5 or Sonnet 5.5, to limit the discovery of new encryption weaknesses.",
+      "details": "Opus is Anthropic's larger, more capable model tier and Sonnet is the mid-sized one. Opus 5.6 costs $4 per million input tokens and $20 per million output tokens; Sonnet 5.6 costs $2 and $10.\nBlocked biology requests are redirected to earlier models: Opus 5 for Opus 5.6 and Sonnet 5.5 for Sonnet 5.6. Some cryptography queries are redirected to Opus 5.5 or Sonnet 5.5.\nAnthropic delayed Opus 5.6's public release until its biology safeguards were ready.",
       "source": "Anthropic",
       "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
       "top": true,
@@ -34,40 +25,78 @@
       "date": "21 Dec",
       "tag": "Access",
       "title": "OpenAI opens its unreleased GPT-Ada model to select partners",
-      "text": "OpenAI's new Voyager programme gives a small set of outside firms early access to GPT-Ada, a model it had kept for internal use.",
-      "details": "Voyager is invitation-only. Early testers named on OpenAI's page include AMD, Epic Games, Shopify, Higgsfield and Diode Computers.\nGPT-Ada, named after Ada Lovelace, is the programme's debut model. It is not publicly available, and OpenAI has not published pricing.",
-      "source": "BetaNews",
-      "url": "https://betanews.com/article/gpt-ada-model-openai-voyager/"
-    },
-    {
-      "date": "18 Dec",
-      "tag": "Policy",
-      "title": "Anthropic delays its next frontier model to pace AI progress",
-      "text": "Anthropic says it is pushing back pre-training of its next frontier model by at least six weeks, and is testing a 14-day wait before new models are used for AI research.",
-      "details": "Pre-training is the first and most compute-heavy stage of building a model. Anthropic says the changes are meant to slow how quickly each new public model improves its own AI research, and to strengthen model-weight security and alignment.\nInvestors reacted strongly. Anthropic's shares rose about 15% after the delay was announced, and JPMorgan and Wells Fargo both started coverage with overweight ratings. The article notes that the timing alone does not prove the delay caused the rise.",
+      "text": "OpenAI's new Voyager programme gives a small set of outside organisations access to GPT-Ada, a frontier model it has not released publicly.",
+      "details": "Voyager invites teams with hard, costly problems to work with OpenAI on them. Early partners include AMD, Shopify and Epic Games.\nGPT-Ada, named after the mathematician Ada Lovelace, is reported to be among the most powerful language models yet built, and to score highest on a test of AI research ability. OpenAI has not shared pricing, and public release is not mentioned.",
       "source": "TechCrunch",
-      "url": "https://techcrunch.com/2026/12/18/anthropic-wants-to-pace-ai-development-wall-street-is-betting-on-acceleration/"
+      "url": "https://techcrunch.com/2026/12/21/openai-wants-partners-for-gpt-ada-a-powerful-unreleased-ai-model/"
     },
     {
       "date": "18 Dec",
       "tag": "Products",
       "title": "OpenAI launches GPT-Live-1.2 with live video in voice chat",
-      "text": "The new voice model can listen, talk and watch a camera or shared screen at the same time, and is now the default voice model for paying ChatGPT users.",
-      "details": "GPT-Live-1.2 is full-duplex, meaning it handles audio and video in both directions at once rather than waiting for you to finish. It can comment on what your camera is pointed at or help with a phone screen while you talk.\nPlus, Pro, Business and Enterprise users get live video and screen sharing on iOS and Android. Free and Go users get a lighter default, GPT-Live-1.2 Quip, and developers can use full-duplex video in the API.",
-      "source": "OpenAI",
-      "url": "https://openai.com/index/introducing-gpt-live-1-2/"
+      "text": "The voice model can listen, talk and watch a camera or shared screen at the same time, and is now the default voice model for paying ChatGPT users.",
+      "details": "GPT-Live-1.2 handles video full-duplex, meaning audio and video run in both directions at once rather than waiting for you to finish. Paying users can start live video or screen sharing from the plus menu during a voice chat.\nPlus, Pro, Business and Enterprise users get the full model. Free users get GPT-Live-1.2 Quip, which lacks native full-duplex video. ChatGPT also adds 15 new voices.",
+      "source": "Android Authority",
+      "url": "https://www.androidauthority.com/chatgpt-gpt-live-1-2-full-duplex-video-3748446/"
     },
     {
-      "date": "17 Dec",
-      "tag": "Copyright",
-      "title": "Newsweek sues OpenAI over training on its articles",
-      "text": "Newsweek filed a proposed class action on behalf of news publishers, claiming OpenAI copied their articles to train its models without permission or payment.",
-      "details": "The suit, filed in a Manhattan federal court, alleges copyright infringement. It says OpenAI ignored copyright notices, terms of service, paywalls and robots.txt files, which are the signals sites use to say they should not be scraped.\nMore than 160 copyright suits have been filed against AI companies in the US, so this is one of many. No ruling has been made, and the article does not say what damages or orders are sought.",
-      "source": "Al Jazeera",
-      "url": "https://www.aljazeera.com/economy/2026/12/17/newsweek-sues-openai-alleging-copyright-violations-in-training-its-models"
+      "date": "16 Dec",
+      "tag": "Security",
+      "title": "Google DeepMind releases Gemini Titanium cybersecurity model",
+      "text": "Gemini Titanium finds software flaws, tests whether they can be exploited and writes patches. Customers reach it through Wiz, the security firm owned by Alphabet.",
+      "details": "Titanium is a frontier model built for finding and fixing security bugs. Its list price is $6 per million input tokens and $30 per million output tokens.\nGoogle reports 63.5% on the ExploitBench Plus test. OpenAI said on 21 December that GPT-6.2 Cyber scores higher on the same test, but no independent benchmark of Titanium exists yet.",
+      "source": "The Inference",
+      "url": "https://theinference.org/article/openai-grades-google-s-cyber-model-gemini-titanium-below-its-own-gpt-6-2-cyber"
     }
   ],
   "crypto": [
+    {
+      "tags": [
+        "BTC"
+      ],
+      "date": "23 Dec",
+      "title": "Bitcoin slips back to about $47,000 as inflation data lifts rate-hike bets",
+      "text": "Bitcoin dipped about 1% to near $46,800 when US inflation figures came out, and was trading near $47,000 on 23 December.",
+      "details": "November core PCE, the Federal Reserve's preferred inflation gauge, rose 0.2% month on month and 3.4% year on year, up from 3.3%.\nOdds of a rate hike at the Fed's late-January meeting reached 85%, up from 63% a month earlier. Higher rates tend to weigh on risky assets such as bitcoin.\nCoinDesk attributes the move to macro conditions rather than quantum fears.",
+      "source": "CoinDesk",
+      "url": "https://www.coindesk.com/tech/2026/12/23/live-updates-bitcoin-trading-near-usd47-000-ahead-of-key-inflation-data",
+      "top": true,
+      "why": "Bitcoin is the largest crypto asset, so a slide toward $45,000 moves prices across the market and hits many people's holdings."
+    },
+    {
+      "tags": [
+        "ETH"
+      ],
+      "date": "23 Dec",
+      "title": "Ether recovers above $1,500 as ETF outflows continue",
+      "text": "Ether was near $1,515 on 23 December, up about 3.5% over 24 hours, even though US spot ether ETFs lost $32.5 million on 22 December.",
+      "details": "All of the 22 December outflow came from BlackRock's ETHA fund. It followed $118.8 million of inflows over the three previous trading days.\nCryptoTimes links early-December sell-offs to quantum worries. On 22 December Anthropic published 222 research notes written by its Claude model on GitHub. Two discuss Bitcoin and Zcash, and the article says neither is an Ethereum upgrade.",
+      "source": "CryptoTimes",
+      "url": "https://www.cryptotimes.io/2026/12/23/ethereum-price-reclaims-1500-after-claude-quantum-notes-pce-data-next/"
+    },
+    {
+      "tags": [
+        "PAXG",
+        "XAUT"
+      ],
+      "date": "23 Dec",
+      "title": "Gold holds near $3,600 as core inflation runs at 3.4%",
+      "text": "Spot gold was about $3,600 an ounce on 23 December, slightly lower on the day, as firmer US inflation data kept pressure on the metal.",
+      "details": "Core PCE, the Fed's preferred inflation gauge, rose 3.4% year on year. That keeps another US rate hike in play, which limits gold's appeal because gold pays no interest.\nTokenised gold such as PAXG and XAUT tracks the spot price, so holders see the same move.",
+      "source": "USAGold",
+      "url": "https://www.usagold.com/daily-precious-metals-market-report-december-23-2026/"
+    },
+    {
+      "tags": [
+        "XRP"
+      ],
+      "date": "22 Dec",
+      "title": "Most XRP call options are underwater before Christmas expiry",
+      "text": "About 63 million XRP of options expire on 25 December, and nearly all the calls are losing money while XRP trades near $0.75.",
+      "details": "The article puts the notional value at about $47.3 million. Of the roughly 45.5 million XRP in calls, only about 181,000 are in profit, while about 89% of the puts are profitable.\nMax pain, the price at which the most options would expire worthless, is $1.25. The only attribution is to Bitcoin News, so treat the options figures as indicative.",
+      "source": "Rolling Out",
+      "url": "https://rollingout.com/2026/12/22/xrp-options-bets-underwater-christmas/"
+    },
     {
       "tags": [
         "BTC"
@@ -77,9 +106,7 @@
       "text": "Bitcoin fell about 3% to near $45,000 on 21 December, while Strategy said it had added 1,500 BTC the week before.",
       "details": "CryptoDaily says bitcoin is down about 5% over seven days and about 23% over 30 days. It trades below both its 50-day average (near $57,000) and 200-day average (near $69,000), and is on track for a second straight yearly loss.\nStrategy did not disclose what it paid for the 1,500 coins, so the purchase cannot be priced from the article.",
       "source": "CryptoDaily",
-      "url": "https://www.cryptodaily.co.uk/2026/12/strategy-buys-1-500-more-btc-as-bitcoin-heads-for-a-second-straight-yearly-loss",
-      "top": true,
-      "why": "Bitcoin is the largest crypto asset, so a slide towards $45,000 moves prices across the market and hits many people's holdings."
+      "url": "https://www.cryptodaily.co.uk/2026/12/strategy-buys-1-500-more-btc-as-bitcoin-heads-for-a-second-straight-yearly-loss"
     },
     {
       "tags": [
@@ -114,17 +141,6 @@
       "details": "Khaleej Times attributes the move to rising US Treasury yields. The 10-year yield rose to near 5% as investors bet the Federal Reserve will raise rates next year to fight energy-driven inflation.\nHigher yields make gold, which pays no interest, less attractive. Investors were also waiting for US PCE inflation data due on Wednesday. Tokenised gold such as PAXG and XAUT tracks the spot price, so holders see the same move.",
       "source": "Khaleej Times",
       "url": "https://www.khaleejtimes.com/business/gold-slips-to-near-three-week-low-as-rate-hike-bets-lift-yields"
-    },
-    {
-      "tags": [
-        "ETH"
-      ],
-      "date": "21 Dec",
-      "title": "Ether slips below $1,500 as ETF outflow streak ends",
-      "text": "Ether fell about 3% to near $1,506 on 21 December, briefly dipping under $1,500, even as US spot ether ETFs ended a record 11-week outflow run.",
-      "details": "The ETFs took in $47.8 million net for the week, which ended the longest outflow streak on record for these funds.\nThe source gives no single cause for the drop. It erased most of a 3% weekly gain and followed a week of returning demand for regulated ether products.",
-      "source": "CoinCentral",
-      "url": "https://coincentral.com/ethereum-eth-price-slips-to-1500-after-record-11-week-etf-outflow-streak-ends/"
     },
     {
       "tags": [
@@ -343,12 +359,20 @@
     {
       "t": "Rate-hike views split · BusinessTech",
       "u": "https://businesstech.co.za/news/finance/888880/big-shift-in-interest-rate-expectations-for-south-africa-6/"
+    },
+    {
+      "t": "January 2027 fuel outlook · NOWInSA",
+      "u": "https://nowinsa.co.za/2026/january-2027-fuel-price-weaker-rand-dents-petrol-decrease/"
+    },
+    {
+      "t": "January 2027 fuel outlook · IOL",
+      "u": "https://iol.co.za/news/south-africa/2026-12-21-small-january-petrol-price-cut-predicted-as-diesel-drivers-get-good-news/"
     }
   ],
-  "updatedIso": "2026-12-23T11:50:00+02:00",
+  "updatedIso": "2026-12-24T05:45:00+02:00",
   "upcomingMeta": {
-    "asOf": "18 Dec CEF data (reported 21 Dec)",
+    "asOf": "18 Dec CEF data (reported 21-22 Dec)",
     "iso": "2027-01-06T00:00:00+02:00",
-    "note": "Indicative inland estimates from TimesLIVE and IOL, not final. Reported as already adjusted for the temporary levy relief ending 5 Jan (petrol R1/L, diesel R1.50/L); TimesLIVE says that reversal offsets part of the cut. Coastal figures not reported."
+    "note": "Indicative inland estimates from TimesLIVE, IOL and NOWInSA, not final. Already adjusted for the temporary levy relief ending 5 Jan (petrol R1/L, diesel R1.50/L). Official prices are set by the Department of Mineral and Petroleum Resources, expected around 6 Jan."
   }
 }
