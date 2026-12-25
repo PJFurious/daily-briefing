@@ -1,52 +1,71 @@
 {
-  "updated": "24 December 2026",
+  "updated": "25 December 2026",
+  "updatedIso": "2026-12-25T05:40:00+02:00",
   "ai": [
     {
       "date": "21 Dec",
+      "tag": "Models",
+      "title": "Anthropic releases Claude Opus 5.6 and Sonnet 5.6 at unchanged prices",
+      "text": "Anthropic launched Opus 5.6 and Sonnet 5.6 at the same prices as their predecessors, with new limits on some biology, cryptography and AI-research requests.",
+      "details": "Opus is Anthropic's largest model tier and Sonnet is the mid-sized one. Opus 5.6 costs $4 per million input tokens and $20 per million output tokens; Sonnet 5.6 costs $2 and $10.\nSome advanced biology requests, such as virology and toxicology, are redirected to earlier models: Opus 5 for Opus 5.6 and Sonnet 5.5 for Sonnet 5.6. Much research on cryptography, number theory and quantum algorithms is also sent to Opus 5.5 or Sonnet 5.5.\nOpus 5.6 alone also reroutes work on training AI models to Opus 5.5. Anthropic says everyday medicine and health questions, general coding and fine-tuning should not be blocked.",
+      "source": "Anthropic",
+      "url": "https://www.anthropic.com/news/claude-opus-5-6",
+      "top": true,
+      "why": "A new top-tier model arrives at unchanged prices, but with built-in limits on sensitive science, encryption and AI-research topics."
+    },
+    {
+      "date": "21 Dec",
       "tag": "Security",
-      "title": "OpenAI releases GPT-6.2 Cyber for vetted security customers",
-      "text": "OpenAI's GPT-6.2 Cyber model finds, exploits and patches software bugs, and is limited to selected customers, including through Amazon Bedrock.",
-      "details": "The model is built for defensive security work. It is strong at finding flaws, testing whether they can be exploited, and attacking its own patches to check they hold. It can also analyse compiled programs and firmware, sometimes without the source code.\nOpenAI reports a score of 82.7% on the ExploitBench Plus test. Access runs through its Daybreak Red programme, and OpenAI has added controls that block high-risk activity even for approved users.\nA separate pilot, Daybreak for Cryptography, is planned to protect widely used encryption.",
+      "title": "OpenAI releases GPT-6.2 Cyber to approved security customers",
+      "text": "OpenAI's GPT-6.2 Cyber model finds software flaws, tests whether they can be exploited and writes patches, and is limited to vetted customers.",
+      "details": "The model is especially strong at analysing compiled programs and patching them directly, even without source code. Select Daybreak Red customers can use it, including through Amazon Bedrock.\nOn ExploitBench Plus, a test of whether a model can run code through a software bug, it scores 82.7%. That compares with 63.5% for Google's Gemini Titanium and 36.5% for Mythos 5.2.\nOpenAI has added tighter account security, misuse monitoring and controls that block high-risk activity, even for approved users.",
       "source": "OpenAI",
       "url": "https://openai.com/index/introducing-gpt-6-2-cyber/"
     },
     {
       "date": "21 Dec",
-      "tag": "Models",
-      "title": "Anthropic releases Claude Opus 5.6 and Sonnet 5.6",
-      "text": "Anthropic launched Opus 5.6 and Sonnet 5.6 at the same prices as their predecessors, with new limits on biology and cryptography requests.",
-      "details": "Opus is Anthropic's larger, more capable model tier and Sonnet is the mid-sized one. Opus 5.6 costs $4 per million input tokens and $20 per million output tokens; Sonnet 5.6 costs $2 and $10.\nBlocked biology requests are redirected to earlier models: Opus 5 for Opus 5.6 and Sonnet 5.5 for Sonnet 5.6. Some cryptography queries are redirected to Opus 5.5 or Sonnet 5.5.\nAnthropic delayed Opus 5.6's public release until its biology safeguards were ready.",
-      "source": "Anthropic",
-      "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
-      "top": true,
-      "why": "A new top-tier model is out at unchanged prices, but with built-in limits on sensitive science and encryption topics."
+      "tag": "Access",
+      "title": "OpenAI opens its unreleased GPT-Ada model to chosen partners",
+      "text": "OpenAI's Voyager programme gives selected organisations access to GPT-Ada, a frontier model the general public cannot use.",
+      "details": "Early partners include AMD, Shopify, Epic Games, Higgsfield AI and Diode Computers. Some use the model directly through Codex or the API, while others work with OpenAI researchers on experiments.\nOpenAI reports early results, including processor designs that passed simulated tests with an estimated throughput about five times a reference design, and progress in robotics. These are internal or simulated results, not shipped products.\nOpenAI has not disclosed Voyager pricing and says it will decide access application by application while it assesses risks.",
+      "source": "TechStartups",
+      "url": "https://techstartups.com/2026/12/21/openai-launches-voyager-with-gpt-ada-giving-select-companies-access-to-its-most-advanced-internal-ai-capabilities/"
     },
     {
-      "date": "21 Dec",
-      "tag": "Access",
-      "title": "OpenAI opens its unreleased GPT-Ada model to select partners",
-      "text": "OpenAI's new Voyager programme gives a small set of outside organisations access to GPT-Ada, a frontier model it has not released publicly.",
-      "details": "Voyager invites teams with hard, costly problems to work with OpenAI on them. Early partners include AMD, Shopify and Epic Games.\nGPT-Ada, named after the mathematician Ada Lovelace, is reported to be among the most powerful language models yet built, and to score highest on a test of AI research ability. OpenAI has not shared pricing, and public release is not mentioned.",
-      "source": "TechCrunch",
-      "url": "https://techcrunch.com/2026/12/21/openai-wants-partners-for-gpt-ada-a-powerful-unreleased-ai-model/"
+      "date": "20 Dec",
+      "tag": "Policy",
+      "title": "US Senate passes AI chip export bills aimed at China",
+      "text": "The Senate approved a package that would tighten sales of advanced AI chips to China and require checks on where exported chips are located.",
+      "details": "The bill, S. 6088, the Export Controls Modernization Act of 2026, bundles several measures. The AI OVERWATCH Act would bar licences for the most advanced chips, such as Nvidia's Blackwell-class processors, for buyers in China and other covered countries. The Chip Security Act would direct the Commerce Department to set standards for verifying where certain exported chips are.\nThe package also aligns US controls with allies such as the Netherlands and Japan, and calls for an assessment of efforts to copy US AI models through distillation.\nThe House has scheduled votes on three of the bills under a fast-track rule that needs a two-thirds majority. Both chambers must then agree on one text before it goes to the president.",
+      "source": "VOA News",
+      "url": "https://www.voanews.com/a/us-senate-passes-bill-to-tighten-ai-chip-exports-to-china-20261221/8238446.html"
+    },
+    {
+      "date": "19 Dec",
+      "tag": "Research",
+      "title": "OpenAI claims a proof of part of the Birch and Swinnerton-Dyer conjecture",
+      "text": "OpenAI posted an 896-page paper claiming to prove the rank part of a Millennium Prize maths problem. Independent mathematicians have not yet verified it.",
+      "details": "The Birch and Swinnerton-Dyer conjecture links the number of rational solutions of certain equations to a related analytic function. OpenAI's claim covers only the rank equality for elliptic curves over the rational numbers; the separate formula for the leading coefficient is not addressed.\nThe paper went onto OpenAI's public maths repository on GitHub without a press release, alongside about 23,600 Lean formal-proof files. An outside check passed 48 automated tests, but that confirms internal consistency rather than the whole argument.\nThe Clay Mathematics Institute requires refereed publication and a waiting period before a prize is awarded, and no full human peer review has been reported.",
+      "source": "Crypto Briefing",
+      "url": "https://cryptobriefing.com/openai-proof-birch-swinnerton-dyer/"
     },
     {
       "date": "18 Dec",
-      "tag": "Products",
-      "title": "OpenAI launches GPT-Live-1.2 with live video in voice chat",
-      "text": "The voice model can listen, talk and watch a camera or shared screen at the same time, and is now the default voice model for paying ChatGPT users.",
-      "details": "GPT-Live-1.2 handles video full-duplex, meaning audio and video run in both directions at once rather than waiting for you to finish. Paying users can start live video or screen sharing from the plus menu during a voice chat.\nPlus, Pro, Business and Enterprise users get the full model. Free users get GPT-Live-1.2 Quip, which lacks native full-duplex video. ChatGPT also adds 15 new voices.",
-      "source": "Android Authority",
-      "url": "https://www.androidauthority.com/chatgpt-gpt-live-1-2-full-duplex-video-3748446/"
+      "tag": "Models",
+      "title": "Google launches Gemini Helium for high-volume coding and agent work",
+      "text": "Gemini Helium is a lower-cost Google model for routine but demanding jobs, mainly AI-assisted software development, priced at $1.50 per million input tokens.",
+      "details": "Helium is built to run many subtasks in parallel, such as bug hunting, code review and testing, while a larger model coordinates and handles harder reasoning. Google says it cuts the cost of some coding tasks by 20% to 30% and runs individual coding operations up to twice as fast as its earlier Hydrogen model.\nIt costs $1.50 per million input tokens and $7.50 per million output tokens, the same as Hydrogen. Google reports fewer unrequested changes and fewer fabricated claims than Hydrogen, but its secure-code score is still only 7.5%, so human review remains necessary.",
+      "source": "TechStartups",
+      "url": "https://techstartups.com/2026/12/18/google-launches-gemini-helium-ai-model-that-cuts-coding-costs-by-up-to-30-challenging-openai-and-anthropic"
     },
     {
-      "date": "16 Dec",
-      "tag": "Security",
-      "title": "Google DeepMind releases Gemini Titanium cybersecurity model",
-      "text": "Gemini Titanium finds software flaws, tests whether they can be exploited and writes patches. Customers reach it through Wiz, the security firm owned by Alphabet.",
-      "details": "Titanium is a frontier model built for finding and fixing security bugs. Its list price is $6 per million input tokens and $30 per million output tokens.\nGoogle reports 63.5% on the ExploitBench Plus test. OpenAI said on 21 December that GPT-6.2 Cyber scores higher on the same test, but no independent benchmark of Titanium exists yet.",
-      "source": "The Inference",
-      "url": "https://theinference.org/article/openai-grades-google-s-cyber-model-gemini-titanium-below-its-own-gpt-6-2-cyber"
+      "date": "18 Dec",
+      "tag": "Open source",
+      "title": "Meta releases Muse Glimmer 1.5 model weights under Apache 2.0",
+      "text": "Meta has published the weights of Muse Glimmer 1.5, a 30-billion-parameter model built to run on consumer hardware, which now accepts images and video as well as text.",
+      "details": "Open weights mean anyone can download the trained model and run it on their own machine. The Apache 2.0 licence permits commercial use under fairly light conditions. Meta describes the model as built for local agent tasks and coding.\nIt has a context window of about one million tokens, which is how much text it can consider at once. Downloadable files range from about 17 GB in a compressed form to about 60 GB at full precision.\nThe release page gives no benchmark results.",
+      "source": "Crypto Briefing",
+      "url": "https://cryptobriefing.com/meta-releases-muse-glimmer-1-5-weights/"
     }
   ],
   "crypto": [
@@ -54,81 +73,69 @@
       "tags": [
         "BTC"
       ],
-      "date": "23 Dec",
-      "title": "Bitcoin slips back to about $47,000 as inflation data lifts rate-hike bets",
-      "text": "Bitcoin dipped about 1% to near $46,800 when US inflation figures came out, and was trading near $47,000 on 23 December.",
-      "details": "November core PCE, the Federal Reserve's preferred inflation gauge, rose 0.2% month on month and 3.4% year on year, up from 3.3%.\nOdds of a rate hike at the Fed's late-January meeting reached 85%, up from 63% a month earlier. Higher rates tend to weigh on risky assets such as bitcoin.\nCoinDesk attributes the move to macro conditions rather than quantum fears.",
-      "source": "CoinDesk",
-      "url": "https://www.coindesk.com/tech/2026/12/23/live-updates-bitcoin-trading-near-usd47-000-ahead-of-key-inflation-data",
+      "date": "24 Dec",
+      "title": "Bitcoin recovers to about $47,600, but January rate-hike bets reach 85%",
+      "text": "Bitcoin traded near $47,600 on 24 December after hotter-than-expected US inflation data pushed the odds of a January Federal Reserve rate hike to 85%.",
+      "details": "November core PCE, the Fed's preferred inflation gauge, rose 3.4% from a year earlier, up from 3.3% in October. Headline PCE was 3.8% over the year, slightly above the 3.7% consensus.\nThe odds of a quarter-point hike at the Fed's late-January meeting were about 63% a month earlier. A revision showing 4.3% annualised growth in the third quarter also supports the view that policy will stay tight.\nHigher interest rates tend to weigh on risky assets such as bitcoin, because they make cash and bonds more attractive.",
+      "source": "Coinreporter",
+      "url": "https://www.coinreporter.io/2026/12/bitcoin-trades-near-47600-us-inflation-rate-hike-bets/",
       "top": true,
-      "why": "Bitcoin is the largest crypto asset, so a slide toward $45,000 moves prices across the market and hits many people's holdings."
+      "why": "Bitcoin and other crypto prices are now tracking whether the US Federal Reserve raises rates, which pulls money away from risky assets."
     },
     {
       "tags": [
-        "ETH"
+        "BTC"
       ],
-      "date": "23 Dec",
-      "title": "Ether recovers above $1,500 as ETF outflows continue",
-      "text": "Ether was near $1,515 on 23 December, up about 3.5% over 24 hours, even though US spot ether ETFs lost $32.5 million on 22 December.",
-      "details": "All of the 22 December outflow came from BlackRock's ETHA fund. It followed $118.8 million of inflows over the three previous trading days.\nCryptoTimes links early-December sell-offs to quantum worries. On 22 December Anthropic published 222 research notes written by its Claude model on GitHub. Two discuss Bitcoin and Zcash, and the article says neither is an Ethereum upgrade.",
-      "source": "CryptoTimes",
-      "url": "https://www.cryptotimes.io/2026/12/23/ethereum-price-reclaims-1500-after-claude-quantum-notes-pce-data-next/"
+      "date": "22 Dec",
+      "title": "Bitcoin slips below $45,000 as US spot ETFs lose $217 million",
+      "text": "Bitcoin fell to about $44,700 on 22 December, after US spot bitcoin ETFs lost $216.6 million on Monday 21 December.",
+      "details": "Outflows over five trading days totalled $825.8 million. BlackRock's IBIT lost $102 million and Fidelity's FBTC lost $100.8 million on the Monday.\nThe article links the drop to a thin pre-Christmas market, about $165 million of leveraged positions being liquidated, and rate expectations, with markets then pricing an 83% chance of a January hike.\nIt also cites Middle East tension, after Iran's Revolutionary Guard threatened to break a US naval blockade of its ports, which pushed Brent crude to about $90 a barrel.",
+      "source": "Coinreporter",
+      "url": "https://www.coinreporter.io/2026/12/bitcoin-slides-below-45000-spot-etf-outflows-216-million/"
     },
     {
       "tags": [
-        "PAXG",
-        "XAUT"
+        "BTC"
       ],
-      "date": "23 Dec",
-      "title": "Gold holds near $3,600 as core inflation runs at 3.4%",
-      "text": "Spot gold was about $3,600 an ounce on 23 December, slightly lower on the day, as firmer US inflation data kept pressure on the metal.",
-      "details": "Core PCE, the Fed's preferred inflation gauge, rose 3.4% year on year. That keeps another US rate hike in play, which limits gold's appeal because gold pays no interest.\nTokenised gold such as PAXG and XAUT tracks the spot price, so holders see the same move.",
-      "source": "USAGold",
-      "url": "https://www.usagold.com/daily-precious-metals-market-report-december-23-2026/"
+      "date": "22 Dec",
+      "title": "Anthropic posts 222 Claude-written notes, including one on Bitcoin quantum risk",
+      "text": "Anthropic published a public GitHub repository of more than 220 research notes written by its Claude model, including one reviewing a Bitcoin post-quantum upgrade proposal.",
+      "details": "The repository, anthropics/crypto-notes, mostly covers theoretical cryptography. Anthropic says it is not a product launch or an official company position, and the README says pull requests are not accepted.\nThe Bitcoin note reviews a 7 December proposal that would let an output be spent either with today's elliptic-curve signatures or with a post-quantum backup, with the older path later switched off. The note finds gaps, including a risk that one party could freeze the other's funds in payment channels, and high block-space costs.\nThe Zcash note finds that its privacy relies on elliptic-curve maths that has no exact post-quantum replacement yet.",
+      "source": "Crypto Briefing",
+      "url": "https://cryptobriefing.com/anthropic-bitcoin-quantum-upgrade-risk/"
     },
     {
       "tags": [
         "XRP"
       ],
       "date": "22 Dec",
-      "title": "Most XRP call options are underwater before Christmas expiry",
-      "text": "About 63 million XRP of options expire on 25 December, and nearly all the calls are losing money while XRP trades near $0.75.",
-      "details": "The article puts the notional value at about $47.3 million. Of the roughly 45.5 million XRP in calls, only about 181,000 are in profit, while about 89% of the puts are profitable.\nMax pain, the price at which the most options would expire worthless, is $1.25. The only attribution is to Bitcoin News, so treat the options figures as indicative.",
-      "source": "Rolling Out",
-      "url": "https://rollingout.com/2026/12/22/xrp-options-bets-underwater-christmas/"
+      "title": "Most XRP call options look set to expire worthless on Christmas Day",
+      "text": "About 63 million XRP of options expire on 25 December on Deribit, and nearly all the calls are out of the money with XRP near $0.75.",
+      "details": "About 45.5 million XRP of calls are mostly struck above $1, a level XRP has not reached in December. About 89% of the puts are in the money.\nMax pain, the price at which the most options would expire worthless, is $1.25, about 68% above the price at the time. The notional value is put at about $47 million.\nThe figures come from a single outlet citing Deribit data, so treat them as a snapshot rather than a settled number.",
+      "source": "Coinalert News",
+      "url": "https://coinalertnews.com/news/2026/12/22/xrp-options-expiry-max-pain"
     },
     {
       "tags": [
-        "BTC"
+        "ETH"
       ],
       "date": "21 Dec",
-      "title": "Bitcoin slips to near $45,000 as Strategy buys more",
-      "text": "Bitcoin fell about 3% to near $45,000 on 21 December, while Strategy said it had added 1,500 BTC the week before.",
-      "details": "CryptoDaily says bitcoin is down about 5% over seven days and about 23% over 30 days. It trades below both its 50-day average (near $57,000) and 200-day average (near $69,000), and is on track for a second straight yearly loss.\nStrategy did not disclose what it paid for the 1,500 coins, so the purchase cannot be priced from the article.",
-      "source": "CryptoDaily",
-      "url": "https://www.cryptodaily.co.uk/2026/12/strategy-buys-1-500-more-btc-as-bitcoin-heads-for-a-second-straight-yearly-loss"
-    },
-    {
-      "tags": [
-        "XRP"
-      ],
-      "date": "21 Dec",
-      "title": "XRP ETFs record their weakest month on outflows",
-      "text": "US spot XRP ETFs have seen about $36 million of net outflows in December so far, the largest monthly outflow for these funds to date.",
-      "details": "The figures, from SoSoValue data cited by BSC News and BeInCrypto, run to 18 December. They beat the previous worst month, March 2026, at about $31.2 million.\nThe numbers are weekly and can change quickly, and the sources do not name a single cause. Fund flows show demand for the ETFs, not all trading in XRP.",
-      "source": "IG",
-      "url": "https://www.ig.com/uk/news/xrp-etf-record-december-outflows-261221"
+      "title": "Ether holds near $1,540 as ETF inflows end an 11-week outflow streak",
+      "text": "Ether closed 20 December near $1,540, and US spot ether ETFs took in about $48 million from 14 to 18 December, ending 11 straight weeks of outflows.",
+      "details": "The gains are part of a rotation away from bitcoin, with altcoins broadly rising. Bitcoin's weakness is linked to year-end tax-driven selling and institutional rebalancing.\nThe article says ETF inflows alone do not explain ether's rise, because its ratio to bitcoin had already climbed before the US market opened on Thursday.\nHigher Fed rates and tighter policy elsewhere reduce the appeal of assets that pay no yield, which remains a headwind.",
+      "source": "QUE.com",
+      "url": "https://que.com/ether-leaves-bitcoin-behind-as-etf-flows-split-ahead-of-a-high-stakes-christmas-week/"
     },
     {
       "tags": [
         "NEAR"
       ],
       "date": "21 Dec",
-      "title": "NEAR nodes slow over weekend as emergency patches ship",
-      "text": "NEAR block production slowed on 19 and 20 December after validators reported heavy traffic, and NEAR One released two emergency node patches.",
-      "details": "Version 2.15.2 came out on 19 December and version 2.15.3 on 20 December. The article's account of an attack rests mainly on one validator operator's social media post.\nNEAR's official channels have not confirmed an attack, and no formal post-incident report had been published when the article was written.",
-      "source": "CryptoTimes",
-      "url": "https://cryptotimes.io/2026/12/21/near-network-slows-amid-reported-dos-attack-emergency-patches-released"
+      "title": "NEAR ships two emergency node patches after a reported network attack",
+      "text": "NEAR released versions 2.15.2 and 2.15.3 after a reported denial-of-service attack slowed block production over the weekend of 19 and 20 December.",
+      "details": "According to one validator operator, an attack on validators' peer-to-peer ports began on the evening of 18 December and continued into 19 December. Version 2.15.2 (19 December) fixes flaws that could stop a node receiving messages; 2.15.3 (20 December) fixes flaws that could stop it sending them. Both are security upgrades with no protocol change.\nThe attack account rests largely on that one developer, so its scale and cause are unconfirmed. No formal incident report had been published.",
+      "source": "CoinGabbar",
+      "url": "https://www.coingabbar.com/en/near-dos-attack"
     },
     {
       "tags": [
@@ -136,100 +143,68 @@
         "XAUT"
       ],
       "date": "21 Dec",
-      "title": "Gold slips to about $3,626 an ounce",
-      "text": "Spot gold fell about 0.9% on 21 December to roughly $3,626 an ounce, near its lowest level since 2 December.",
-      "details": "Khaleej Times attributes the move to rising US Treasury yields. The 10-year yield rose to near 5% as investors bet the Federal Reserve will raise rates next year to fight energy-driven inflation.\nHigher yields make gold, which pays no interest, less attractive. Investors were also waiting for US PCE inflation data due on Wednesday. Tokenised gold such as PAXG and XAUT tracks the spot price, so holders see the same move.",
+      "title": "Gold falls to about $3,626 as rate-hike bets lift US yields",
+      "text": "Spot gold fell about 0.9% to near $3,626 an ounce on 21 December, its lowest since 2 December, as the 10-year US Treasury yield rose to near 5%.",
+      "details": "Investors are betting the Federal Reserve will raise rates next year to counter energy-driven inflation. Higher yields raise the cost of holding gold, which pays no interest.\nTraders were also waiting for US PCE inflation data due on 23 December. Tokenised gold such as PAXG and XAUT is backed by physical gold and tracks the spot price, so holders see the same moves.",
       "source": "Khaleej Times",
       "url": "https://www.khaleejtimes.com/business/gold-slips-to-near-three-week-low-as-rate-hike-bets-lift-yields"
     },
     {
       "tags": [
-        "ETH"
+        "PAXG",
+        "XAUT"
       ],
-      "date": "19 Dec",
-      "title": "Ether jumps about 9% as short bets are liquidated",
-      "text": "Ether rose about 9% on 19 December to near $1,568, after roughly $160 million of ether futures were liquidated, about 85% of them short bets.",
-      "details": "The forced buying pushed the price up. US spot ether ETFs took in a net $49.2 million, mostly into BlackRock's fund, a smaller factor than the short squeeze. Ether is still below its 50-day average of roughly $1,720.\nThe author, Karim Daniels, sees the rally as a relief bounce within a longer downtrend, and warns that new leveraged positions could unwind quickly.",
-      "source": "CryptoDaily",
-      "url": "https://cryptodaily.co.uk/2026/12/why-eth-jumped-9-today-shorts-made-up-85-of-160m-in-liquidations"
+      "date": "18 Dec",
+      "title": "Gold slips 1% to $3,657 as the dollar's winning streak continues",
+      "text": "Spot gold fell about 1% to $3,657 an ounce on 18 December and was on track for a second straight weekly loss.",
+      "details": "The US dollar was heading for an eighth straight weekly gain, which makes gold dearer for buyers using other currencies. Rising 10-year Treasury yields also made interest-paying bonds more attractive.\nTraders priced an 85% chance of another Fed rate hike in January 2027. Physical demand in parts of Asia was subdued, with jewellery buying in China held back by price swings.",
+      "source": "The Nation",
+      "url": "https://www.nationthailand.com/business/40074806"
+    },
+    {
+      "tags": [
+        "POL",
+        "SOL"
+      ],
+      "date": "18 Dec",
+      "title": "Polygon's Rubicon chain goes live on Agglayer, linking Polygon to Solana",
+      "text": "Rome Protocol's Rubicon chain is live on Polygon's Agglayer, with five assets, including SOL and ETH, already moving in both directions.",
+      "details": "Transfers are checked with zero-knowledge proofs that aim to ensure a connected chain cannot withdraw more than was deposited into it. Polygon says the design does not rely on a committee of transfer signers, though smart-contract risks remain on each chain.\nThe assets that have moved so far are SOL, ETH, USDT, OKB and WBTC, according to Polygon.",
+      "source": "CoinGabbar",
+      "url": "https://www.coingabbar.com/en/polygon-agglayer-solana-integration"
     },
     {
       "tags": [
         "XRP"
       ],
       "date": "18 Dec",
-      "title": "XRP Ledger cleanup fix reaches 31 of 35 validators",
-      "text": "A security fix for the XRP Ledger has 31 of 35 validator votes, above the 80% line, and is set to activate on 31 December if support holds.",
-      "details": "The fix, fixCleanup3_5_0 in xrpld 3.5.0, needs at least 28 of 35 trusted validators to hold that support for two straight weeks. If support drops below 28 votes, the two-week clock resets.\nSupport was 26 of 35 on 17 December, so it rose quickly in a day. The count is tracked by XRPScan and can change at any time.",
-      "source": "BSC News",
-      "url": "https://bsc.news/news/xrp-ledger-amendment-fixcleanup-majority"
-    },
-    {
-      "tags": [
-        "ALL"
-      ],
-      "date": "18 Dec",
-      "title": "Crypto thefts pass a record $10 billion in 2026",
-      "text": "Chainalysis counts more than $10 billion stolen from January to early December, far above the usual annual total of about $3 to $4 billion.",
-      "details": "Suspected North Korean hackers are linked to nearly $8 billion across 41 attacks, roughly 80% of the total. Chainalysis says AI tools appear to be raising the baseline rate of attacks.\nFor ordinary holders, the lesson is about security: use the protections your exchange and wallet offer, and be wary of unexpected job offers or software tests.",
-      "source": "The Record",
-      "url": "https://therecord.media/crypto-thefts-hit-record-ten-billion"
-    },
-    {
-      "tags": [
-        "BTC"
-      ],
-      "date": "17 Dec",
-      "title": "Bitcoin developers drop forced migration from quantum plan",
-      "text": "A revised post-quantum proposal called Waystone removes a planned 'Tripwire' that would have forced wallet changes if an older signature curve were broken.",
-      "details": "The Tripwire would have eventually disabled certain signature paths on a curve called secp521r1 if that curve were compromised. After community pushback, the developers dropped it from the draft.\nIt is still a draft, and Bitcoin changes need broad agreement before anything takes effect.",
-      "source": "The Block",
-      "url": "https://www.theblock.co/news/ecosystems/2026-12-17-bitcoin-developers-revise-post-quantum-upgrade-proposal-456053"
+      "title": "XRP Ledger cleanup fix reaches 31 of 35 validator votes",
+      "text": "A security amendment for the XRP Ledger has 31 of 35 validator votes, above the 80% threshold, and is set to activate on 31 December if support holds.",
+      "details": "The amendment, fixCleanup3_5_0 in XRP Ledger version 3.5.0, needs more than 80% validator support (29 of 35) for 14 days in a row. If support drops to 80% or below, the clock restarts.\nSupport was 30 of 35 the day before, so it rose by one vote in a day. The count can change at any time.",
+      "source": "Coin Edition",
+      "url": "https://coinedition.com/xrp-ledgers-fixcleanup3_5_0-amendment-secures-31-validator-votes/"
     },
     {
       "tags": [
         "SOL"
       ],
       "date": "17 Dec",
-      "title": "Solana brings post-quantum security forward to February 2027",
-      "text": "Solana's core developers moved their post-quantum target up to February 2027, covering both assets and consensus.",
-      "details": "Native post-quantum signatures are planned for mainnet, starting with ML-DSA-44, and holders would move from their current keys to them. Consensus is also to be protected, so a finalised block could not be reverted even if elliptic-curve cryptography were broken.\nThese are roadmap targets, not shipped features.",
-      "source": "Solana",
+      "title": "Solana pulls its post-quantum security target forward to February 2027",
+      "text": "Solana's core developers now target February 2027 for native post-quantum signatures and for protecting consensus, so finalised blocks stay irreversible even if elliptic-curve cryptography is broken.",
+      "details": "Post-quantum signatures would start with ML-DSA-44, and holders would need to move from their current keys to the new ones. Consensus protection adds a post-quantum layer to the Alpenglow consensus. A further redesign, Quantumglow, is targeted for the end of 2027.\nSome items are already shipped, including a Winternitz Vault and Alpenglow on mainnet. The February 2027 targets are roadmap plans, not shipped features.",
+      "source": "Solana Foundation",
       "url": "https://solana.com/news/solana-accelerates-post-quantum-roadmap-to-february-including-consensus"
     },
     {
       "tags": [
-        "POL"
-      ],
-      "date": "17 Dec",
-      "title": "Polygon's Agglayer connects to Solana for the first time",
-      "text": "Polygon Labs said Rome Protocol's Rubicon chain is live on the Agglayer mainnet, the first route linking Polygon's Agglayer with Solana.",
-      "details": "Five tokens, including SOL, ETH, USDT, OKB and WBTC, have already moved in both directions. Transfers are checked with Agglayer's zero-knowledge pessimistic proof, a cryptographic check that no connected chain can withdraw more than was deposited into it.\nPolygon says no third-party validator or guardian network is in the transfer path.",
-      "source": "CryptoNews",
-      "url": "https://cryptonews.net/news/blockchain/33916381/"
-    },
-    {
-      "tags": [
-        "ETH",
         "ALL"
       ],
       "date": "16 Dec",
-      "title": "SEC staff says some DeFi lending is not a security",
-      "text": "An SEC staff statement said that supplying non-security crypto to certain permissionless DeFi lending pools is not a securities offer or sale, so suppliers need not register.",
-      "details": "The view holds only where no one can materially change the pool's economics, for example when the smart contract cannot be modified. Changing interest rates or collateral rules would take a pool outside it.\nThe statement is staff guidance, not a binding SEC rule, and courts are not bound by it. Even so, it eases a major regulatory worry for the sector.",
-      "source": "Decrypt",
-      "url": "https://decrypt.co/385310/sec-just-blessed-defi-lending-without-writing-rule"
-    },
-    {
-      "tags": [
-        "NEAR"
-      ],
-      "date": "14 Dec",
-      "title": "NEAR validators vote on keyless contract calls",
-      "text": "Validator voting on protocol version 89 started on 14 December. It adds external contract calls, so a wallet can be a contract that checks a passkey.",
-      "details": "External contract calls need no signer, access key or nonce. The contract decides whether to accept the call and pays for it from its own balance.\nIn practice, your wallet could be a smart contract that checks a passkey, like your phone's fingerprint or face unlock, instead of a private key you have to keep safe.",
-      "source": "The Industry Spread",
-      "url": "https://theindustryspread.com/near-protocol-starts-vote-on-keyless-contract-calls/"
+      "title": "SEC staff says some DeFi lending pools do not involve securities offerings",
+      "text": "An SEC staff statement says supplying crypto to certain permissionless DeFi lending pools is not a securities offering. The statement is non-binding.",
+      "details": "The view applies where the pool's smart contracts run without a provider supplying essential ongoing work, so suppliers' returns do not depend on others' efforts. Related roles such as administrators and borrowers are also covered, according to commentary cited in coverage.\nThe statement is staff guidance: the Commission has not approved it, it has no legal force, and courts are not bound by it. Other industry groups argue the approach is too narrow.",
+      "source": "The Block",
+      "url": "https://theblock.co/news/regulation/2026-12-16-sec-clarifies-certain-lending-pools-fall-outside-securities-registration-requirements-455866"
     }
   ],
   "fuel": {
@@ -314,6 +289,11 @@
       "chg": "≈ −R1.53"
     }
   ],
+  "upcomingMeta": {
+    "asOf": "18 Dec CEF data (reported 21-22 Dec)",
+    "iso": "2027-01-06T00:00:00+02:00",
+    "note": "Indicative inland estimates from TimesLIVE and EWN, not final. The temporary levy relief ends 5 Jan (adds R1/L to petrol and R1.50/L to diesel from 6 Jan), which offsets part of these cuts; reports do not say whether the figures already include it. Official prices are expected around 6 Jan."
+  },
   "rates": {
     "repo": "7.25%",
     "prime": "10.75%",
@@ -328,51 +308,37 @@
     },
     "ifRepo": "7.50%",
     "ifPrime": "11.00%",
-    "forecastNote": "Analyst views are split (Nedbank and others have pointed to a possible hike). Forecast, not a SARB decision",
+    "forecastNote": "Views are split: Investec expects no change in 2027, while RMB and some traders expect a January hike. Forecast, not a SARB decision",
     "otherDates": "18 Mar, 27 May, 22 Jul, 29 Sep, 25 Nov 2027"
   },
   "sources": [
     {
-      "t": "Official December fuel prices · Top Auto",
-      "u": "https://topauto.co.za/news/169677/official-petrol-price-for-december-announced/"
+      "t": "Official December fuel prices · TimesLIVE",
+      "u": "https://www.timeslive.co.za/motoring/2026-12-01-its-official-this-is-how-much-less-youll-pay-for-petrol-and-diesel-in-december/"
     },
     {
-      "t": "SARB November statement & 2027 dates · SARB",
-      "u": "https://www.resbank.co.za/en/home/publications/publication-detail-pages/statements/monetary-policy-statements/2026/november"
+      "t": "Official December fuel prices · Top Auto",
+      "u": "https://topauto.co.za/news/169677/official-petrol-price-for-december-announced/"
     },
     {
       "t": "Repo rate held at 7.25% · EWN",
       "u": "https://www.ewn.co.za/2026/11/19/reserve-bank-keeps-rates-on-hold-but-warns-its-a-pause-for-now"
     },
     {
+      "t": "SARB November statement & 2027 dates · SARB",
+      "u": "https://www.resbank.co.za/en/home/publications/publication-detail-pages/statements/monetary-policy-statements/2026/november"
+    },
+    {
       "t": "January 2027 fuel outlook · TimesLIVE",
       "u": "https://www.timeslive.co.za/motoring/2026-12-21-petrol-set-for-small-january-cut-diesel-drivers-to-score/"
     },
     {
-      "t": "January 2027 fuel outlook · IOL Business",
-      "u": "https://iol.co.za/business/2026-12-18-petrol-and-diesel-prices-could-fall-in-january-but-theres-a-catch-for-motorists/"
+      "t": "January 2027 fuel outlook · EWN",
+      "u": "https://www.ewn.co.za/2026/12/22/fuel-prices-janu-worry-just-got-a-bit-longer-for-motorists-heres-why"
     },
     {
-      "t": "January 2027 fuel outlook · Business News SA",
-      "u": "https://businessnewssouthafrica.co.za/energy-infrastructure/january-2027-fuel-price-outlook-diesel-cut-petrol-shrinking-levy-relief-ends/"
-    },
-    {
-      "t": "Rate-hike views split · BusinessTech",
-      "u": "https://businesstech.co.za/news/finance/888880/big-shift-in-interest-rate-expectations-for-south-africa-6/"
-    },
-    {
-      "t": "January 2027 fuel outlook · NOWInSA",
-      "u": "https://nowinsa.co.za/2026/january-2027-fuel-price-weaker-rand-dents-petrol-decrease/"
-    },
-    {
-      "t": "January 2027 fuel outlook · IOL",
-      "u": "https://iol.co.za/news/south-africa/2026-12-21-small-january-petrol-price-cut-predicted-as-diesel-drivers-get-good-news/"
+      "t": "Rate outlook · Rio Times",
+      "u": "https://www.riotimesonline.com/investec-sees-no-south-african-rate-change-2027/"
     }
-  ],
-  "updatedIso": "2026-12-24T05:45:00+02:00",
-  "upcomingMeta": {
-    "asOf": "18 Dec CEF data (reported 21-22 Dec)",
-    "iso": "2027-01-06T00:00:00+02:00",
-    "note": "Indicative inland estimates from TimesLIVE, IOL and NOWInSA, not final. Already adjusted for the temporary levy relief ending 5 Jan (petrol R1/L, diesel R1.50/L). Official prices are set by the Department of Mineral and Petroleum Resources, expected around 6 Jan."
-  }
+  ]
 }
