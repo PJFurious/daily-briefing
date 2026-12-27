@@ -1,7 +1,18 @@
 {
-  "updated": "26 December 2026",
-  "updatedIso": "2026-12-26T05:40:00+02:00",
+  "updated": "27 December 2026",
+  "updatedIso": "2026-12-27T05:47:31+02:00",
   "ai": [
+    {
+      "date": "22 Dec",
+      "tag": "Policy",
+      "title": "US House passes AI chip export bill 331–0 as Nvidia shares fall 4.6%",
+      "text": "The House passed the Export Controls Modernization Act 331 to 0, tightening limits on advanced AI chips that could reach China. Nvidia shares closed down 4.6% that day.",
+      "details": "The bill aims to stop foreign nations, including China, from getting certain advanced AI chips, including Nvidia's. The Senate passed the bill on 20 December.\nNvidia closed at $134.93 on 22 December on about 199 million shares traded.\nThe reports checked do not say whether the House version matches the Senate text, so the bill may still need to be reconciled before it reaches the president.",
+      "source": "The Motley Fool",
+      "url": "https://www.fool.com/coverage/stock-market-today/2026/12/22/stock-market-today-dec-22-nvidia-slides-after-congress-passes-tighter-chip-export-rules/",
+      "top": true,
+      "why": "Tighter export rules could slow China's access to top AI chips and affect demand for Nvidia's products."
+    },
     {
       "date": "21 Dec",
       "tag": "Models",
@@ -9,9 +20,7 @@
       "text": "Anthropic launched Opus 5.6 and Sonnet 5.6 at the same prices as their predecessors, with new limits on some biology, cryptography and AI-research requests.",
       "details": "Opus is Anthropic's largest model tier and Sonnet is the mid-sized one. Opus 5.6 costs $4 per million input tokens and $20 per million output tokens; Sonnet 5.6 costs $2 and $10.\nSome advanced biology requests, such as virology and toxicology, are redirected to earlier models: Opus 5 for Opus 5.6 and Sonnet 5.5 for Sonnet 5.6. Much research on cryptography, number theory and quantum algorithms is also sent to Opus 5.5 or Sonnet 5.5.\nOpus 5.6 alone also reroutes work on training AI models to Opus 5.5. Anthropic says everyday medicine and health questions, general coding and fine-tuning should not be blocked.",
       "source": "Anthropic",
-      "url": "https://www.anthropic.com/news/claude-opus-5-6",
-      "top": true,
-      "why": "A new top-tier model arrives at unchanged prices, but with built-in limits on sensitive science, encryption and AI-research topics."
+      "url": "https://www.anthropic.com/news/claude-opus-5-6"
     },
     {
       "date": "21 Dec",
@@ -32,13 +41,13 @@
       "url": "https://techstartups.com/2026/12/21/openai-launches-voyager-with-gpt-ada-giving-select-companies-access-to-its-most-advanced-internal-ai-capabilities/"
     },
     {
-      "date": "20 Dec",
-      "tag": "Policy",
-      "title": "US Senate passes AI chip export bills aimed at China",
-      "text": "The Senate approved a package that would tighten sales of advanced AI chips to China and require checks on where exported chips are located.",
-      "details": "The bill, S. 6088, the Export Controls Modernization Act of 2026, bundles several measures. The AI OVERWATCH Act would bar licences for the most advanced chips, such as Nvidia's Blackwell-class processors, for buyers in China and other covered countries. The Chip Security Act would direct the Commerce Department to set standards for verifying where certain exported chips are.\nThe package also aligns US controls with allies such as the Netherlands and Japan, and calls for an assessment of efforts to copy US AI models through distillation.\nThe House has scheduled votes on three of the bills under a fast-track rule that needs a two-thirds majority. Both chambers must then agree on one text before it goes to the president.",
-      "source": "VOA News",
-      "url": "https://www.voanews.com/a/us-senate-passes-bill-to-tighten-ai-chip-exports-to-china-20261221/8238446.html"
+      "date": "21 Dec",
+      "tag": "Security",
+      "title": "Google DeepMind adds real-time safety checks to AI agents before they act",
+      "text": "DeepMind's new oversight agent reviews what an AI agent is about to do and can block it, making hidden-instruction attacks on agents less likely to work.",
+      "details": "The checker combines fixed security rules, checks on links, software packages and local files, and AI reasoning for unclear cases. Each action is allowed, denied or sent to a person for approval. Prompt injection means hiding instructions in content an agent reads, so the agent follows them instead of the user.\nIn seven days of internal use across more than 30 million tool calls, Google says 1.43% were flagged for review, with a median delay under one millisecond.\nThe rollout covers Auto mode in Google Antigravity and code execution in the Gemini app. Google says no system can guarantee protection against every attack, and the checker does not replace sandboxing or human approval.",
+      "source": "Techgenyz",
+      "url": "https://techgenyz.com/artificial-intelligence/google-deepmind-security/"
     },
     {
       "date": "19 Dec",
@@ -51,21 +60,12 @@
     },
     {
       "date": "18 Dec",
-      "tag": "Models",
-      "title": "Google launches Gemini Helium for high-volume coding and agent work",
-      "text": "Gemini Helium is a lower-cost Google model for routine but demanding jobs, mainly AI-assisted software development, priced at $1.50 per million input tokens.",
-      "details": "Helium is built to run many subtasks in parallel, such as bug hunting, code review and testing, while a larger model coordinates and handles harder reasoning. Google says it cuts the cost of some coding tasks by 20% to 30% and runs individual coding operations up to twice as fast as its earlier Hydrogen model.\nIt costs $1.50 per million input tokens and $7.50 per million output tokens, the same as Hydrogen. Google reports fewer unrequested changes and fewer fabricated claims than Hydrogen, but its secure-code score is still only 7.5%, so human review remains necessary.",
-      "source": "TechStartups",
-      "url": "https://techstartups.com/2026/12/18/google-launches-gemini-helium-ai-model-that-cuts-coding-costs-by-up-to-30-challenging-openai-and-anthropic"
-    },
-    {
-      "date": "18 Dec",
-      "tag": "Open source",
-      "title": "Meta releases Muse Glimmer 1.5 model weights under Apache 2.0",
-      "text": "Meta has published the weights of Muse Glimmer 1.5, a 30-billion-parameter model built to run on consumer hardware, which now accepts images and video as well as text.",
-      "details": "Open weights mean anyone can download the trained model and run it on their own machine. The Apache 2.0 licence permits commercial use under fairly light conditions. Meta describes the model as built for local agent tasks and coding.\nIt has a context window of about one million tokens, which is how much text it can consider at once. Downloadable files range from about 17 GB in a compressed form to about 60 GB at full precision.\nThe release page gives no benchmark results.",
-      "source": "Crypto Briefing",
-      "url": "https://cryptobriefing.com/meta-releases-muse-glimmer-1-5-weights/"
+      "tag": "Safety",
+      "title": "Anthropic blocks Claude from helping with AI pretraining research",
+      "text": "Anthropic will stop Claude helping with pretraining research, the first stage of building large language models, starting with its next Opus model.",
+      "details": "The restriction covers pretraining data, tokenisers, model architectures, optimisers and scaling. Anthropic also says training changes to released models since Claude Fable 5.2 are aimed at stopping them from advancing much beyond Claude Opus 5.5 in that area.\nAI work that is not LLM research, such as fraud detection or recommendation systems, is not targeted. Blocked requests fall back to an earlier Claude model automatically in Anthropic's apps.\nAnthropic says efficiency gains could spread dangerous capabilities, outpace human oversight or help China catch up, and that once shared, such gains cannot be taken back.",
+      "source": "Anthropic",
+      "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research"
     }
   ],
   "crypto": [
@@ -73,25 +73,59 @@
       "tags": [
         "BTC"
       ],
-      "date": "24 Dec",
-      "title": "Bitcoin recovers to about $47,600, but January rate-hike bets reach 85%",
-      "text": "Bitcoin traded near $47,600 on 24 December after hotter-than-expected US inflation data pushed the odds of a January Federal Reserve rate hike to 85%.",
-      "details": "November core PCE, the Fed's preferred inflation gauge, rose 3.4% from a year earlier, up from 3.3% in October. Headline PCE was 3.8% over the year, slightly above the 3.7% consensus.\nThe odds of a quarter-point hike at the Fed's late-January meeting were about 63% a month earlier. A revision showing 4.3% annualised growth in the third quarter also supports the view that policy will stay tight.\nHigher interest rates tend to weigh on risky assets such as bitcoin, because they make cash and bonds more attractive.",
-      "source": "Coinreporter",
-      "url": "https://www.coinreporter.io/2026/12/bitcoin-trades-near-47600-us-inflation-rate-hike-bets/",
+      "date": "26 Dec",
+      "title": "Bitcoin holds near $50,000 as ETFs return to inflows over Christmas",
+      "text": "Bitcoin briefly rose above $50,000 in a holiday rebound and was near $49,400 on 26 December, after US spot bitcoin ETFs drew about $282 million on Christmas Eve.",
+      "details": "Bitcoin ETFs had seen weeks of selling before the Christmas Eve inflows, and weekly inflows were only about $7.6 million. The article says the funds reportedly recorded their first annual net outflows this year.\nHigher US interest rates make cash and bonds more attractive, and a strong dollar can weigh on riskier assets. The article also warns that investors who bought at higher prices may sell into rallies.",
+      "source": "The Motley Fool",
+      "url": "https://www.fool.com/coverage/stock-market-today/2026/12/26/crypto-market-today-dec-26-crypto-markets-show-signs-of-life-as-bitcoin-holds-near-usd50-000-heading-into-2027/",
       "top": true,
-      "why": "Bitcoin and other crypto prices are now tracking whether the US Federal Reserve raises rates, which pulls money away from risky assets."
+      "why": "Bitcoin's price is closely tied to US interest-rate expectations and ETF money, so these flows show whether investors are returning to crypto."
     },
     {
       "tags": [
-        "BTC"
+        "ETH"
       ],
-      "date": "22 Dec",
-      "title": "Bitcoin slips below $45,000 as US spot ETFs lose $217 million",
-      "text": "Bitcoin fell to about $44,700 on 22 December, after US spot bitcoin ETFs lost $216.6 million on Monday 21 December.",
-      "details": "Outflows over five trading days totalled $825.8 million. BlackRock's IBIT lost $102 million and Fidelity's FBTC lost $100.8 million on the Monday.\nThe article links the drop to a thin pre-Christmas market, about $165 million of leveraged positions being liquidated, and rate expectations, with markets then pricing an 83% chance of a January hike.\nIt also cites Middle East tension, after Iran's Revolutionary Guard threatened to break a US naval blockade of its ports, which pushed Brent crude to about $90 a barrel.",
-      "source": "Coinreporter",
-      "url": "https://www.coinreporter.io/2026/12/bitcoin-slides-below-45000-spot-etf-outflows-216-million/"
+      "date": "24 Dec",
+      "title": "Ether ETFs take in $36.4 million, ending a two-day outflow run",
+      "text": "US spot ether ETFs took in about $36.4 million on 24 December, ending a two-session outflow streak, with Grayscale's Ethereum Staking Mini ETF the only fund with a flow that day.",
+      "details": "BlackRock's ETHA and Fidelity's FETH reported no flows that day. ETHA had lost $32.5 million on 22 December and $13.7 million on 23 December.\nEther closed near $1,561 on 24 December and traded around $1,573 early on 25 December, about 0.8% higher.",
+      "source": "LiveBitcoinNews",
+      "url": "https://www.livebitcoinnews.com/us-spot-ether-etf-inflows-36-4m-grayscale-mini-eth/"
+    },
+    {
+      "tags": [
+        "SOL"
+      ],
+      "date": "24 Dec",
+      "title": "Solana gains 3.4% on Christmas Eve as bitcoin nears $50,000",
+      "text": "SOL rose 3.4% on 24 December as bitcoin climbed toward $50,000, though fewer wallets traded the token than usual.",
+      "details": "Solana Compass reports that about $257 million of SOL changed hands that day, in line with a typical day, but about 7% fewer wallets traded it.\nThe rise came during the same holiday rebound that lifted bitcoin.",
+      "source": "Solana Compass",
+      "url": "https://solanacompass.com/news/solana-token-market-24-december-2026-sol-gains-34-as-bitcoin-nears-50000-and-openai-token-triples-its-traders"
+    },
+    {
+      "tags": [
+        "PAXG",
+        "XAUT"
+      ],
+      "date": "24 Dec",
+      "title": "Gold holds near $3,640 as US rate-hike bets weigh on the metal",
+      "text": "Spot gold traded near $3,638 an ounce on 24 December and was down about 0.5% for the week so far, as expectations of higher US interest rates weighed on it.",
+      "details": "Persistent US inflation strengthened expectations of further Federal Reserve rate increases in 2027. Gold pays no interest, so higher rates make it less attractive to hold.\nIn the same Reuters report, US February gold futures rose 1% to $3,653.60. Tokenised gold such as PAXG and XAUT is backed by physical gold and tracks the spot price.",
+      "source": "The Star (Reuters)",
+      "url": "https://www.thestar.com.my/business/business-news/2026/12/24/gold-heads-for-weekly-dip-as-fed-rate-hike-bets-weigh"
+    },
+    {
+      "tags": [
+        "POL"
+      ],
+      "date": "23 Dec",
+      "title": "Polygon burns about 85.9 million POL from network fees",
+      "text": "Polygon sent about 85.9 million POL to Ethereum's dead address on 23 December, removing those tokens from supply.",
+      "details": "The article describes this as a fee burn, meaning the tokens come from network fees rather than new issuance. On Polygon PoS, the base-fee part of each transaction goes to a collector address, while priority fees go to validators and stakers.\nThe burn happened at about 06:38 UTC on 23 December, according to the report.",
+      "source": "CryptoNews",
+      "url": "https://cryptonews.net/news/altcoins/33941110/"
     },
     {
       "tags": [
@@ -114,17 +148,6 @@
       "details": "About 45.5 million XRP of calls are mostly struck above $1, a level XRP has not reached in December. About 89% of the puts are in the money.\nMax pain, the price at which the most options would expire worthless, is $1.25, about 68% above the price at the time. The notional value is put at about $47 million.\nThe figures come from a single outlet citing Deribit data, so treat them as a snapshot rather than a settled number.",
       "source": "Coinalert News",
       "url": "https://coinalertnews.com/news/2026/12/22/xrp-options-expiry-max-pain"
-    },
-    {
-      "tags": [
-        "ETH"
-      ],
-      "date": "21 Dec",
-      "title": "Ether holds near $1,540 as ETF inflows end an 11-week outflow streak",
-      "text": "Ether closed 20 December near $1,540, and US spot ether ETFs took in about $48 million from 14 to 18 December, ending 11 straight weeks of outflows.",
-      "details": "The gains are part of a rotation away from bitcoin, with altcoins broadly rising. Bitcoin's weakness is linked to year-end tax-driven selling and institutional rebalancing.\nThe article says ETF inflows alone do not explain ether's rise, because its ratio to bitcoin had already climbed before the US market opened on Thursday.\nHigher Fed rates and tighter policy elsewhere reduce the appeal of assets that pay no yield, which remains a headwind.",
-      "source": "QUE.com",
-      "url": "https://que.com/ether-leaves-bitcoin-behind-as-etf-flows-split-ahead-of-a-high-stakes-christmas-week/"
     },
     {
       "tags": [
@@ -151,15 +174,14 @@
     },
     {
       "tags": [
-        "PAXG",
-        "XAUT"
+        "XRP"
       ],
       "date": "18 Dec",
-      "title": "Gold slips 1% to $3,657 as the dollar's winning streak continues",
-      "text": "Spot gold fell about 1% to $3,657 an ounce on 18 December and was on track for a second straight weekly loss.",
-      "details": "The US dollar was heading for an eighth straight weekly gain, which makes gold dearer for buyers using other currencies. Rising 10-year Treasury yields also made interest-paying bonds more attractive.\nTraders priced an 85% chance of another Fed rate hike in January 2027. Physical demand in parts of Asia was subdued, with jewellery buying in China held back by price swings.",
-      "source": "The Nation",
-      "url": "https://www.nationthailand.com/business/40074806"
+      "title": "XRP Ledger cleanup fix reaches 31 of 35 validator votes",
+      "text": "A security amendment for the XRP Ledger has 31 of 35 validator votes, above the 80% threshold, and is set to activate on 31 December if support holds.",
+      "details": "The amendment, fixCleanup3_5_0 in XRP Ledger version 3.5.0, needs more than 80% validator support (29 of 35) for 14 days in a row. If support drops to 80% or below, the clock restarts.\nSupport was 30 of 35 the day before, so it rose by one vote in a day. The count can change at any time.",
+      "source": "Coin Edition",
+      "url": "https://coinedition.com/xrp-ledgers-fixcleanup3_5_0-amendment-secures-31-validator-votes/"
     },
     {
       "tags": [
@@ -175,17 +197,6 @@
     },
     {
       "tags": [
-        "XRP"
-      ],
-      "date": "18 Dec",
-      "title": "XRP Ledger cleanup fix reaches 31 of 35 validator votes",
-      "text": "A security amendment for the XRP Ledger has 31 of 35 validator votes, above the 80% threshold, and is set to activate on 31 December if support holds.",
-      "details": "The amendment, fixCleanup3_5_0 in XRP Ledger version 3.5.0, needs more than 80% validator support (29 of 35) for 14 days in a row. If support drops to 80% or below, the clock restarts.\nSupport was 30 of 35 the day before, so it rose by one vote in a day. The count can change at any time.",
-      "source": "Coin Edition",
-      "url": "https://coinedition.com/xrp-ledgers-fixcleanup3_5_0-amendment-secures-31-validator-votes/"
-    },
-    {
-      "tags": [
         "SOL"
       ],
       "date": "17 Dec",
@@ -194,17 +205,6 @@
       "details": "Post-quantum signatures would start with ML-DSA-44, and holders would need to move from their current keys to the new ones. Consensus protection adds a post-quantum layer to the Alpenglow consensus. A further redesign, Quantumglow, is targeted for the end of 2027.\nSome items are already shipped, including a Winternitz Vault and Alpenglow on mainnet. The February 2027 targets are roadmap plans, not shipped features.",
       "source": "Solana Foundation",
       "url": "https://solana.com/news/solana-accelerates-post-quantum-roadmap-to-february-including-consensus"
-    },
-    {
-      "tags": [
-        "ALL"
-      ],
-      "date": "16 Dec",
-      "title": "SEC staff says some DeFi lending pools do not involve securities offerings",
-      "text": "An SEC staff statement says supplying crypto to certain permissionless DeFi lending pools is not a securities offering. The statement is non-binding.",
-      "details": "The view applies where the pool's smart contracts run without a provider supplying essential ongoing work, so suppliers' returns do not depend on others' efforts. Related roles such as administrators and borrowers are also covered, according to commentary cited in coverage.\nThe statement is staff guidance: the Commission has not approved it, it has no legal force, and courts are not bound by it. Other industry groups argue the approach is too narrow.",
-      "source": "The Block",
-      "url": "https://theblock.co/news/regulation/2026-12-16-sec-clarifies-certain-lending-pools-fall-outside-securities-registration-requirements-455866"
     }
   ],
   "fuel": {
