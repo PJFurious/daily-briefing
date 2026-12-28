@@ -1,6 +1,6 @@
 {
-  "updated": "27 December 2026",
-  "updatedIso": "2026-12-27T05:47:31+02:00",
+  "updated": "28 December 2026",
+  "updatedIso": "2026-12-28T05:40:00+02:00",
   "ai": [
     {
       "date": "22 Dec",
@@ -12,6 +12,15 @@
       "url": "https://www.fool.com/coverage/stock-market-today/2026/12/22/stock-market-today-dec-22-nvidia-slides-after-congress-passes-tighter-chip-export-rules/",
       "top": true,
       "why": "Tighter export rules could slow China's access to top AI chips and affect demand for Nvidia's products."
+    },
+    {
+      "date": "22 Dec",
+      "tag": "Policy",
+      "title": "White House AI task force says existing laws will be enforced against AI harms",
+      "text": "A 19-page memo from the White House AI task force says federal agencies will enforce current laws against AI-related harms, rather than waiting for new rules.",
+      "details": "The memo lists powers agencies already have. These include Justice Department fraud and identity-theft laws aimed at cyber intrusions, Treasury anti-money-laundering and sanctions powers, and FTC action against false claims about AI performance or safety.\nIt covers four risk areas: harm to children and families, fraud and financial crime, cyberattacks on critical infrastructure, and threats to national security and US AI leadership.\nThe memo says some new powers may still be needed later. The article checked is a news summary, so the full text and exact statute citations were not reviewed.",
+      "source": "Associated Press (via Fox Carolina)",
+      "url": "https://www.foxcarolina.com/2026/12/22/facing-ai-fears-trump-task-force-says-new-memo-it-will-enforce-laws-protect-americans/?outputType=amp"
     },
     {
       "date": "21 Dec",
@@ -57,15 +66,6 @@
       "details": "The Birch and Swinnerton-Dyer conjecture links the number of rational solutions of certain equations to a related analytic function. OpenAI's claim covers only the rank equality for elliptic curves over the rational numbers; the separate formula for the leading coefficient is not addressed.\nThe paper went onto OpenAI's public maths repository on GitHub without a press release, alongside about 23,600 Lean formal-proof files. An outside check passed 48 automated tests, but that confirms internal consistency rather than the whole argument.\nThe Clay Mathematics Institute requires refereed publication and a waiting period before a prize is awarded, and no full human peer review has been reported.",
       "source": "Crypto Briefing",
       "url": "https://cryptobriefing.com/openai-proof-birch-swinnerton-dyer/"
-    },
-    {
-      "date": "18 Dec",
-      "tag": "Safety",
-      "title": "Anthropic blocks Claude from helping with AI pretraining research",
-      "text": "Anthropic will stop Claude helping with pretraining research, the first stage of building large language models, starting with its next Opus model.",
-      "details": "The restriction covers pretraining data, tokenisers, model architectures, optimisers and scaling. Anthropic also says training changes to released models since Claude Fable 5.2 are aimed at stopping them from advancing much beyond Claude Opus 5.5 in that area.\nAI work that is not LLM research, such as fraud detection or recommendation systems, is not targeted. Blocked requests fall back to an earlier Claude model automatically in Anthropic's apps.\nAnthropic says efficiency gains could spread dangerous capabilities, outpace human oversight or help China catch up, and that once shared, such gains cannot be taken back.",
-      "source": "Anthropic",
-      "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research"
     }
   ],
   "crypto": [
@@ -271,28 +271,28 @@
     {
       "what": "Petrol 95",
       "sub": "From 6 Jan 2027",
-      "chg": "≈ −28c"
+      "chg": "≈ +2c"
     },
     {
       "what": "Petrol 93",
       "sub": "From 6 Jan 2027",
-      "chg": "≈ −17c"
+      "chg": "≈ +11c"
     },
     {
       "what": "Diesel 500ppm (wholesale)",
       "sub": "From 6 Jan 2027",
-      "chg": "≈ −R1.23"
+      "chg": "≈ −R1.17"
     },
     {
       "what": "Diesel 50ppm (wholesale)",
       "sub": "From 6 Jan 2027",
-      "chg": "≈ −R1.53"
+      "chg": "≈ −R1.46"
     }
   ],
   "upcomingMeta": {
-    "asOf": "18 Dec CEF data (reported 21-22 Dec)",
+    "asOf": "CEF end-of-week data (reported 25 Dec)",
     "iso": "2027-01-06T00:00:00+02:00",
-    "note": "Indicative inland estimates from TimesLIVE and EWN, not final. The temporary levy relief ends 5 Jan (adds R1/L to petrol and R1.50/L to diesel from 6 Jan), which offsets part of these cuts; reports do not say whether the figures already include it. Official prices are expected around 6 Jan."
+    "note": "Indicative inland estimates from BusinessTech, not final. They include the reversal of the temporary levy relief (+R1.00/L petrol, +R1.50/L diesel from 6 Jan) and exclude the slate levy and other adjustments. Earlier 18 Dec projections from EWN and CAR showed larger petrol cuts. Official prices expected 6 Jan."
   },
   "rates": {
     "repo": "7.25%",
@@ -331,6 +331,10 @@
     {
       "t": "January 2027 fuel outlook · TimesLIVE",
       "u": "https://www.timeslive.co.za/motoring/2026-12-21-petrol-set-for-small-january-cut-diesel-drivers-to-score/"
+    },
+    {
+      "t": "January 2027 fuel outlook (25 Dec) · BusinessTech",
+      "u": "https://businesstech.co.za/news/energy/889368/bad-news-for-petrol-prices-in-south-africa-in-january/"
     },
     {
       "t": "January 2027 fuel outlook · EWN",
