@@ -1,7 +1,16 @@
 {
-  "updated": "28 December 2026",
-  "updatedIso": "2026-12-28T05:40:00+02:00",
+  "updated": "29 December 2026",
+  "updatedIso": "2026-12-29T05:45:00+02:00",
   "ai": [
+    {
+      "date": "24 Dec",
+      "tag": "Audio",
+      "title": "OpenAI adds sound generation to ChatGPT and Codex for paid users",
+      "text": "OpenAI's new text-to-audio model turns written descriptions into sound effects, ambience and instrumental music in stereo. It is open to all paid ChatGPT plans and to Codex.",
+      "details": "Users describe the sound they want and can set when each sound plays. Follow-up prompts refine the result, for example to reduce background noise at a particular moment.\nThe model cannot make songs with lyrics or singing, copy a specific artist's style, or clone a voice. It also cannot take audio as input, so existing recordings cannot be edited.\nIn ChatGPT it needs the 'Work with higher reasoning' setting and is not available in Instant mode. It is not yet offered through the API.",
+      "source": "Neowin",
+      "url": "https://neowin.net/news/openai-brings-sound-generation-to-chatgpt-and-codex-for-all-paid-users"
+    },
     {
       "date": "22 Dec",
       "tag": "Policy",
@@ -42,15 +51,6 @@
     },
     {
       "date": "21 Dec",
-      "tag": "Access",
-      "title": "OpenAI opens its unreleased GPT-Ada model to chosen partners",
-      "text": "OpenAI's Voyager programme gives selected organisations access to GPT-Ada, a frontier model the general public cannot use.",
-      "details": "Early partners include AMD, Shopify, Epic Games, Higgsfield AI and Diode Computers. Some use the model directly through Codex or the API, while others work with OpenAI researchers on experiments.\nOpenAI reports early results, including processor designs that passed simulated tests with an estimated throughput about five times a reference design, and progress in robotics. These are internal or simulated results, not shipped products.\nOpenAI has not disclosed Voyager pricing and says it will decide access application by application while it assesses risks.",
-      "source": "TechStartups",
-      "url": "https://techstartups.com/2026/12/21/openai-launches-voyager-with-gpt-ada-giving-select-companies-access-to-its-most-advanced-internal-ai-capabilities/"
-    },
-    {
-      "date": "21 Dec",
       "tag": "Security",
       "title": "Google DeepMind adds real-time safety checks to AI agents before they act",
       "text": "DeepMind's new oversight agent reviews what an AI agent is about to do and can block it, making hidden-instruction attacks on agents less likely to work.",
@@ -71,6 +71,19 @@
   "crypto": [
     {
       "tags": [
+        "ALL"
+      ],
+      "date": "26 Dec",
+      "title": "Coinbase confirms Christmas Day exploit as trackers estimate $86 million moved",
+      "text": "Coinbase says attackers used a deposit-processing bug on 25 December to take a small amount of corporate cash. Blockchain trackers put the total withdrawn at about $86 million, a figure Coinbase has not confirmed.",
+      "details": "Coinbase says the bug is patched, there was no access to its systems or accounts, and customer funds were not affected. It says it is working to recover funds and pursuing those responsible.\nLookonchain reported that 40 wallets, possibly controlled by one actor, withdrew more than $86 million, mostly in USDC. Most of it was later swapped into ether and DAI.\nA researcher reported that about $604,000 of USDC moved to Bybit deposit addresses, and Bybit reportedly froze those funds.",
+      "source": "BleepingComputer",
+      "url": "https://bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals",
+      "top": true,
+      "why": "A loss at one of the largest US crypto exchanges, even though Coinbase says customer funds were not touched."
+    },
+    {
+      "tags": [
         "BTC"
       ],
       "date": "26 Dec",
@@ -78,9 +91,18 @@
       "text": "Bitcoin briefly rose above $50,000 in a holiday rebound and was near $49,400 on 26 December, after US spot bitcoin ETFs drew about $282 million on Christmas Eve.",
       "details": "Bitcoin ETFs had seen weeks of selling before the Christmas Eve inflows, and weekly inflows were only about $7.6 million. The article says the funds reportedly recorded their first annual net outflows this year.\nHigher US interest rates make cash and bonds more attractive, and a strong dollar can weigh on riskier assets. The article also warns that investors who bought at higher prices may sell into rallies.",
       "source": "The Motley Fool",
-      "url": "https://www.fool.com/coverage/stock-market-today/2026/12/26/crypto-market-today-dec-26-crypto-markets-show-signs-of-life-as-bitcoin-holds-near-usd50-000-heading-into-2027/",
-      "top": true,
-      "why": "Bitcoin's price is closely tied to US interest-rate expectations and ETF money, so these flows show whether investors are returning to crypto."
+      "url": "https://www.fool.com/coverage/stock-market-today/2026/12/26/crypto-market-today-dec-26-crypto-markets-show-signs-of-life-as-bitcoin-holds-near-usd50-000-heading-into-2027/"
+    },
+    {
+      "tags": [
+        "XRP"
+      ],
+      "date": "26 Dec",
+      "title": "XRP Ledger Foundation plans quantum-resistant signatures, with a validator vote by March",
+      "text": "The XRP Ledger Foundation plans to present quantum-resistant signatures in the first quarter of 2027, seeking a validator vote by the end of March. XRP traded near $0.80 that day, down 1.86%.",
+      "details": "The draft would let self-custody holders add new keys to existing accounts. Exchange customers depend on their platforms to do the same.\nAbout 41.7 billion XRP, roughly 60% of account holdings, sits in accounts whose public keys are already exposed. A more detailed roadmap is expected in January 2027.\nQuantum-resistant signatures are signing methods designed to stay secure even against future quantum computers. Approval requires more than 80% of trusted validators for two consecutive weeks.",
+      "source": "JournalArta",
+      "url": "https://journalarta.com/en/2026/12/26/xrp-falls-1-86-as-ledgers-2027-security-plan-awaits-validator-approval/"
     },
     {
       "tags": [
@@ -171,40 +193,6 @@
       "details": "Investors are betting the Federal Reserve will raise rates next year to counter energy-driven inflation. Higher yields raise the cost of holding gold, which pays no interest.\nTraders were also waiting for US PCE inflation data due on 23 December. Tokenised gold such as PAXG and XAUT is backed by physical gold and tracks the spot price, so holders see the same moves.",
       "source": "Khaleej Times",
       "url": "https://www.khaleejtimes.com/business/gold-slips-to-near-three-week-low-as-rate-hike-bets-lift-yields"
-    },
-    {
-      "tags": [
-        "XRP"
-      ],
-      "date": "18 Dec",
-      "title": "XRP Ledger cleanup fix reaches 31 of 35 validator votes",
-      "text": "A security amendment for the XRP Ledger has 31 of 35 validator votes, above the 80% threshold, and is set to activate on 31 December if support holds.",
-      "details": "The amendment, fixCleanup3_5_0 in XRP Ledger version 3.5.0, needs more than 80% validator support (29 of 35) for 14 days in a row. If support drops to 80% or below, the clock restarts.\nSupport was 30 of 35 the day before, so it rose by one vote in a day. The count can change at any time.",
-      "source": "Coin Edition",
-      "url": "https://coinedition.com/xrp-ledgers-fixcleanup3_5_0-amendment-secures-31-validator-votes/"
-    },
-    {
-      "tags": [
-        "POL",
-        "SOL"
-      ],
-      "date": "18 Dec",
-      "title": "Polygon's Rubicon chain goes live on Agglayer, linking Polygon to Solana",
-      "text": "Rome Protocol's Rubicon chain is live on Polygon's Agglayer, with five assets, including SOL and ETH, already moving in both directions.",
-      "details": "Transfers are checked with zero-knowledge proofs that aim to ensure a connected chain cannot withdraw more than was deposited into it. Polygon says the design does not rely on a committee of transfer signers, though smart-contract risks remain on each chain.\nThe assets that have moved so far are SOL, ETH, USDT, OKB and WBTC, according to Polygon.",
-      "source": "CoinGabbar",
-      "url": "https://www.coingabbar.com/en/polygon-agglayer-solana-integration"
-    },
-    {
-      "tags": [
-        "SOL"
-      ],
-      "date": "17 Dec",
-      "title": "Solana pulls its post-quantum security target forward to February 2027",
-      "text": "Solana's core developers now target February 2027 for native post-quantum signatures and for protecting consensus, so finalised blocks stay irreversible even if elliptic-curve cryptography is broken.",
-      "details": "Post-quantum signatures would start with ML-DSA-44, and holders would need to move from their current keys to the new ones. Consensus protection adds a post-quantum layer to the Alpenglow consensus. A further redesign, Quantumglow, is targeted for the end of 2027.\nSome items are already shipped, including a Winternitz Vault and Alpenglow on mainnet. The February 2027 targets are roadmap plans, not shipped features.",
-      "source": "Solana Foundation",
-      "url": "https://solana.com/news/solana-accelerates-post-quantum-roadmap-to-february-including-consensus"
     }
   ],
   "fuel": {
