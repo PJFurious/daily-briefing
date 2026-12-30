@@ -1,6 +1,6 @@
 {
-  "updated": "29 December 2026",
-  "updatedIso": "2026-12-29T05:45:00+02:00",
+  "updated": "30 December 2026",
+  "updatedIso": "2026-12-30T05:40:00+02:00",
   "ai": [
     {
       "date": "24 Dec",
@@ -278,9 +278,9 @@
     }
   ],
   "upcomingMeta": {
-    "asOf": "CEF end-of-week data (reported 25 Dec)",
+    "asOf": "CEF data (reported 27 Dec)",
     "iso": "2027-01-06T00:00:00+02:00",
-    "note": "Indicative inland estimates from BusinessTech, not final. They include the reversal of the temporary levy relief (+R1.00/L petrol, +R1.50/L diesel from 6 Jan) and exclude the slate levy and other adjustments. Earlier 18 Dec projections from EWN and CAR showed larger petrol cuts. Official prices expected 6 Jan."
+    "note": "Indicative estimates from BusinessTech and The Citizen (27 Dec), not final. They include the reversal of the temporary levy relief (+R1.00/L petrol, +R1.50/L diesel from 6 Jan) and exclude the slate levy and other adjustments. Earlier 18 Dec projections from EWN and CAR showed larger petrol cuts. Official prices expected 6 Jan."
   },
   "rates": {
     "repo": "7.25%",
@@ -331,6 +331,10 @@
     {
       "t": "Rate outlook · Rio Times",
       "u": "https://www.riotimesonline.com/investec-sees-no-south-african-rate-change-2027/"
+    },
+    {
+      "t": "January 2027 fuel outlook (27 Dec) · The Citizen",
+      "u": "https://www.citizen.co.za/network-news/motoring/2026/12/27/january-petrol-price-increase-looms-in-sa-as-fuel-levy-relief-ends/"
     }
   ]
 }
