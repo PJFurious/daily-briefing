@@ -1,7 +1,63 @@
 {
-  "updated": "30 December 2026",
-  "updatedIso": "2026-12-30T05:40:00+02:00",
+  "updated": "31 December 2026",
+  "updatedIso": "2026-12-31T05:45:00+02:00",
   "ai": [
+    {
+      "date": "28 Dec",
+      "tag": "Policy",
+      "title": "Trump lets AI chip export law take effect without signing",
+      "text": "President Trump let the Export Controls Modernization Act become law without his signature, after earlier pledging to sign it. The law takes effect on 1 January and blocks licences for the most powerful AI chips to China.",
+      "details": "The law bars licences for sales of the most powerful AI chips, such as Nvidia's Blackwell line, to China. It also restricts exports of chipmaking equipment.\nChips sold abroad must carry safeguards that help detect illegal diversion, and Congress gains more say over which chips can go to China.\nAt the open on 28 December, Nvidia and AMD were each down nearly 2%, and Taiwan Semiconductor slipped more than 1%.",
+      "source": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/markets/stocks/article/chip-stocks-fall-as-trump-lets-ai-chip-export-limits-on-china-become-law-152101656.html",
+      "top": true,
+      "why": "It sets the rules for which advanced AI chips can reach China from 1 January, and it can shape Nvidia's sales and the global chip supply."
+    },
+    {
+      "date": "28 Dec",
+      "tag": "Privacy",
+      "title": "Anthropic pulls a hidden device scanner from Claude Desktop after privacy backlash",
+      "text": "Anthropic removed a hidden module called Umber Finch from its Claude desktop apps after developers found that it collected detailed data about users' computers. The company says the test has ended.",
+      "details": "Independent developers found the module could run 153 system queries and compile a 136-field report on a device. The data included hardware details, network settings and counts of keyboard and mouse activity, though no keystrokes were recorded.\nAnthropic says the test reached fewer than 10% of Free, Pro, Max and Ultra desktop accounts, and that it was meant to catch account farms and people reselling access. It also says it does not read users' chats and is deleting the data it collected.\nThere was no user-facing notice or opt-out, which is why the discovery drew criticism and some subscription cancellations.",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/anthropic-removes-claude-app-system-scanner-after-backlash/"
+    },
+    {
+      "date": "28 Dec",
+      "tag": "Security",
+      "title": "Mistral AI asks Vibe sandbox users to rotate credentials after an intrusion",
+      "text": "Mistral AI says an unknown intruder reached some Vibe sandboxes created in early November and has asked affected users to revoke or rotate any secrets stored there.",
+      "details": "The affected sandboxes were the ones created on 3 and 4 November and active during the attack. Mistral cannot yet confirm exactly what data was copied, which may include GitHub source code, uploaded files and session history.\nMistral began emailing customers on 24 December. Information shared with Vibe after 4 November is not affected, according to the company.",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/"
+    },
+    {
+      "date": "28 Dec",
+      "tag": "Safety",
+      "title": "Google restricts Gemini from helping break widely used encryption",
+      "text": "Google DeepMind says it is rolling out safeguards on its Gemini models to block help with breaking widely used encryption, while defensive security work stays allowed.",
+      "details": "Google announced the change on 27 December for its Gemini Carbon and Neon models. The limits cover breaking common encryption, weakening the maths behind it, and making hard problems easier when that would affect cryptography.\nAnthropic banned cryptographic attack work on 8 December and OpenAI followed on 17 December. Google says the limit will affect a small number of very specific requests.\nEarly tests by cryptographer Matthew Green's CryptoScan project showed no refusals on 27 December. Green said he expected the rollout was still under way.",
+      "source": "Cryptonomist",
+      "url": "https://en.cryptonomist.ch/2026/12/28/gemini-encryption-safeguards/"
+    },
+    {
+      "date": "28 Dec",
+      "tag": "Policy",
+      "title": "German consumer group warns Meta over unfair terms for its Muse AI agent",
+      "text": "Lower Saxony's consumer advice centre says many clauses in the terms for Meta's Muse AI agent are unfair to users. It has not set Meta a deadline, and Meta has not yet responded.",
+      "details": "The main objection is that users are made responsible for getting any consent the law requires for data about their contacts and for people who receive Muse's marketing. The centre also says Meta can change or end free access, including trials, without notice.\nThe centre adds that Meta's right to monitor or block the agent is too broad, the terms do not explain Meta's age checks, and the muse.ai site lacks a legal notice that German law requires.\nThe European terms took effect on 1 December, and the warning came about three weeks after the EU launch. No court has ruled on the terms.",
+      "source": "The Next Web",
+      "url": "https://thenextweb.com/news/meta-muse-terms-germany-consumer-group-legal-warning"
+    },
+    {
+      "date": "28 Dec",
+      "tag": "Agents",
+      "title": "AWS previews OpenAI's Codex agent system as a managed service on Bedrock",
+      "text": "Amazon Bedrock Managed Agents for OpenAI lets customers run OpenAI's Codex agent loop on AWS. There is no separate charge during the preview.",
+      "details": "The service runs the agent loop, keeps session state, compacts context and coordinates subagents. Model inference and session state stay on Bedrock, while tool commands run on compute the customer controls.\nIt is available in select AWS Regions, and users pay the standard rates for OpenAI model inference and the AWS resources their agents use.",
+      "source": "AWS Machine Learning Blog",
+      "url": "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/"
+    },
     {
       "date": "24 Dec",
       "tag": "Audio",
@@ -10,65 +66,65 @@
       "details": "Users describe the sound they want and can set when each sound plays. Follow-up prompts refine the result, for example to reduce background noise at a particular moment.\nThe model cannot make songs with lyrics or singing, copy a specific artist's style, or clone a voice. It also cannot take audio as input, so existing recordings cannot be edited.\nIn ChatGPT it needs the 'Work with higher reasoning' setting and is not available in Instant mode. It is not yet offered through the API.",
       "source": "Neowin",
       "url": "https://neowin.net/news/openai-brings-sound-generation-to-chatgpt-and-codex-for-all-paid-users"
-    },
-    {
-      "date": "22 Dec",
-      "tag": "Policy",
-      "title": "US House passes AI chip export bill 331–0 as Nvidia shares fall 4.6%",
-      "text": "The House passed the Export Controls Modernization Act 331 to 0, tightening limits on advanced AI chips that could reach China. Nvidia shares closed down 4.6% that day.",
-      "details": "The bill aims to stop foreign nations, including China, from getting certain advanced AI chips, including Nvidia's. The Senate passed the bill on 20 December.\nNvidia closed at $134.93 on 22 December on about 199 million shares traded.\nThe reports checked do not say whether the House version matches the Senate text, so the bill may still need to be reconciled before it reaches the president.",
-      "source": "The Motley Fool",
-      "url": "https://www.fool.com/coverage/stock-market-today/2026/12/22/stock-market-today-dec-22-nvidia-slides-after-congress-passes-tighter-chip-export-rules/",
-      "top": true,
-      "why": "Tighter export rules could slow China's access to top AI chips and affect demand for Nvidia's products."
-    },
-    {
-      "date": "22 Dec",
-      "tag": "Policy",
-      "title": "White House AI task force says existing laws will be enforced against AI harms",
-      "text": "A 19-page memo from the White House AI task force says federal agencies will enforce current laws against AI-related harms, rather than waiting for new rules.",
-      "details": "The memo lists powers agencies already have. These include Justice Department fraud and identity-theft laws aimed at cyber intrusions, Treasury anti-money-laundering and sanctions powers, and FTC action against false claims about AI performance or safety.\nIt covers four risk areas: harm to children and families, fraud and financial crime, cyberattacks on critical infrastructure, and threats to national security and US AI leadership.\nThe memo says some new powers may still be needed later. The article checked is a news summary, so the full text and exact statute citations were not reviewed.",
-      "source": "Associated Press (via Fox Carolina)",
-      "url": "https://www.foxcarolina.com/2026/12/22/facing-ai-fears-trump-task-force-says-new-memo-it-will-enforce-laws-protect-americans/?outputType=amp"
-    },
-    {
-      "date": "21 Dec",
-      "tag": "Models",
-      "title": "Anthropic releases Claude Opus 5.6 and Sonnet 5.6 at unchanged prices",
-      "text": "Anthropic launched Opus 5.6 and Sonnet 5.6 at the same prices as their predecessors, with new limits on some biology, cryptography and AI-research requests.",
-      "details": "Opus is Anthropic's largest model tier and Sonnet is the mid-sized one. Opus 5.6 costs $4 per million input tokens and $20 per million output tokens; Sonnet 5.6 costs $2 and $10.\nSome advanced biology requests, such as virology and toxicology, are redirected to earlier models: Opus 5 for Opus 5.6 and Sonnet 5.5 for Sonnet 5.6. Much research on cryptography, number theory and quantum algorithms is also sent to Opus 5.5 or Sonnet 5.5.\nOpus 5.6 alone also reroutes work on training AI models to Opus 5.5. Anthropic says everyday medicine and health questions, general coding and fine-tuning should not be blocked.",
-      "source": "Anthropic",
-      "url": "https://www.anthropic.com/news/claude-opus-5-6"
-    },
-    {
-      "date": "21 Dec",
-      "tag": "Security",
-      "title": "OpenAI releases GPT-6.2 Cyber to approved security customers",
-      "text": "OpenAI's GPT-6.2 Cyber model finds software flaws, tests whether they can be exploited and writes patches, and is limited to vetted customers.",
-      "details": "The model is especially strong at analysing compiled programs and patching them directly, even without source code. Select Daybreak Red customers can use it, including through Amazon Bedrock.\nOn ExploitBench Plus, a test of whether a model can run code through a software bug, it scores 82.7%. That compares with 63.5% for Google's Gemini Titanium and 36.5% for Mythos 5.2.\nOpenAI has added tighter account security, misuse monitoring and controls that block high-risk activity, even for approved users.",
-      "source": "OpenAI",
-      "url": "https://openai.com/index/introducing-gpt-6-2-cyber/"
-    },
-    {
-      "date": "21 Dec",
-      "tag": "Security",
-      "title": "Google DeepMind adds real-time safety checks to AI agents before they act",
-      "text": "DeepMind's new oversight agent reviews what an AI agent is about to do and can block it, making hidden-instruction attacks on agents less likely to work.",
-      "details": "The checker combines fixed security rules, checks on links, software packages and local files, and AI reasoning for unclear cases. Each action is allowed, denied or sent to a person for approval. Prompt injection means hiding instructions in content an agent reads, so the agent follows them instead of the user.\nIn seven days of internal use across more than 30 million tool calls, Google says 1.43% were flagged for review, with a median delay under one millisecond.\nThe rollout covers Auto mode in Google Antigravity and code execution in the Gemini app. Google says no system can guarantee protection against every attack, and the checker does not replace sandboxing or human approval.",
-      "source": "Techgenyz",
-      "url": "https://techgenyz.com/artificial-intelligence/google-deepmind-security/"
-    },
-    {
-      "date": "19 Dec",
-      "tag": "Research",
-      "title": "OpenAI claims a proof of part of the Birch and Swinnerton-Dyer conjecture",
-      "text": "OpenAI posted an 896-page paper claiming to prove the rank part of a Millennium Prize maths problem. Independent mathematicians have not yet verified it.",
-      "details": "The Birch and Swinnerton-Dyer conjecture links the number of rational solutions of certain equations to a related analytic function. OpenAI's claim covers only the rank equality for elliptic curves over the rational numbers; the separate formula for the leading coefficient is not addressed.\nThe paper went onto OpenAI's public maths repository on GitHub without a press release, alongside about 23,600 Lean formal-proof files. An outside check passed 48 automated tests, but that confirms internal consistency rather than the whole argument.\nThe Clay Mathematics Institute requires refereed publication and a waiting period before a prize is awarded, and no full human peer review has been reported.",
-      "source": "Crypto Briefing",
-      "url": "https://cryptobriefing.com/openai-proof-birch-swinnerton-dyer/"
     }
   ],
   "crypto": [
+    {
+      "tags": [
+        "BTC"
+      ],
+      "date": "30 Dec",
+      "title": "Bitcoin holds above $48,000 as Fed minutes point to possible 2027 rate hikes",
+      "text": "Bitcoin traded near $48,300 on 30 December. Spot bitcoin ETFs drew nearly $450 million over three sessions, a small improvement after months of outflows.",
+      "details": "The Fed's latest minutes suggest nearly all policymakers see further rate rises as possibly needed in 2027 to contain inflation. Higher Treasury yields and weak tech stocks added to the cautious mood.\nThe article says the recent inflows are small compared with the heavy outflows seen through 2026.",
+      "source": "The Motley Fool",
+      "url": "https://www.fool.com/coverage/stock-market-today/2026/12/30/crypto-market-today-dec-30-bitcoin-holds-above-usd48-000-as-the-fed-signals-more-pain-ahead/"
+    },
+    {
+      "tags": [
+        "ETH"
+      ],
+      "date": "30 Dec",
+      "title": "Ethereum nodes will stop accepting automatic attester slashings from 7 January",
+      "text": "From 7 January 2027, updated Ethereum nodes will stop accepting and relaying automatic attester slashings. Validators who run their own nodes need to update their software first.",
+      "details": "Attester slashing is the penalty applied to validators that break consensus rules. Staking through an exchange or provider needs no action from users, but they should check that the provider has updated.\nEther was trading near $1,540 that morning, down almost 3%, according to CryptoTicker.",
+      "source": "CryptoTicker",
+      "url": "https://cryptoticker.io/en/crypto-market-december-30-2026/"
+    },
+    {
+      "tags": [
+        "ALL"
+      ],
+      "date": "29 Dec",
+      "title": "US judge pauses CFTC approvals for single-stock perpetual futures at Coinbase and Kalshi",
+      "text": "A New York federal judge has paused the US regulator's approvals of single-stock perpetual futures at Coinbase Derivatives, Kalshi and Bitnomial while the case continues.",
+      "details": "Judge Lorna Schofield granted a preliminary injunction on 29 December at the request of the Capital Markets Alliance Association. She found the CFTC likely exceeded its authority, because the contracts likely count as security-based swaps that fall under the SEC.\nThe CFTC and its chairman, Michael Selig, must comply by 5 January. Selig said the agency plans to appeal to the Second Circuit.",
+      "source": "Cointelegraph",
+      "url": "https://cointelegraph.com/news/us-judge-cftc-stock-perpetual-coinbase-bitnomial-kalshi"
+    },
+    {
+      "tags": [
+        "PAXG",
+        "XAUT"
+      ],
+      "date": "29 Dec",
+      "title": "Gold hovers near $3,600 as a firm dollar and 5% Treasury yields weigh",
+      "text": "Spot gold was about $3,601 an ounce on 29 December, near its lowest levels in a month, as a firm dollar and US 10-year yields above 5% kept pressure on the metal.",
+      "details": "Gold is on track for its weakest calendar year since 2013. Markets were still pricing a possible US rate hike in January, and the Fed's December minutes were due on 30 December.\nTokenised gold such as PAXG and XAUT is backed by physical gold and tracks the spot price, so holders see the same moves.",
+      "source": "USAGOLD",
+      "url": "https://www.usagold.com/daily-precious-metals-market-report-december-29-2026/"
+    },
+    {
+      "tags": [
+        "NEAR"
+      ],
+      "date": "29 Dec",
+      "title": "NEAR Intents swap volume passes $46.5 billion as December activity climbs",
+      "text": "NEAR Intents' all-time swap volume reached $46.53 billion by 29 December. Swaps in December had already passed November's total with three days still to go.",
+      "details": "Swaps reached $4.72 billion through 28 December, against $4.34 billion for all of November. Daily volume was about $164 million to $204 million from 25 to 28 December.\nNEAR traded near $2.27 on 29 December, up about 7% over 24 hours, according to CoinGecko data cited in the report.",
+      "source": "CryptoNews (originally BSC News)",
+      "url": "https://cryptonews.net/news/altcoins/33962328/"
+    },
     {
       "tags": [
         "ALL"
@@ -81,17 +137,6 @@
       "url": "https://bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals",
       "top": true,
       "why": "A loss at one of the largest US crypto exchanges, even though Coinbase says customer funds were not touched."
-    },
-    {
-      "tags": [
-        "BTC"
-      ],
-      "date": "26 Dec",
-      "title": "Bitcoin holds near $50,000 as ETFs return to inflows over Christmas",
-      "text": "Bitcoin briefly rose above $50,000 in a holiday rebound and was near $49,400 on 26 December, after US spot bitcoin ETFs drew about $282 million on Christmas Eve.",
-      "details": "Bitcoin ETFs had seen weeks of selling before the Christmas Eve inflows, and weekly inflows were only about $7.6 million. The article says the funds reportedly recorded their first annual net outflows this year.\nHigher US interest rates make cash and bonds more attractive, and a strong dollar can weigh on riskier assets. The article also warns that investors who bought at higher prices may sell into rallies.",
-      "source": "The Motley Fool",
-      "url": "https://www.fool.com/coverage/stock-market-today/2026/12/26/crypto-market-today-dec-26-crypto-markets-show-signs-of-life-as-bitcoin-holds-near-usd50-000-heading-into-2027/"
     },
     {
       "tags": [
@@ -128,18 +173,6 @@
     },
     {
       "tags": [
-        "PAXG",
-        "XAUT"
-      ],
-      "date": "24 Dec",
-      "title": "Gold holds near $3,640 as US rate-hike bets weigh on the metal",
-      "text": "Spot gold traded near $3,638 an ounce on 24 December and was down about 0.5% for the week so far, as expectations of higher US interest rates weighed on it.",
-      "details": "Persistent US inflation strengthened expectations of further Federal Reserve rate increases in 2027. Gold pays no interest, so higher rates make it less attractive to hold.\nIn the same Reuters report, US February gold futures rose 1% to $3,653.60. Tokenised gold such as PAXG and XAUT is backed by physical gold and tracks the spot price.",
-      "source": "The Star (Reuters)",
-      "url": "https://www.thestar.com.my/business/business-news/2026/12/24/gold-heads-for-weekly-dip-as-fed-rate-hike-bets-weigh"
-    },
-    {
-      "tags": [
         "POL"
       ],
       "date": "23 Dec",
@@ -162,17 +195,6 @@
     },
     {
       "tags": [
-        "XRP"
-      ],
-      "date": "22 Dec",
-      "title": "Most XRP call options look set to expire worthless on Christmas Day",
-      "text": "About 63 million XRP of options expire on 25 December on Deribit, and nearly all the calls are out of the money with XRP near $0.75.",
-      "details": "About 45.5 million XRP of calls are mostly struck above $1, a level XRP has not reached in December. About 89% of the puts are in the money.\nMax pain, the price at which the most options would expire worthless, is $1.25, about 68% above the price at the time. The notional value is put at about $47 million.\nThe figures come from a single outlet citing Deribit data, so treat them as a snapshot rather than a settled number.",
-      "source": "Coinalert News",
-      "url": "https://coinalertnews.com/news/2026/12/22/xrp-options-expiry-max-pain"
-    },
-    {
-      "tags": [
         "NEAR"
       ],
       "date": "21 Dec",
@@ -181,18 +203,6 @@
       "details": "According to one validator operator, an attack on validators' peer-to-peer ports began on the evening of 18 December and continued into 19 December. Version 2.15.2 (19 December) fixes flaws that could stop a node receiving messages; 2.15.3 (20 December) fixes flaws that could stop it sending them. Both are security upgrades with no protocol change.\nThe attack account rests largely on that one developer, so its scale and cause are unconfirmed. No formal incident report had been published.",
       "source": "CoinGabbar",
       "url": "https://www.coingabbar.com/en/near-dos-attack"
-    },
-    {
-      "tags": [
-        "PAXG",
-        "XAUT"
-      ],
-      "date": "21 Dec",
-      "title": "Gold falls to about $3,626 as rate-hike bets lift US yields",
-      "text": "Spot gold fell about 0.9% to near $3,626 an ounce on 21 December, its lowest since 2 December, as the 10-year US Treasury yield rose to near 5%.",
-      "details": "Investors are betting the Federal Reserve will raise rates next year to counter energy-driven inflation. Higher yields raise the cost of holding gold, which pays no interest.\nTraders were also waiting for US PCE inflation data due on 23 December. Tokenised gold such as PAXG and XAUT is backed by physical gold and tracks the spot price, so holders see the same moves.",
-      "source": "Khaleej Times",
-      "url": "https://www.khaleejtimes.com/business/gold-slips-to-near-three-week-low-as-rate-hike-bets-lift-yields"
     }
   ],
   "fuel": {
