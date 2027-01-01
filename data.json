@@ -1,7 +1,16 @@
 {
-  "updated": "31 December 2026",
-  "updatedIso": "2026-12-31T05:45:00+02:00",
+  "updated": "1 January 2027",
+  "updatedIso": "2027-01-01T05:40:00+02:00",
   "ai": [
+    {
+      "date": "29 Dec",
+      "tag": "Security",
+      "title": "Researcher says AI agents wrote a root exploit for a 26-year-old Linux library bug",
+      "text": "A researcher says AI agents produced a working root exploit for CVE-2026-136270, a flaw in the GNU C Library that reaches most major Linux distributions. The fix was released upstream on 8 December, and the exploit code has not been published.",
+      "details": "The bug involves an environment variable that glibc never added to its list of risky settings, so it is not stripped before setuid programs such as su run. A crafted value then lets a local user write to memory through a format-string flaw.\nThe researcher reports root on Debian 11 to 13, Ubuntu releases back to 20.04, RHEL 8 and 9, and Fedora, while Alpine and most containers are not affected.\nThe agents reportedly reached a root shell on Debian 12 in about two hours. The practical fix is to install the distribution's glibc update and reboot, since running programs keep the old library loaded.",
+      "source": "SiliconANGLE",
+      "url": "https://siliconangle.com/2026/12/29/26-year-old-gnu-c-library-bug-can-give-local-users-root-on-most-major-linux-distributions/"
+    },
     {
       "date": "28 Dec",
       "tag": "Policy",
@@ -57,18 +66,31 @@
       "details": "The service runs the agent loop, keeps session state, compacts context and coordinates subagents. Model inference and session state stay on Bedrock, while tool commands run on compute the customer controls.\nIt is available in select AWS Regions, and users pay the standard rates for OpenAI model inference and the AWS resources their agents use.",
       "source": "AWS Machine Learning Blog",
       "url": "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/"
-    },
-    {
-      "date": "24 Dec",
-      "tag": "Audio",
-      "title": "OpenAI adds sound generation to ChatGPT and Codex for paid users",
-      "text": "OpenAI's new text-to-audio model turns written descriptions into sound effects, ambience and instrumental music in stereo. It is open to all paid ChatGPT plans and to Codex.",
-      "details": "Users describe the sound they want and can set when each sound plays. Follow-up prompts refine the result, for example to reduce background noise at a particular moment.\nThe model cannot make songs with lyrics or singing, copy a specific artist's style, or clone a voice. It also cannot take audio as input, so existing recordings cannot be edited.\nIn ChatGPT it needs the 'Work with higher reasoning' setting and is not available in Instant mode. It is not yet offered through the API.",
-      "source": "Neowin",
-      "url": "https://neowin.net/news/openai-brings-sound-generation-to-chatgpt-and-codex-for-all-paid-users"
     }
   ],
   "crypto": [
+    {
+      "tags": [
+        "SOL"
+      ],
+      "date": "31 Dec",
+      "title": "Solana holds near $62 on a 5.6% weekly gain as a staking ETF takes in new money",
+      "text": "SOL traded near $62.50 on 31 December, up 5.6% since 24 December, but still well below its October high. A Bitwise Solana staking ETF took in $5.4 million on 30 December, the only net inflow into US spot SOL funds that day.",
+      "details": "Analysts are split. One sees the MACD crossing upward, as it did after the June low, while another warns of a possible local top and says a daily close above $78.49 would invalidate a bearish view.\nSOL is still down nearly half from above $120 in early October. Resistance is seen between $63 and $65.",
+      "source": "Crypto.news",
+      "url": "https://crypto.news/solana-price-weekly-outlook-december-31-2026/"
+    },
+    {
+      "tags": [
+        "XRP"
+      ],
+      "date": "31 Dec",
+      "title": "XRP falls below $0.76 as ETF withdrawals and thinner futures trading weigh",
+      "text": "XRP was about $0.76 on 31 December, down 4.3% over the week and about 21% over the month. US spot XRP ETFs had $28.2 million of net withdrawals through 30 December.",
+      "details": "The ETFs took in $3.5 million on 30 December, their first positive session since 24 December. XRP's monthly futures volume fell to about $44 billion in December, the lowest since August.\nPrice sits below its 20-day average of about $0.77, and the downtrend dates from late September. Reclaiming $1 would need a rise of about 32%.",
+      "source": "Crypto.news",
+      "url": "https://crypto.news/xrp-price-below-1-factors-holding-back-its-recovery/"
+    },
     {
       "tags": [
         "BTC"
@@ -162,17 +184,6 @@
     },
     {
       "tags": [
-        "SOL"
-      ],
-      "date": "24 Dec",
-      "title": "Solana gains 3.4% on Christmas Eve as bitcoin nears $50,000",
-      "text": "SOL rose 3.4% on 24 December as bitcoin climbed toward $50,000, though fewer wallets traded the token than usual.",
-      "details": "Solana Compass reports that about $257 million of SOL changed hands that day, in line with a typical day, but about 7% fewer wallets traded it.\nThe rise came during the same holiday rebound that lifted bitcoin.",
-      "source": "Solana Compass",
-      "url": "https://solanacompass.com/news/solana-token-market-24-december-2026-sol-gains-34-as-bitcoin-nears-50000-and-openai-token-triples-its-traders"
-    },
-    {
-      "tags": [
         "POL"
       ],
       "date": "23 Dec",
@@ -181,28 +192,6 @@
       "details": "The article describes this as a fee burn, meaning the tokens come from network fees rather than new issuance. On Polygon PoS, the base-fee part of each transaction goes to a collector address, while priority fees go to validators and stakers.\nThe burn happened at about 06:38 UTC on 23 December, according to the report.",
       "source": "CryptoNews",
       "url": "https://cryptonews.net/news/altcoins/33941110/"
-    },
-    {
-      "tags": [
-        "BTC"
-      ],
-      "date": "22 Dec",
-      "title": "Anthropic posts 222 Claude-written notes, including one on Bitcoin quantum risk",
-      "text": "Anthropic published a public GitHub repository of more than 220 research notes written by its Claude model, including one reviewing a Bitcoin post-quantum upgrade proposal.",
-      "details": "The repository, anthropics/crypto-notes, mostly covers theoretical cryptography. Anthropic says it is not a product launch or an official company position, and the README says pull requests are not accepted.\nThe Bitcoin note reviews a 7 December proposal that would let an output be spent either with today's elliptic-curve signatures or with a post-quantum backup, with the older path later switched off. The note finds gaps, including a risk that one party could freeze the other's funds in payment channels, and high block-space costs.\nThe Zcash note finds that its privacy relies on elliptic-curve maths that has no exact post-quantum replacement yet.",
-      "source": "Crypto Briefing",
-      "url": "https://cryptobriefing.com/anthropic-bitcoin-quantum-upgrade-risk/"
-    },
-    {
-      "tags": [
-        "NEAR"
-      ],
-      "date": "21 Dec",
-      "title": "NEAR ships two emergency node patches after a reported network attack",
-      "text": "NEAR released versions 2.15.2 and 2.15.3 after a reported denial-of-service attack slowed block production over the weekend of 19 and 20 December.",
-      "details": "According to one validator operator, an attack on validators' peer-to-peer ports began on the evening of 18 December and continued into 19 December. Version 2.15.2 (19 December) fixes flaws that could stop a node receiving messages; 2.15.3 (20 December) fixes flaws that could stop it sending them. Both are security upgrades with no protocol change.\nThe attack account rests largely on that one developer, so its scale and cause are unconfirmed. No formal incident report had been published.",
-      "source": "CoinGabbar",
-      "url": "https://www.coingabbar.com/en/near-dos-attack"
     }
   ],
   "fuel": {
