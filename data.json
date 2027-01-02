@@ -1,7 +1,16 @@
 {
-  "updated": "1 January 2027",
-  "updatedIso": "2027-01-01T05:40:00+02:00",
+  "updated": "2 January 2027",
+  "updatedIso": "2027-01-02T05:42:00+02:00",
   "ai": [
+    {
+      "date": "31 Dec",
+      "tag": "Security",
+      "title": "Anthropic makes security its top priority for 2027 after blocking intrusion attempts",
+      "text": "Anthropic says it detected and stopped attempts to break into its systems, and CEO Dario Amodei has named security the company's top priority for 2027. Reuters reported no sign that source code, customer data or model weights were taken.",
+      "details": "Amodei said in a post on X that Anthropic avoided being compromised but that luck played a part. He said some of its strongest technical staff are already moving onto security work.\nHe also urged rival AI developers to raise their security spending together, and backed legislation that would tie the computing power used for AI to security standards.\nReuters reported that the attempts resembled the intrusion Google disclosed, but could not establish whether one attacker was behind both.",
+      "source": "Invezz",
+      "url": "https://invezz.com/news/2026/12/31/amodei-making-security-top-priority-after-anthropic-thwarts-hacking-attempts/"
+    },
     {
       "date": "29 Dec",
       "tag": "Security",
@@ -42,33 +51,59 @@
     },
     {
       "date": "28 Dec",
-      "tag": "Safety",
-      "title": "Google restricts Gemini from helping break widely used encryption",
-      "text": "Google DeepMind says it is rolling out safeguards on its Gemini models to block help with breaking widely used encryption, while defensive security work stays allowed.",
-      "details": "Google announced the change on 27 December for its Gemini Carbon and Neon models. The limits cover breaking common encryption, weakening the maths behind it, and making hard problems easier when that would affect cryptography.\nAnthropic banned cryptographic attack work on 8 December and OpenAI followed on 17 December. Google says the limit will affect a small number of very specific requests.\nEarly tests by cryptographer Matthew Green's CryptoScan project showed no refusals on 27 December. Green said he expected the rollout was still under way.",
-      "source": "Cryptonomist",
-      "url": "https://en.cryptonomist.ch/2026/12/28/gemini-encryption-safeguards/"
-    },
-    {
-      "date": "28 Dec",
-      "tag": "Policy",
-      "title": "German consumer group warns Meta over unfair terms for its Muse AI agent",
-      "text": "Lower Saxony's consumer advice centre says many clauses in the terms for Meta's Muse AI agent are unfair to users. It has not set Meta a deadline, and Meta has not yet responded.",
-      "details": "The main objection is that users are made responsible for getting any consent the law requires for data about their contacts and for people who receive Muse's marketing. The centre also says Meta can change or end free access, including trials, without notice.\nThe centre adds that Meta's right to monitor or block the agent is too broad, the terms do not explain Meta's age checks, and the muse.ai site lacks a legal notice that German law requires.\nThe European terms took effect on 1 December, and the warning came about three weeks after the EU launch. No court has ruled on the terms.",
-      "source": "The Next Web",
-      "url": "https://thenextweb.com/news/meta-muse-terms-germany-consumer-group-legal-warning"
-    },
-    {
-      "date": "28 Dec",
       "tag": "Agents",
       "title": "AWS previews OpenAI's Codex agent system as a managed service on Bedrock",
       "text": "Amazon Bedrock Managed Agents for OpenAI lets customers run OpenAI's Codex agent loop on AWS. There is no separate charge during the preview.",
       "details": "The service runs the agent loop, keeps session state, compacts context and coordinates subagents. Model inference and session state stay on Bedrock, while tool commands run on compute the customer controls.\nIt is available in select AWS Regions, and users pay the standard rates for OpenAI model inference and the AWS resources their agents use.",
       "source": "AWS Machine Learning Blog",
       "url": "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/"
+    },
+    {
+      "date": "27 Dec",
+      "tag": "Safety",
+      "title": "Google DeepMind blocks its newest Gemini models from helping with cryptanalysis",
+      "text": "Google DeepMind says its Gemini Carbon and Neon models now refuse help with cryptanalysis, meaning attacks on widely used encryption. Defensive security work and post-quantum migration remain allowed.",
+      "details": "The limits cover helping to break common encryption, weakening the mathematical assumptions cryptography relies on, and making hard problems easier when that would affect cryptography.\nA planned update to Google's usage policy would formally ban using its models to weaken widely used cryptography, but that update is not finished yet.\nStill allowed: porting code to post-quantum cryptography, writing secure software, security reviews, studying how cryptanalysis algorithms work, and checking mathematical proofs.",
+      "source": "Unite.AI",
+      "url": "https://www.unite.ai/google-deepmind-starts-limiting-gemini-help-for-cryptographic-attacks/"
     }
   ],
   "crypto": [
+    {
+      "tags": [
+        "XRP"
+      ],
+      "date": "1 Jan",
+      "title": "Ripple releases 1 billion XRP from escrow, then locks 700 million back up",
+      "text": "Ripple released 1 billion XRP from escrow on 1 January, then moved about 700 million of it back into escrow with release dates in 2029. XRP was trading near $0.75 at the time.",
+      "details": "On-chain records show the 1 billion XRP left escrow in three transactions, worth roughly $750 million at that price. By midday Ripple had locked most of it again, leaving about $225 million of tokens free to move.\nAnalysts say these monthly releases are a steady supply overhang that can cap XRP's upside unless demand absorbs the extra tokens.",
+      "source": "CoinAlertNews",
+      "url": "https://coinalertnews.com/news/2027/01/02/ripple-unlocks-1b-xrp-reescrows"
+    },
+    {
+      "tags": [
+        "BTC"
+      ],
+      "date": "1 Jan",
+      "top": true,
+      "title": "Bitcoin slides below $47,000 as US and Israeli strikes on Iran resume",
+      "text": "Bitcoin fell below $47,000 on 1 January after the US and Israel resumed strikes on Iran, erasing the early-year recovery. It had opened the year near $49,000.",
+      "details": "Iran responded by firing missiles toward Israel. Oil had already jumped, with Brent up about 7% on 31 December to roughly $90 a barrel.\nThe 10-year US Treasury yield rose to about 5.2%, and fears of further interest-rate rises after a December Fed hike added to the pressure on risk assets.",
+      "source": "Bitcoin Magazine",
+      "url": "https://bitcoinmagazine.com/markets/bitcoin-price-falls-below-47000-iran",
+      "why": "A sharp fall in the largest cryptocurrency, driven by a geopolitical shock and higher rate fears, moves prices across the whole market."
+    },
+    {
+      "tags": [
+        "NEAR"
+      ],
+      "date": "1 Jan",
+      "title": "NEAR plans to flag two cryptography functions in its developer kit as deprecated",
+      "text": "NEAR plans to add compiler warnings to its software development kit for two built-in cryptographic functions, BN254 and BLS12-381, marking them as deprecated. The functions will keep working on-chain for now, and no removal date has been set.",
+      "details": "Developers who use those functions would see a warning when they build their smart contracts, prompting them to move to newer options.\nThe change is a warning step, not a shutdown, so existing contracts are not affected on-chain.",
+      "source": "The Defiant",
+      "url": "https://thedefiant.io/news/blockchains/near-plans-to-deprecate-smart-contract-crypto-functions"
+    },
     {
       "tags": [
         "SOL"
@@ -138,6 +173,29 @@
     },
     {
       "tags": [
+        "PAXG",
+        "XAUT"
+      ],
+      "date": "29 Dec",
+      "title": "Anonymous buyer spends $4.2 million on gold tokens PAXG and XAUT over three days",
+      "text": "Lookonchain says an unidentified buyer put about $4.2 million into the gold tokens PAXG and XAUT over three days, buying roughly 1,155 ounces of gold.",
+      "details": "XAUT outperformed PAXG in 2026, while the two tokens' combined value rose about 27% over the year to roughly $4.3 billion.\nSpot gold is on course for its weakest year since 2013, and traders see a high chance of a Federal Reserve rate rise in January, which weighs on gold. A purchase this size is too small to move the gold price.",
+      "source": "InvestingLive",
+      "url": "https://investinglive.com/commodities/a-mystery-buyer-put-4-2-million-into-gold-tokens-in-three-days/"
+    },
+    {
+      "tags": [
+        "POL"
+      ],
+      "date": "29 Dec",
+      "title": "Polygon reports more than $1 trillion in stablecoin transfers during 2026",
+      "text": "Polygon says stablecoins moved more than $1 trillion across its network in 2026, and the network handled a record 2.4 billion transactions overall. The figures come from a year-end report by co-founder Sandeep Nailwal.",
+      "details": "The report counts 6.4 billion stablecoin transfers, 4.6 times the 2025 total.\nIt compares Polygon with Solana, Tron and Ethereum using data from the analytics firm Allium. Because it is the project's own summary, treat the comparisons as company-reported.",
+      "source": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/markets/crypto/articles/polygon-tops-1-trillion-stablecoin-222800981.html"
+    },
+    {
+      "tags": [
         "NEAR"
       ],
       "date": "29 Dec",
@@ -149,6 +207,17 @@
     },
     {
       "tags": [
+        "ETH"
+      ],
+      "date": "28 Dec",
+      "title": "Ethereum developers target 26 January for the Glamsterdam upgrade",
+      "text": "Ethereum's core developers are aiming to activate the Glamsterdam upgrade on 26 January 2027, which is expected to roughly triple network capacity. Client teams have shipped eight software updates ahead of it.",
+      "details": "An upgrade is a coordinated change that every node must run. Glamsterdam follows the Fusaka upgrade and also prepares Ethereum for larger post-quantum transactions.\nBetween 21 and 27 December, teams including Geth, Lighthouse, Teku and Nimbus released updates. Lighthouse added code for quantum-resistant signatures on 27 December.",
+      "source": "Crypto.news",
+      "url": "https://crypto.news/ethereum-glamsterdam-upgrade-quantum-security-2027/"
+    },
+    {
+      "tags": [
         "ALL"
       ],
       "date": "26 Dec",
@@ -156,42 +225,7 @@
       "text": "Coinbase says attackers used a deposit-processing bug on 25 December to take a small amount of corporate cash. Blockchain trackers put the total withdrawn at about $86 million, a figure Coinbase has not confirmed.",
       "details": "Coinbase says the bug is patched, there was no access to its systems or accounts, and customer funds were not affected. It says it is working to recover funds and pursuing those responsible.\nLookonchain reported that 40 wallets, possibly controlled by one actor, withdrew more than $86 million, mostly in USDC. Most of it was later swapped into ether and DAI.\nA researcher reported that about $604,000 of USDC moved to Bybit deposit addresses, and Bybit reportedly froze those funds.",
       "source": "BleepingComputer",
-      "url": "https://bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals",
-      "top": true,
-      "why": "A loss at one of the largest US crypto exchanges, even though Coinbase says customer funds were not touched."
-    },
-    {
-      "tags": [
-        "XRP"
-      ],
-      "date": "26 Dec",
-      "title": "XRP Ledger Foundation plans quantum-resistant signatures, with a validator vote by March",
-      "text": "The XRP Ledger Foundation plans to present quantum-resistant signatures in the first quarter of 2027, seeking a validator vote by the end of March. XRP traded near $0.80 that day, down 1.86%.",
-      "details": "The draft would let self-custody holders add new keys to existing accounts. Exchange customers depend on their platforms to do the same.\nAbout 41.7 billion XRP, roughly 60% of account holdings, sits in accounts whose public keys are already exposed. A more detailed roadmap is expected in January 2027.\nQuantum-resistant signatures are signing methods designed to stay secure even against future quantum computers. Approval requires more than 80% of trusted validators for two consecutive weeks.",
-      "source": "JournalArta",
-      "url": "https://journalarta.com/en/2026/12/26/xrp-falls-1-86-as-ledgers-2027-security-plan-awaits-validator-approval/"
-    },
-    {
-      "tags": [
-        "ETH"
-      ],
-      "date": "24 Dec",
-      "title": "Ether ETFs take in $36.4 million, ending a two-day outflow run",
-      "text": "US spot ether ETFs took in about $36.4 million on 24 December, ending a two-session outflow streak, with Grayscale's Ethereum Staking Mini ETF the only fund with a flow that day.",
-      "details": "BlackRock's ETHA and Fidelity's FETH reported no flows that day. ETHA had lost $32.5 million on 22 December and $13.7 million on 23 December.\nEther closed near $1,561 on 24 December and traded around $1,573 early on 25 December, about 0.8% higher.",
-      "source": "LiveBitcoinNews",
-      "url": "https://www.livebitcoinnews.com/us-spot-ether-etf-inflows-36-4m-grayscale-mini-eth/"
-    },
-    {
-      "tags": [
-        "POL"
-      ],
-      "date": "23 Dec",
-      "title": "Polygon burns about 85.9 million POL from network fees",
-      "text": "Polygon sent about 85.9 million POL to Ethereum's dead address on 23 December, removing those tokens from supply.",
-      "details": "The article describes this as a fee burn, meaning the tokens come from network fees rather than new issuance. On Polygon PoS, the base-fee part of each transaction goes to a collector address, while priority fees go to validators and stakers.\nThe burn happened at about 06:38 UTC on 23 December, according to the report.",
-      "source": "CryptoNews",
-      "url": "https://cryptonews.net/news/altcoins/33941110/"
+      "url": "https://bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals"
     }
   ],
   "fuel": {
